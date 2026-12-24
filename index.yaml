@@ -134,28 +134,6 @@ entries:
     urls:
     - https://github.com/iponweb/charts/releases/download/meta-karpenter-0.19.2/meta-karpenter-0.19.2.tgz
     version: 0.19.2
-  meta-karpenter-provider-aws:
-  - apiVersion: v2
-    appVersion: none
-    created: "2026-12-24T18:24:10.084625812Z"
-    description: Metachart born Helm Chart for karpenter-provider-aws resources
-    digest: 4f9b952a5e3c51a00031ea13cb0d34c9361ca62e732dfa3142f32e8b70310a09
-    name: meta-karpenter-provider-aws
-    type: application
-    urls:
-    - https://github.com/iponweb/charts/releases/download/meta-karpenter-provider-aws-1.15.0/meta-karpenter-provider-aws-1.15.0.tgz
-    version: 1.15.0
-  meta-karpenter-provider-gcp:
-  - apiVersion: v2
-    appVersion: none
-    created: "2026-12-24T18:24:10.320149535Z"
-    description: Metachart born Helm Chart for karpenter-provider-gcp resources
-    digest: 685bb6ed5653745e5ec19e2b426a14c9b7336c8c7dbf87d780ba5659390e54e2
-    name: meta-karpenter-provider-gcp
-    type: application
-    urls:
-    - https://github.com/iponweb/charts/releases/download/meta-karpenter-provider-gcp-0.9.0/meta-karpenter-provider-gcp-0.9.0.tgz
-    version: 0.9.0
   meta-kubernetes:
   - apiVersion: v2
     appVersion: none
