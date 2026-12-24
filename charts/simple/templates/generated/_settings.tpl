@@ -12,9 +12,17 @@ apiservices:
   apiVersion: apiregistration.k8s.io/v1
   kindCamelCase: APIService
   preprocess: false
+beyondtrustworkloadcredentialsdynamicsecrets:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: BeyondtrustWorkloadCredentialsDynamicSecret
+  preprocess: false
 certificatesigningrequests:
   apiVersion: certificates.k8s.io/v1
   kindCamelCase: CertificateSigningRequest
+  preprocess: false
+cloudsmithaccesstokens:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: CloudsmithAccessToken
   preprocess: false
 clusterexternalsecrets:
   apiVersion: external-secrets.io/v1
@@ -26,7 +34,7 @@ clustergenerators:
   preprocess: false
 clusterpushsecrets:
   apiVersion: external-secrets.io/v1alpha1
-  kindCamelCase: PushSecret
+  kindCamelCase: ClusterPushSecret
   preprocess: false
 clusterrolebindings:
   apiVersion: rbac.authorization.k8s.io/v1
@@ -80,17 +88,21 @@ githubaccesstokens:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: GithubAccessToken
   preprocess: false
+gitlabdeploytokens:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: GitlabDeployToken
+  preprocess: false
 grafanas:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: Grafana
   preprocess: false
 horizontalpodautoscalers:
-  apiVersion: autoscaling/v1
+  apiVersion: autoscaling/v2
   kindCamelCase: HorizontalPodAutoscaler
   preprocess: false
 ingressclasses:
   apiVersion: networking.k8s.io/v1
-  kindCamelCase: Ingress
+  kindCamelCase: IngressClass
   preprocess: false
 ingresses:
   apiVersion: networking.k8s.io/v1
@@ -110,7 +122,7 @@ mutatingwebhookconfigurations:
   preprocess: false
 networkpolicies:
   apiVersion: networking.k8s.io/v1
-  kindCamelCase: Ingress
+  kindCamelCase: NetworkPolicy
   preprocess: false
 passwords:
   apiVersion: generators.external-secrets.io/v1alpha1
@@ -184,6 +196,10 @@ services:
   apiVersion: v1
   kindCamelCase: Service
   preprocess: true
+sshkeys:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: SSHKey
+  preprocess: false
 statefulsets:
   apiVersion: apps/v1
   kindCamelCase: StatefulSet
@@ -212,4 +228,9 @@ webhooks:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: Webhook
   preprocess: false
+{{- end }}
+
+{{- /* Root keys merged from global.<key> by metachart.applyGlobal; settings is always merged */}}
+{{- define "metachart.globalKeys" }}
+[]
 {{- end }}

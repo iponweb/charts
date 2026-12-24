@@ -8,3 +8,6 @@ fullnameOverride:
 
 # settings configures chart behaviour
 settings: {}
+
+# rawTemplates is a dict with values containing raw templates to be rendered as-is
+rawTemplates: {}

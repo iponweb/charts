@@ -177,3 +177,18 @@ deployments:
             main:
               imageRef: nginx
 ```
+
+## Raw templates
+
+Use `rawTemplates` for objects which are not covered by the chart. Values are
+strings rendered as templates with the chart context and added to the release
+as is: no defaults, labels or schema validation are applied.
+
+```yaml
+rawTemplates:
+  my-object: |
+    apiVersion: example.com/v1
+    kind: Example
+    metadata:
+      name: {{ include "metachart.fullname" $ }}-example
+```

@@ -11,6 +11,30 @@
       },
       "additionalProperties": false
     },
+    "metachart.api.core.v1.EnvVarList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.EnvVar"
+      }
+    },
+    "metachart.api.core.v1.EnvFromSourceList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.EnvFromSource"
+      }
+    },
+    "metachart.api.core.v1.VolumeMountList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.VolumeMount"
+      }
+    },
+    "metachart.api.core.v1.VolumeList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.Volume"
+      }
+    },
     "metachart.api.internal.volumeClaimTemplates": {
       "type": "object",
       "patternProperties": {
@@ -43,6 +67,13 @@
         "pullPolicy"
       ],
       "additionalProperties": false
+    },
+    "metachart.api.internal.AffinityOption": {
+      "type": "string",
+      "enum": [
+        "soft",
+        "hard"
+      ]
     }
   }
 }
