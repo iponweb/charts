@@ -1,6 +1,0 @@
-apiVersion: v2
-name: meta-karpenter
-description: Metachart born Helm Chart for karpenter resources
-type: application
-version: "0.19.2"
-appVersion: none

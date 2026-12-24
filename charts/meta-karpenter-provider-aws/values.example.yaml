@@ -1,0 +1,40 @@
+#:
+#: The values file explains how the scenario from the
+#: https://karpenter.sh/docs/getting-started/getting-started-with-karpenter/
+#: can be done using the Chart
+#:
+
+ec2nodeclasses:
+  main:
+    spec:
+      role: KarpenterNodeRole-${CLUSTER_NAME}
+      amiSelectorTerms:
+        - alias: al2023@latest
+      subnetSelectorTerms:
+        - tags:
+            karpenter.sh/discovery: ${CLUSTER_NAME}
+      securityGroupSelectorTerms:
+        - tags:
+            karpenter.sh/discovery: ${CLUSTER_NAME}
+
+nodepools:
+  main:
+    spec:
+      template:
+        spec:
+          requirements:
+            - key: karpenter.sh/capacity-type
+              operator: In
+              values:
+                - spot
+          nodeClassRef:
+            #: Reference to the previously defined `ec2nodeclasses` resource
+            group: karpenter.k8s.aws
+            kind: EC2NodeClass
+            name: '{{ include "metachart.fullname" $ }}-main'
+          expireAfter: 720h
+      limits:
+        cpu: "1000"
+      disruption:
+        consolidationPolicy: WhenEmptyOrUnderutilized
+        consolidateAfter: 1m

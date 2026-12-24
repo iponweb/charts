@@ -2,5 +2,5 @@ apiVersion: v2
 name: meta-kubernetes-preprocessed
 description: Metachart born Helm Chart for Kubernetes resources with preprocessors
 type: application
-version: "1.29.1"
+version: "1.38.0"
 appVersion: none

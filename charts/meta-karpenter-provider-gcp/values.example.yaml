@@ -1,0 +1,39 @@
+#:
+#: The values file shows a node class and a node pool for
+#: https://github.com/cloudpilot-ai/karpenter-provider-gcp
+#: defined using the Chart
+#:
+
+gcenodeclasses:
+  main:
+    spec:
+      serviceAccount: karpenter-node@${PROJECT_ID}.iam.gserviceaccount.com
+      imageSelectorTerms:
+        - family: ContainerOptimizedOS
+          channel: cluster
+      disks:
+        - boot: true
+          category: pd-balanced
+          sizeGiB: 60
+
+nodepools:
+  main:
+    spec:
+      template:
+        spec:
+          requirements:
+            - key: karpenter.sh/capacity-type
+              operator: In
+              values:
+                - spot
+          nodeClassRef:
+            #: Reference to the previously defined `gcenodeclasses` resource
+            group: karpenter.k8s.gcp
+            kind: GCENodeClass
+            name: '{{ include "metachart.fullname" $ }}-main'
+          expireAfter: 720h
+      limits:
+        cpu: "1000"
+      disruption:
+        consolidationPolicy: WhenEmptyOrUnderutilized
+        consolidateAfter: 1m

@@ -1,0 +1,1433 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "definitions": {
+    "gcp.k8s.karpenter.v1alpha1.AdditionalNetworkInterface": {
+      "additionalProperties": false,
+      "description": "AdditionalNetworkInterface defines a secondary network interface on provisioned nodes. Mirrors an entry in GKE node pool network_config.additional_node_network_configs.",
+      "properties": {
+        "network": {
+          "description": "Network is the VPC network for this interface. When unset, defaults to the cluster's network.",
+          "type": "string"
+        },
+        "subnetwork": {
+          "default": "",
+          "description": "Subnetwork is the subnetwork for this interface. Required.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subnetwork"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.AdvancedMachineFeatures": {
+      "additionalProperties": false,
+      "description": "AdvancedMachineFeatures defines advanced CPU and virtualisation options for a GCE instance.",
+      "properties": {
+        "enableNestedVirtualization": {
+          "description": "EnableNestedVirtualization defines whether the instance can run nested virtual machines. Only supported on Intel-based machine families; not supported on E2, AMD, Arm or Confidential VM instances.",
+          "type": "boolean"
+        },
+        "threadsPerCore": {
+          "description": "ThreadsPerCore is the number of threads per physical core. Machine types default to 2 (simultaneous multithreading); set 1 to disable SMT. With 1 the guest sees half the machine type's vCPUs while GCE still bills the full count, so Karpenter sizes the node at half. Not supported on every family (for example C4A, H3, N4A, T2A, T2D and shared-core types); GCE rejects an unsupported machine type at create.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.Disk": {
+      "additionalProperties": false,
+      "properties": {
+        "boot": {
+          "default": false,
+          "description": "Indicates that this is a boot disk.",
+          "type": "boolean"
+        },
+        "category": {
+          "description": "The category of the disk (e.g., pd-standard, pd-balanced, pd-ssd, pd-extreme).",
+          "type": "string"
+        },
+        "deviceName": {
+          "description": "DeviceName is the device name of a data disk: the guest sees the disk as /dev/disk/by-id/google-\u003cdeviceName\u003e, so node bootstrap can find it by a fixed path. Not supported on the boot disk or a secondary boot disk, whose device names the provider sets. Prefixes that GCE or GKE assign themselves are reserved.",
+          "type": "string"
+        },
+        "kmsKeyName": {
+          "description": "KMSKeyName is the Cloud KMS key to use for disk encryption. Format: projects/{project}/locations/{region}/keyRings/{keyring}/cryptoKeys/{key} Optionally, you can specify a version: projects/{project}/locations/{region}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}",
+          "type": "string"
+        },
+        "kmsKeyServiceAccount": {
+          "description": "KMSKeyServiceAccount is the service account to use for accessing the KMS key. If not specified, the Compute Engine default service account will be used.",
+          "type": "string"
+        },
+        "provisionedIOPS": {
+          "description": "ProvisionedIOPS is the number of I/O operations per second to provision for the disk. Applicable for: pd-extreme (2,500–120,000), hyperdisk-balanced (3,000–160,000), hyperdisk-balanced-high-availability (up to 100,000), and hyperdisk-extreme (up to 350,000).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "provisionedThroughput": {
+          "description": "ProvisionedThroughput is the throughput in MiB/s to provision for the disk. Applicable for: hyperdisk-balanced (140–2,400 MiB/s), hyperdisk-balanced-high-availability (up to 1,200 MiB/s), hyperdisk-throughput (up to 2,400 MiB/s), and hyperdisk-ml (up to 1,200,000 MiB/s).",
+          "format": "int64",
+          "type": "integer"
+        },
+        "secondaryBootImage": {
+          "description": "SecondaryBootImage is the secondary boot disk image name (e.g. global/images/DISK_IMAGE_NAME).",
+          "type": "string"
+        },
+        "secondaryBootMode": {
+          "description": "SecondaryBootMode is the secondary boot disk mode (e.g. CONTAINER_IMAGE_CACHE).",
+          "type": "string"
+        },
+        "sizeGiB": {
+          "default": 0,
+          "description": "SizeGiB is the size of the disk. Unit: GiB",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypePrices": {
+      "additionalProperties": false,
+      "description": "GCECustomMachineTypePrices are decimal-string USD/hour prices, matching the currency representation used at other API boundaries in this codebase to avoid float precision issues over the wire.",
+      "properties": {
+        "onDemand": {
+          "default": "",
+          "description": "OnDemand is the on-demand hourly price in USD.",
+          "type": "string"
+        },
+        "spot": {
+          "default": "",
+          "description": "Spot is the Spot hourly price in USD.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "onDemand",
+        "spot"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypeSpec": {
+      "additionalProperties": false,
+      "description": "GCECustomMachineTypeSpec registers a GCE custom machine type (e.g. n2-custom-8-24576) so it joins the instance type catalog alongside predefined shapes. GCP does not enumerate custom shapes through machineTypes.aggregatedList (the API Karpenter otherwise uses to discover instance types), so a shape must be registered here before it can be scheduled onto.",
+      "properties": {
+        "machineType": {
+          "default": "",
+          "description": "MachineType is the real GCE custom machine type name, e.g. \"n2-custom-8-24576\". Immutable after creation; create a new object to register a different shape.",
+          "type": "string"
+        },
+        "prices": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypePrices",
+          "default": {},
+          "description": "Prices are the hourly prices Karpenter uses for scheduling and consolidation decisions. GCP does not publish prices for custom shapes (unlike predefined ones), so they must be supplied explicitly until the pricing provider can compute them (see proposals/0009)."
+        }
+      },
+      "required": [
+        "machineType",
+        "prices"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GCENodeClassSpec": {
+      "additionalProperties": false,
+      "description": "GCENodeClassSpec is the top level specification for the GCP Karpenter Provider. This will contain the configuration necessary to launch instances in GCP.",
+      "properties": {
+        "advancedMachineFeatures": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.AdvancedMachineFeatures",
+          "description": "AdvancedMachineFeatures configures advanced CPU and virtualisation options for provisioned nodes."
+        },
+        "autoGPUTaint": {
+          "description": "AutoGPUTaint, when true, automatically applies nvidia.com/gpu=present:NoSchedule to any GPU node at provisioning time, regardless of the NodePool configuration. Disabled by default to preserve backward compatibility.",
+          "type": "boolean"
+        },
+        "confidentialInstanceType": {
+          "description": "ConfidentialInstanceType enables Confidential VM for provisioned nodes using the named technology (AMD SEV / SEV-SNP or Intel TDX), providing in-use memory encryption. Leave unset to disable. Only supported on specific machine families.",
+          "type": "string"
+        },
+        "disks": {
+          "description": "Disk defines the disks to attach to the provisioned instance.",
+          "items": {
+            "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.Disk",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "gpuDriverVersion": {
+          "description": "GPUDriverVersion controls which NVIDIA driver version GKE installs on GPU nodes. Mirrors the GKE node pool gpu_driver_installation_config.gpu_driver_version field. Valid values: \"default\" (GKE-recommended stable), \"latest\" (newest, COS only), \"disabled\" (skip automatic installation). Ignored for non-GPU instance types.",
+          "type": "string"
+        },
+        "gpuSharingConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GPUSharingConfig",
+          "description": "GPUSharingConfig lets multiple containers share each physical GPU. Mirrors the GKE node pool guest_accelerator.gpu_sharing_config field. Ignored for non-GPU instance types."
+        },
+        "gvnic": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.VirtualNIC",
+          "description": "GVNIC configures Google Virtual NIC on every network interface of provisioned nodes. When unset, GCE chooses the interface type. Mirrors GKE NodeConfig.gvnic (Terraform node_config.gvnic)."
+        },
+        "imageFamily": {
+          "description": "ImageFamily dictates the instance template used when generating launch templates. If no ImageSelectorTerms alias is specified, this field is required.",
+          "type": "string"
+        },
+        "imageSelectorTerms": {
+          "description": "ImageSelectorTerms is a list of or image selector terms. The terms are ORed.",
+          "items": {
+            "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.ImageSelectorTerm",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kubeletConfiguration": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.KubeletConfiguration",
+          "description": "KubeletConfiguration defines args to be used when configuring kubelet on provisioned nodes. They are a vswitch of the upstream types, recognizing not all options may be supported. Wherever possible, the types and names should reflect the upstream kubelet types."
+        },
+        "labels": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Labels to be applied on the GCE VM instance and its persistent disks. Local SSD scratch disks do not support labels.",
+          "type": "object"
+        },
+        "linuxNodeConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.LinuxNodeConfig",
+          "description": "LinuxNodeConfig configures the Linux kernel of provisioned nodes. Mirrors GKE node pool linux_node_config."
+        },
+        "localSsdMode": {
+          "description": "LocalSsdMode exposes local SSDs as raw devices or kubelet ephemeral storage.",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Metadata contains custom key/value pairs to set as instance metadata. Keys reserved by GKE bootstrap metadata are rejected because the provider owns them.",
+          "type": "object"
+        },
+        "minCpuPlatform": {
+          "description": "MinCpuPlatform is the minimum CPU platform for provisioned nodes, for example \"Intel Ice Lake\" or \"Intel Granite Rapids\". GCE schedules the node on that platform or a newer one. Leave unset to let GCE choose. GCE rejects a platform the machine type does not offer, so restrict the NodePool to machine types that do. Mirrors GKE NodeConfig.minCpuPlatform (Terraform node_config.min_cpu_platform).",
+          "type": "string"
+        },
+        "networkConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.NetworkConfig",
+          "description": "NetworkConfig configures networking for provisioned nodes."
+        },
+        "networkTags": {
+          "description": "NetworkTags is a list of network tags to apply to the node.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preemptionNoticeDuration": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration",
+          "description": "PreemptionNoticeDuration is how long before shutdown GCE flips the instance/preempted metadata key on a Spot VM. Unset (the default) gives no advance notice: the key flips at the same moment the ACPI G2 Soft Off signal is sent. \"120s\" gives a two-minute warning, letting Karpenter start draining before shutdown. GCE currently accepts up to two minutes. Only applies to Spot capacity; ignored for on-demand nodes. Reading the notice requires an agent on the node that watches the metadata key and sets the GCESpotPreempting condition — see docs/spot-preemption.md."
+        },
+        "resourceManagerTags": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "ResourceManagerTags are GCP resource manager (secure) tags bound to the instance at creation. Unlike network tags, binding them is IAM-controlled, so they can be used as targets in network firewall policies, IAM conditions and organization policies. Keys are `tagKeys/{tag_key_id}` or `{org_id|project_id}/{tag_key_short_name}`; values are `tagValues/{tag_value_id}` or `{tag_value_short_name}`. Mirrors GKE node pool resource_manager_tags. The Karpenter service account needs roles/resourcemanager.tagUser on the tag values.",
+          "type": "object"
+        },
+        "serviceAccount": {
+          "description": "ServiceAccount is the GCP IAM service account email to assign to the instance",
+          "type": "string"
+        },
+        "shieldedInstanceConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.ShieldedInstanceConfig",
+          "description": "ShieldedInstanceConfig enables Shielded VM for provisioned nodes: Secure Boot, virtual TPM, and integrity monitoring."
+        },
+        "subnetRangeName": {
+          "description": "SubnetRangeName is the name of the subnetwork secondary IPv4 range from which to allocate pod IP addresses (alias IPs for pods). When set, only this range is considered. Mutually exclusive with subnetRangeNames. If neither field is set, the cluster's default and additional pod ranges on its primary subnetwork are used.\n\nDeprecated: use SubnetRangeNames with a single entry instead.",
+          "type": "string"
+        },
+        "subnetRangeNames": {
+          "description": "SubnetRangeNames is a list of subnetwork secondary IPv4 range names from which to allocate pod IP addresses (alias IPs for pods). When more than one name is listed, the provider prefers the range with the most Compute-reported free IPv4 addresses at launch. Mutually exclusive with subnetRangeName. When set, this list replaces the cluster defaults completely. If neither field is set, the cluster's default and additional pod ranges on its primary subnetwork are used.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "imageSelectorTerms"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GPUSharingConfig": {
+      "additionalProperties": false,
+      "description": "GPUSharingConfig configures GPU sharing on GPU nodes.",
+      "properties": {
+        "maxSharedClientsPerGPU": {
+          "default": 0,
+          "description": "MaxSharedClientsPerGPU is the number of containers that can share one physical GPU. The node advertises this many nvidia.com/gpu per GPU.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "strategy": {
+          "default": "",
+          "description": "Strategy is the GPU sharing strategy.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategy",
+        "maxSharedClientsPerGPU"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.HugepagesConfig": {
+      "additionalProperties": false,
+      "description": "HugepagesConfig defines the static hugepages that a node allocates at boot. Karpenter does not add the hugepages to the instance type capacity. Use a NodeOverlay to advertise the hugepages capacity to the scheduling simulation.",
+      "properties": {
+        "hugepageSize1g": {
+          "description": "HugepageSize1g is the number of 1 GiB hugepages to allocate.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "hugepageSize2m": {
+          "description": "HugepageSize2m is the number of 2 MiB hugepages to allocate.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.ImageSelectorTerm": {
+      "additionalProperties": false,
+      "description": "ImageSelectorTerm defines selection logic for an image used by Karpenter to launch nodes. Exactly one of alias, id, or family (with channel or version) must be set.",
+      "properties": {
+        "alias": {
+          "description": "Deprecated: use Family with Channel or Version instead. Alias specifies which GKE image to select. Valid families include: ContainerOptimizedOS, Ubuntu",
+          "type": "string"
+        },
+        "channel": {
+          "description": "Channel specifies the GKE release channel to follow. Only valid when Family is ContainerOptimizedOS. Use \"cluster\" to track the channel the cluster is enrolled in.",
+          "type": "string"
+        },
+        "family": {
+          "description": "Family specifies the OS image family. Required when using Channel or Version. Valid values: ContainerOptimizedOS, Ubuntu (with an optional OSVersion), and the deprecated Ubuntu2404 and Ubuntu2204, which are equivalent to Ubuntu with osVersion 24.04 and 22.04.",
+          "type": "string"
+        },
+        "id": {
+          "description": "ID specifies a GKE image by its full resource URL.",
+          "type": "string"
+        },
+        "osVersion": {
+          "description": "OSVersion selects the Ubuntu release for family Ubuntu: a release such as \"24.04\", or \"default\" for the release GKE uses by default for the cluster's Kubernetes version. Omitting it for family Ubuntu means \"default\". It is not allowed for other families. A fixed release never changes on its own; \"default\" follows GKE and can change when the cluster is upgraded across a version GKE moved its default at, which drifts nodes to the new image. For cluster versions this Karpenter release has not verified, \"default\" uses GKE's current documented default (24.04) and logs a warning. GKE publishes each release only for some Kubernetes minors; an unavailable release fails image resolution instead of falling back to another release. Version still pins the image build within the release.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Version pins the image to a specific version or \"latest\". For ContainerOptimizedOS: \"latest\" or \"milestone.build.build.build\" (e.g. \"125.19216.104.126\"). For Ubuntu (and the deprecated Ubuntu2404/Ubuntu2204): \"latest\" or \"vYYYYMMDD\" with an optional release letter (e.g. \"v20260416\", \"v20251218a\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.KubeletConfiguration": {
+      "additionalProperties": false,
+      "description": "KubeletConfiguration defines args to be used when configuring kubelet on provisioned nodes. They are a vswitch of the upstream types, recognizing not all options may be supported. Wherever possible, the types and names should reflect the upstream kubelet types. https://pkg.go.dev/k8s.io/kubelet/config/v1beta1#KubeletConfiguration https://github.com/kubernetes/kubernetes/blob/9f82d81e55cafdedab619ea25cabf5d42736dacf/cmd/kubelet/app/options/options.go#L53",
+      "properties": {
+        "clusterDNS": {
+          "description": "clusterDNS is a list of IP addresses for the cluster DNS server. Note that not all providers may use all addresses.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cpuCFSQuota": {
+          "description": "CPUCFSQuota enables CPU CFS quota enforcement for containers that specify CPU limits.",
+          "type": "boolean"
+        },
+        "cpuManagerPolicy": {
+          "description": "CPUManagerPolicy is the kubelet CPU manager policy. With static, containers of Guaranteed pods that request whole CPUs get exclusive cores. Default: none",
+          "type": "string"
+        },
+        "evictionHard": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "EvictionHard is the map of signal names to quantities that define hard eviction thresholds",
+          "type": "object"
+        },
+        "evictionMaxPodGracePeriod": {
+          "description": "EvictionMaxPodGracePeriod is the maximum allowed grace period (in seconds) to use when terminating pods in response to soft eviction thresholds being met.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "evictionSoft": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "EvictionSoft is the map of signal names to quantities that define soft eviction thresholds",
+          "type": "object"
+        },
+        "evictionSoftGracePeriod": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+          },
+          "description": "EvictionSoftGracePeriod is the map of signal names to quantities that define grace periods for each eviction signal",
+          "type": "object"
+        },
+        "failSwapOn": {
+          "description": "FailSwapOn tells the kubelet to fail to start if swap is enabled on the node. Must be explicitly set to false for memorySwap.swapBehavior LimitedSwap, unless linuxNodeConfig.swapConfig creates the swap file: the provider then defaults it to false for the node. Default: true",
+          "type": "boolean"
+        },
+        "imageGCHighThresholdPercent": {
+          "description": "ImageGCHighThresholdPercent is the percent of disk usage after which image garbage collection is always run. The percent is calculated by dividing this field value by 100, so this field must be between 0 and 100, inclusive. When specified, the value must be greater than ImageGCLowThresholdPercent.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "imageGCLowThresholdPercent": {
+          "description": "ImageGCLowThresholdPercent is the percent of disk usage before which image garbage collection is never run. Lowest disk usage to garbage collect to. The percent is calculated by dividing this field value by 100, so the field value must be between 0 and 100, inclusive. When specified, the value must be less than imageGCHighThresholdPercent",
+          "format": "int32",
+          "type": "integer"
+        },
+        "kubeReserved": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "KubeReserved contains resources reserved for Kubernetes system components.",
+          "type": "object"
+        },
+        "maxParallelImagePulls": {
+          "description": "MaxParallelImagePulls sets the maximum number of image pulls in parallel. Values above 1 require SerializeImagePulls to be explicitly set to false. Nodes with many DaemonSets pulling cold images concurrently (a common case right after a fresh node joins the cluster) benefit most from raising this above the kubelet default of 1.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "maxPods": {
+          "description": "MaxPods is an override for the maximum number of pods that can run on a worker node instance. It also sizes the node's pod alias IP range, as GKE max_pods_per_node does: up to 512 pods are supported on GKE Standard clusters, and values above 256 use a /22 range per node.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "memorySwap": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.MemorySwapConfiguration",
+          "description": "MemorySwap configures swap memory available to container workloads. Swap that the provider creates is requested separately through linuxNodeConfig.swapConfig; without it, providing a swap device or file is up to the node image or a DaemonSet."
+        },
+        "podsPerCore": {
+          "description": "PodsPerCore is an override for the number of pods that can run on a worker node instance based on the number of cpu cores. This value cannot exceed MaxPods, so, if MaxPods is a lower value, that value will be used.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "serializeImagePulls": {
+          "description": "SerializeImagePulls, when enabled, tells the kubelet to pull images one at a time. Must be explicitly set to false to set MaxParallelImagePulls above 1. Default: true",
+          "type": "boolean"
+        },
+        "shutdownGracePeriod": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration",
+          "description": "ShutdownGracePeriod is how long the node delays its shutdown so that pods can terminate, for example when GCE stops or deletes the VM. It turns on graceful node shutdown. Spot nodes default to 30s; on-demand nodes default to 0s. Source node pool shutdown settings are not inherited."
+        },
+        "shutdownGracePeriodCriticalPods": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration",
+          "description": "ShutdownGracePeriodCriticalPods is the part of shutdownGracePeriod reserved for critical pods, which terminate after all other pods. Spot nodes default to 15s; on-demand nodes default to 0s. When only shutdownGracePeriod is set, a larger Spot default is lowered to it."
+        },
+        "systemReserved": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "SystemReserved contains resources reserved for OS system daemons and kernel memory.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.LinuxNodeConfig": {
+      "additionalProperties": false,
+      "description": "LinuxNodeConfig defines the Linux kernel options for a provisioned node.",
+      "properties": {
+        "hugepages": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.HugepagesConfig",
+          "description": "Hugepages configures the static hugepages that the node allocates at boot. Mirrors GKE node pool linux_node_config.hugepages_config."
+        },
+        "swapConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.SwapConfig",
+          "description": "SwapConfig configures the swap file that the node creates at boot, before the kubelet starts. Mirrors GKE node pool linux_node_config.swap_config."
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.MemorySwapConfiguration": {
+      "additionalProperties": false,
+      "description": "MemorySwapConfiguration configures swap memory available to container workloads. https://pkg.go.dev/k8s.io/kubelet/config/v1beta1#MemorySwapConfiguration",
+      "properties": {
+        "swapBehavior": {
+          "description": "SwapBehavior is NoSwap (workloads cannot use swap, the kubelet default) or LimitedSwap (a container's swap limit is proportionate to its memory request, for Burstable pods only).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.NetworkConfig": {
+      "additionalProperties": false,
+      "description": "NetworkConfig holds network settings for provisioned nodes.",
+      "properties": {
+        "additionalNetworkInterfaces": {
+          "description": "AdditionalNetworkInterfaces adds secondary network interfaces to provisioned nodes. Each entry must specify a subnetwork. Mirrors GKE node pool network_config.additional_node_network_configs.",
+          "items": {
+            "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.AdditionalNetworkInterface",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "canIpForward": {
+          "description": "CanIPForward enables Compute Engine IP forwarding on all VM interfaces. Defaults to false.",
+          "type": "boolean"
+        },
+        "enablePrivateNodes": {
+          "description": "EnablePrivateNodes controls whether provisioned nodes have internal IP addresses only (no external IP). When unset, defaults to the cluster's EnablePrivateNodes setting. Mirrors GKE node pool network_config.enable_private_nodes.",
+          "type": "boolean"
+        },
+        "subnetwork": {
+          "description": "Subnetwork is the subnetwork for the primary network interface. Format: projects/{project}/regions/{region}/subnetworks/{name} When unset, defaults to the cluster's primary subnetwork. Mirrors GKE node pool network_config.subnetwork.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.ShieldedInstanceConfig": {
+      "additionalProperties": false,
+      "description": "ShieldedInstanceConfig defines the Shielded VM options for a GCE instance.",
+      "properties": {
+        "enableIntegrityMonitoring": {
+          "description": "EnableIntegrityMonitoring defines whether the instance has integrity monitoring enabled.",
+          "type": "boolean"
+        },
+        "enableSecureBoot": {
+          "description": "EnableSecureBoot defines whether the instance has Secure Boot enabled.",
+          "type": "boolean"
+        },
+        "enableVtpm": {
+          "description": "EnableVtpm defines whether the instance has the vTPM enabled.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.SwapBootDiskProfile": {
+      "additionalProperties": false,
+      "description": "SwapBootDiskProfile defines a swap file on the boot disk.",
+      "properties": {
+        "swapSizeGib": {
+          "description": "SwapSizeGib is the size of the swap file in GiB. Omit it to use the automatic size, which GKE derives from the machine's memory: twice the memory up to 8 GiB, plus 8 GiB above that, at most half of the boot disk.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.SwapConfig": {
+      "additionalProperties": false,
+      "description": "SwapConfig defines the swap file that a node creates at boot. The GKE node bootstrap creates the file before the kubelet starts, so the kubelet finds the swap already active at its first start.",
+      "properties": {
+        "bootDiskProfile": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.SwapBootDiskProfile",
+          "description": "BootDiskProfile creates the swap file on the boot disk. Omit it to use the automatic size GKE derives from the machine's memory and the boot disk."
+        },
+        "enabled": {
+          "description": "Enabled creates the swap file on the node. Defaults to false, which neither creates a swap file nor inherits the source node pool's swap.",
+          "type": "boolean"
+        },
+        "encryptionConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.SwapEncryptionConfig",
+          "description": "EncryptionConfig configures the encryption of the swap file. The swap file is encrypted with a key that the node generates at boot, unless encryptionConfig.disabled is true."
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.SwapEncryptionConfig": {
+      "additionalProperties": false,
+      "description": "SwapEncryptionConfig defines the encryption of the swap file.",
+      "properties": {
+        "disabled": {
+          "description": "Disabled turns off the encryption of the swap file.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.VirtualNIC": {
+      "additionalProperties": false,
+      "description": "VirtualNIC configures the Google Virtual NIC (gVNIC) feature, matching GKE VirtualNIC.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "Enabled selects GVNIC when true and VIRTIO_NET when false on every interface. GCE rejects a type unsupported by the machine series or node image.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.Taint": {
+      "additionalProperties": false,
+      "description": "The node this Taint is attached to has the \"effect\" on any pod that does not tolerate the Taint.",
+      "properties": {
+        "effect": {
+          "default": "",
+          "description": "Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.\n\nPossible enum values:\n - `\"NoExecute\"` Evict any already-running pods that do not tolerate the taint. Currently enforced by NodeController.\n - `\"NoSchedule\"` Do not allow new pods to schedule onto the node unless they tolerate the taint, but allow all pods submitted to Kubelet without going through the scheduler to start, and allow all already-running pods to continue running. Enforced by the scheduler.\n - `\"PreferNoSchedule\"` Like TaintEffectNoSchedule, but the scheduler tries not to schedule new pods onto the node, rather than prohibiting new pods from scheduling onto the node entirely. Enforced by the scheduler.",
+          "enum": [
+            "NoExecute",
+            "NoSchedule",
+            "PreferNoSchedule"
+          ],
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "Required. The taint key to be applied to a node.",
+          "type": "string"
+        },
+        "timeAdded": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time",
+          "description": "TimeAdded represents the time at which the taint was added."
+        },
+        "value": {
+          "description": "The taint value corresponding to the taint key.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "effect"
+      ],
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.api.resource.Quantity": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Duration": {
+      "description": "Duration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. In particular, it marshals into strings, which can be used as map keys in json.",
+      "type": "string"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Time": {
+      "description": "Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "metachart.api.gcp.k8s.karpenter.v1alpha1.GCECustomMachineType": {
+      "additionalProperties": false,
+      "description": "GCECustomMachineType registers a GCE custom machine type so the instance type provider can discover it, price it, and make it available for scheduling like any predefined shape.\n\nSee proposals/0009-custom-machine-type-catalog.md.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypeSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.k8s.gcp",
+          "kind": "GCECustomMachineType",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.gcp.k8s.karpenter.v1alpha1.GCENodeClass": {
+      "additionalProperties": false,
+      "description": "GCENodeClass defines GCP-specific node configuration (image, disks, network, labels, kubelet and metadata settings) applied to the GCE instances Karpenter launches.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GCENodeClassSpec",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.k8s.gcp",
+          "kind": "GCENodeClass",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.meta.v1.ObjectMeta": {
+      "additionalProperties": false,
+      "description": "ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create.",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations",
+          "type": "object"
+        },
+        "checksums": {
+          "$ref": "#/definitions/metachart.interface.checksums"
+        },
+        "finalizers": {
+          "description": "Must be empty before the object is deleted from the registry. Each entry is an identifier for the responsible component that will remove the entry from the list. If the deletionTimestamp of the object is non-nil, entries in this list can only be removed. Finalizers may be processed and removed in any order.  Order is NOT enforced because it introduces significant risk of stuck finalizers. finalizers is a shared field, any actor with permission can reorder it. If the finalizer list is processed in order, then this can lead to a situation in which the component responsible for the first finalizer in the list is waiting for a signal (field value, external system, or other) produced by a component responsible for a finalizer later in the list, resulting in a deadlock. Without enforced ordering finalizers are free to order amongst themselves and are not vulnerable to ordering changes in the list.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "labels": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels",
+          "type": "object"
+        },
+        "name": {
+          "description": "Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names",
+          "type": "string"
+        },
+        "namespace": {
+          "description": "Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the \"default\" namespace, but \"default\" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.\n\nMust be a DNS_LABEL. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "metachart.api.sh.karpenter.v1.NodeClaim": {
+      "additionalProperties": false,
+      "description": "NodeClaim is the Schema for the NodeClaims API",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClaimSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.sh",
+          "kind": "NodeClaim",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.sh.karpenter.v1.NodePool": {
+      "additionalProperties": false,
+      "description": "NodePool is the Schema for the NodePools API",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodePoolSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.sh",
+          "kind": "NodePool",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.sh.karpenter.v1alpha1.NodeOverlay": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1alpha1.NodeOverlaySpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.sh",
+          "kind": "NodeOverlay",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.interface.FQDNitem": {
+      "pattern": "^[a-z][0-9a-z]*(-[0-9a-z]+)*$",
+      "type": "string"
+    },
+    "metachart.interface.boolean": {
+      "description": "Boolean flag. A string is rendered as a Go template with the chart context and must produce `true` or `false`",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "metachart.interface.checksumEntryList": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/definitions/metachart.interface.FQDNitem"
+          },
+          "type": "array"
+        },
+        {
+          "enum": [
+            "*"
+          ]
+        }
+      ]
+    },
+    "metachart.interface.checksums": {
+      "properties": {
+        "gcecustommachinetypes": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "gcenodeclasses": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "nodeclaims": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "nodeoverlays": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "nodepools": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        }
+      },
+      "type": "object"
+    },
+    "metachart.interface.context": {
+      "description": "Facts about the resource, free form. The resource context is the release `context` merged with `settings.\u003ckind\u003e.defaults.context` and with this key (the resource wins), exposed to the preprocessors and to every template of the resource as `$.Metachart.Resource.context`; never rendered into the object",
+      "type": "object"
+    },
+    "sh.karpenter.v1.Budget": {
+      "additionalProperties": false,
+      "description": "Budget defines when Karpenter will restrict the number of Node Claims that can be terminating simultaneously.",
+      "properties": {
+        "duration": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration",
+          "description": "Duration determines how long a Budget is active since each Schedule hit. Only minutes and hours are accepted, as cron does not work in seconds. If omitted, the budget is always active. This is required if Schedule is set. This regex has an optional 0s at the end since the duration.String() always adds a 0s at the end."
+        },
+        "nodes": {
+          "default": "",
+          "description": "Nodes dictates the maximum number of NodeClaims owned by this NodePool that can be terminating at once. This is calculated by counting nodes that have a deletion timestamp set, or are actively being deleted by Karpenter. This field is required when specifying a budget. This cannot be of type intstr.IntOrString since kubebuilder doesn't support pattern checking for int nodes for IntOrString nodes. Ref: https://github.com/kubernetes-sigs/controller-tools/blob/55efe4be40394a288216dab63156b0a64fb82929/pkg/crd/markers/validation.go#L379-L388",
+          "type": "string"
+        },
+        "reasons": {
+          "description": "reasons is a list of disruption methods that this budget applies to. If Reasons is not set, this budget applies to all methods. Otherwise, this will apply to each reason defined. allowed reasons are Underutilized, Empty, Drifted, and Unhealthy.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "schedule": {
+          "description": "Schedule specifies when a budget begins being active, following the upstream cronjob syntax. If omitted, the budget is always active. Timezones are not supported. This field is required if Duration is set.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nodes"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.Disruption": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "description": "Budgets is a list of Budgets. If there are multiple active budgets, Karpenter uses the most restrictive value. If left undefined, this will default to one budget with a value to 10%.",
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1.Budget",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "consolidateAfter": {
+          "$ref": "#/definitions/sh.karpenter.v1.NillableDuration",
+          "description": "ConsolidateAfter is the duration the controller will wait before attempting to terminate nodes that are underutilized. Refer to ConsolidationPolicy for how underutilization is considered. When replicas is set, ConsolidateAfter is simply ignored."
+        },
+        "consolidationPolicy": {
+          "description": "ConsolidationPolicy describes which nodes Karpenter can disrupt through its consolidation algorithm. Valid values: \"WhenEmpty\", \"WhenEmptyOrUnderutilized\", \"Balanced\". When replicas is set, ConsolidationPolicy is simply ignored.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.karpenter.v1.NillableDuration": {
+      "description": "Duration string, e.g. \"720h\", or \"Never\" to disable. Overrides the definition generated from the Go sources, which describes the type as an object while the API accepts a string.",
+      "pattern": "^(([0-9]+(s|m|h))+|Never)$",
+      "type": "string"
+    },
+    "sh.karpenter.v1.NodeClaimSpec": {
+      "additionalProperties": false,
+      "description": "NodeClaimSpec describes the desired state of the NodeClaim",
+      "properties": {
+        "expireAfter": {
+          "$ref": "#/definitions/sh.karpenter.v1.NillableDuration",
+          "description": "ExpireAfter is the duration the controller will wait before terminating a node, measured from when the node is created. This is useful to implement features like eventually consistent node upgrade, memory leak protection, and disruption testing."
+        },
+        "nodeClassRef": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClassReference",
+          "description": "NodeClassRef is a reference to an object that defines provider specific configuration"
+        },
+        "requirements": {
+          "description": "Requirements are layered with GetLabels and applied to every node.",
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1.NodeSelectorRequirementWithMinValues",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "resources": {
+          "$ref": "#/definitions/sh.karpenter.v1.ResourceRequirements",
+          "default": {},
+          "description": "Resources models the resource requirements for the NodeClaim to launch"
+        },
+        "startupTaints": {
+          "description": "startupTaints are taints that are applied to nodes upon startup which are expected to be removed automatically within a short period of time, typically by a DaemonSet that tolerates the taint. These are commonly used by daemonsets to allow initialization and enforce startup ordering.  StartupTaints are ignored for provisioning purposes in that pods are not required to tolerate a StartupTaint in order to have nodes provisioned for them.",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "taints": {
+          "description": "taints will be applied to the NodeClaim's node.",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "terminationGracePeriod": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration",
+          "description": "TerminationGracePeriod is the maximum duration the controller will wait before forcefully deleting the pods on a node, measured from when deletion is first initiated.\n\nWarning: this feature takes precedence over a Pod's terminationGracePeriodSeconds value, and bypasses any blocked PDBs or the karpenter.sh/do-not-disrupt annotation.\n\nThis field is intended to be used by cluster administrators to enforce that nodes can be cycled within a given time period. When set, drifted nodes will begin draining even if there are pods blocking eviction. Draining will respect PDBs and the do-not-disrupt annotation until the TGP is reached.\n\nKarpenter will preemptively delete pods so their terminationGracePeriodSeconds align with the node's terminationGracePeriod. If a pod would be terminated without being granted its full terminationGracePeriodSeconds prior to the node timeout, that pod will be deleted at T = node timeout - pod terminationGracePeriodSeconds.\n\nThe feature can also be used to allow maximum time limits for long-running jobs which can delay node termination with preStop hooks. If left undefined, the controller will wait indefinitely for pods to be drained."
+        }
+      },
+      "required": [
+        "requirements",
+        "nodeClassRef"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeClaimTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "$ref": "#/definitions/sh.karpenter.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClaimTemplateSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeClaimTemplateSpec": {
+      "additionalProperties": false,
+      "description": "NodeClaimTemplateSpec describes the desired state of the NodeClaim in the Nodepool NodeClaimTemplateSpec is used in the NodePool's NodeClaimTemplate, with the resource requests omitted since users are not able to set resource requests in the NodePool.",
+      "properties": {
+        "expireAfter": {
+          "$ref": "#/definitions/sh.karpenter.v1.NillableDuration",
+          "description": "ExpireAfter is the duration the controller will wait before terminating a node, measured from when the node is created. This is useful to implement features like eventually consistent node upgrade, memory leak protection, and disruption testing."
+        },
+        "nodeClassRef": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClassReference",
+          "description": "NodeClassRef is a reference to an object that defines provider specific configuration"
+        },
+        "requirements": {
+          "description": "Requirements are layered with GetLabels and applied to every node.",
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1.NodeSelectorRequirementWithMinValues",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "startupTaints": {
+          "description": "startupTaints are taints that are applied to nodes upon startup which are expected to be removed automatically within a short period of time, typically by a DaemonSet that tolerates the taint. These are commonly used by daemonsets to allow initialization and enforce startup ordering.  StartupTaints are ignored for provisioning purposes in that pods are not required to tolerate a StartupTaint in order to have nodes provisioned for them.",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "taints": {
+          "description": "taints will be applied to the NodeClaim's node.",
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "terminationGracePeriod": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration",
+          "description": "TerminationGracePeriod is the maximum duration the controller will wait before forcefully deleting the pods on a node, measured from when deletion is first initiated.\n\nWarning: this feature takes precedence over a Pod's terminationGracePeriodSeconds value, and bypasses any blocked PDBs or the karpenter.sh/do-not-disrupt annotation.\n\nThis field is intended to be used by cluster administrators to enforce that nodes can be cycled within a given time period. When set, drifted nodes will begin draining even if there are pods blocking eviction. Draining will respect PDBs and the do-not-disrupt annotation until the TGP is reached.\n\nKarpenter will preemptively delete pods so their terminationGracePeriodSeconds align with the node's terminationGracePeriod. If a pod would be terminated without being granted its full terminationGracePeriodSeconds prior to the node timeout, that pod will be deleted at T = node timeout - pod terminationGracePeriodSeconds.\n\nThe feature can also be used to allow maximum time limits for long-running jobs which can delay node termination with preStop hooks. If left undefined, the controller will wait indefinitely for pods to be drained."
+        }
+      },
+      "required": [
+        "requirements",
+        "nodeClassRef"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeClassReference": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "default": "",
+          "description": "API version of the referent",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "description": "Kind of the referent; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds\"",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "description": "Name of the referent; More info: http://kubernetes.io/docs/user-guide/identifiers#names",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "group"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodePoolSpec": {
+      "additionalProperties": false,
+      "description": "NodePoolSpec is the top level nodepool specification. Nodepools launch nodes in response to pods that are unschedulable. A single nodepool is capable of managing a diverse set of nodes. Node properties are determined from a combination of nodepool and pod scheduling constraints.",
+      "properties": {
+        "disruption": {
+          "$ref": "#/definitions/sh.karpenter.v1.Disruption",
+          "default": {},
+          "description": "Disruption contains the parameters that relate to Karpenter's disruption logic"
+        },
+        "limits": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "description": "Limits define a set of bounds for provisioning capacity. Limits other than limits.nodes is not supported when replicas is set.",
+          "type": "object"
+        },
+        "replicas": {
+          "description": "Replicas is the desired number of nodes for the NodePool. When specified, the NodePool will maintain this fixed number of replicas rather than scaling based on pod demand. When replicas is set:\n  - The following fields are ignored:\n      * disruption.consolidationPolicy\n      * disruption.consolidateAfter\n  - Only limits.nodes is supported; other resource limits (e.g., CPU, memory) must not be specified.\n  - Weight is not supported.\nNote: This field is alpha.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "template": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClaimTemplate",
+          "default": {},
+          "description": "Template contains the template of possibilities for the provisioning logic to launch a NodeClaim with. NodeClaims launched from this NodePool will often be further constrained than the template specifies."
+        },
+        "weight": {
+          "description": "Weight is the priority given to the nodepool during scheduling. A higher numerical weight indicates that this nodepool will be ordered ahead of other nodepools with lower weights. A nodepool with no weight will be treated as if it is a nodepool with a weight of 0. Weight is not supported when replicas is set.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "template"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeSelectorRequirementWithMinValues": {
+      "additionalProperties": false,
+      "description": "A node selector requirement is a selector that contains values, a key, an operator that relates the key and values and minValues that represent the requirement to have at least that many values.",
+      "properties": {
+        "key": {
+          "default": "",
+          "description": "The label key that the selector applies to.",
+          "type": "string"
+        },
+        "minValues": {
+          "description": "This field is ALPHA and can be dropped or replaced at any time MinValues is the minimum number of unique values required to define the flexibility of the specific requirement.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "operator": {
+          "description": "Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, Lt, Gte, and Lte.\n\nPossible enum values:\n - `\"DoesNotExist\"`\n - `\"Exists\"`\n - `\"Gt\"`\n - `\"Gte\"`\n - `\"In\"`\n - `\"Lt\"`\n - `\"Lte\"`\n - `\"NotIn\"`",
+          "enum": [
+            "DoesNotExist",
+            "Exists",
+            "Gt",
+            "Gte",
+            "In",
+            "Lt",
+            "Lte",
+            "NotIn"
+          ],
+          "type": "string"
+        },
+        "values": {
+          "description": "An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt, Lt, Gte, or Lte, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "required": [
+        "key",
+        "operator"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.ObjectMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations",
+          "type": "object",
+          "x-kubernetes-map-type": "granular"
+        },
+        "labels": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "description": "labels is a map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels",
+          "type": "object",
+          "x-kubernetes-map-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "sh.karpenter.v1.ResourceRequirements": {
+      "additionalProperties": false,
+      "description": "ResourceRequirements models the required resources for the NodeClaim to launch Ths will eventually be transformed into v1.ResourceRequirements when we support resources.limits",
+      "properties": {
+        "requests": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "description": "Requests describes the minimum required resources for the NodeClaim to launch",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "sh.karpenter.v1alpha1.NodeOverlaySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "description": "Capacity adds extended resources only, and does not replace any existing resources. These extended resources are appended to the node's existing resource list. Note: This field does not modify or override standard resources like cpu, memory, ephemeral-storage, or pods.",
+          "type": "object"
+        },
+        "price": {
+          "description": "Price specifies amount for an instance types that match the specified labels. Users can override prices using a signed float representing the price override",
+          "type": "string"
+        },
+        "priceAdjustment": {
+          "description": "PriceAdjustment specifies the price change for matching instance types. Accepts either: - A fixed price modifier (e.g., -0.5, 1.2) - A percentage modifier (e.g., +10% for increase, -15% for decrease)",
+          "type": "string"
+        },
+        "requirements": {
+          "description": "requirements constrain when this NodeOverlay is applied during scheduling simulations. These requirements can match: - Well-known labels (e.g., node.kubernetes.io/instance-type, karpenter.sh/nodepool) - Custom labels from NodePool's spec.template.labels",
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1alpha1.NodeSelectorRequirement",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "weight": {
+          "description": "Weight defines the priority of this NodeOverlay when overriding node attributes. NodeOverlays with higher numerical weights take precedence over those with lower weights. If no weight is specified, the NodeOverlay is treated as having a weight of 0. When multiple NodeOverlays have identical weights, they are merged in alphabetical order.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requirements"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1alpha1.NodeSelectorRequirement": {
+      "additionalProperties": false,
+      "description": "A node selector requirement is a selector that contains values, a key, an operator that relates the key and values to have at least that many values.",
+      "properties": {
+        "key": {
+          "default": "",
+          "description": "The label key that the selector applies to.",
+          "type": "string"
+        },
+        "operator": {
+          "description": "Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, Lt, Gte, and Lte.\n\nPossible enum values:\n - `\"DoesNotExist\"`\n - `\"Exists\"`\n - `\"Gt\"`\n - `\"Gte\"`\n - `\"In\"`\n - `\"Lt\"`\n - `\"Lte\"`\n - `\"NotIn\"`",
+          "enum": [
+            "DoesNotExist",
+            "Exists",
+            "Gt",
+            "Gte",
+            "In",
+            "Lt",
+            "Lte",
+            "NotIn"
+          ],
+          "type": "string"
+        },
+        "values": {
+          "description": "An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt, Lt, Gte, or Lte, the values array must have a single element, which will be interpreted as an integer.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "required": [
+        "key",
+        "operator"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "context": {
+      "description": "Release context: free form facts used by templates. Merged with `global.context` before rendering and inherited by every resource as the bottom layer of its own `context` ($.Metachart.Resource.context)",
+      "type": "object"
+    },
+    "fullnameOverride": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/metachart.interface.FQDNitem"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gcecustommachinetypes": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCECustomMachineType"
+        }
+      },
+      "type": "object"
+    },
+    "gcenodeclasses": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCENodeClass"
+        }
+      },
+      "type": "object"
+    },
+    "global": {
+      "description": "Values shared with sub-charts. `settings`, `context` and every root key marked `global: true` in the chart config are merged into the top-level keys of the same name before rendering: local keys win, dictionaries merge recursively, lists are concatenated",
+      "properties": {
+        "context": {
+          "$ref": "#/properties/context"
+        },
+        "settings": {
+          "$ref": "#/properties/settings"
+        }
+      },
+      "type": "object"
+    },
+    "nodeclaims": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodeClaim"
+        }
+      },
+      "type": "object"
+    },
+    "nodeoverlays": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.karpenter.v1alpha1.NodeOverlay"
+        }
+      },
+      "type": "object"
+    },
+    "nodepools": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodePool"
+        }
+      },
+      "type": "object"
+    },
+    "settings": {
+      "additionalProperties": false,
+      "properties": {
+        "gcecustommachinetypes": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCECustomMachineType"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "gcenodeclasses": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCENodeClass"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "global": {
+          "additionalProperties": false,
+          "properties": {
+            "annotations": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "nodeclaims": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodeClaim"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "nodeoverlays": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.karpenter.v1alpha1.NodeOverlay"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "nodepools": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodePool"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

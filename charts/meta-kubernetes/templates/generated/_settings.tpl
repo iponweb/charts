@@ -141,3 +141,8 @@ validatingwebhookconfigurations:
   kindCamelCase: ValidatingWebhookConfiguration
   preprocess: false
 {{- end }}
+
+{{- /* Root keys merged from global.<key> by metachart.applyGlobal; settings is always merged */}}
+{{- define "metachart.globalKeys" }}
+[]
+{{- end }}

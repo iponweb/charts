@@ -25,7 +25,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "clientConfig": {
           "$ref": "#/definitions/io.k8s.api.admissionregistration.v1.WebhookClientConfig"
@@ -64,7 +65,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.admissionregistration.v1.RuleWithOperations"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "sideEffects": {
           "type": "string"
@@ -149,7 +151,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "clientConfig": {
           "$ref": "#/definitions/io.k8s.api.admissionregistration.v1.WebhookClientConfig"
@@ -185,7 +188,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.admissionregistration.v1.RuleWithOperations"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "sideEffects": {
           "type": "string"
@@ -258,6 +262,33 @@
       },
       "type": "object"
     },
+    "io.k8s.api.apps.v1.DeploymentSchedulingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "disruptionMode": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupDisruptionMode"
+        },
+        "resourceClaims": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim"
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "name",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "schedulingConstraints": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingConstraints"
+        },
+        "schedulingPolicy": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingPolicy"
+        }
+      },
+      "type": "object"
+    },
     "io.k8s.api.apps.v1.DeploymentSpec": {
       "additionalProperties": false,
       "properties": {
@@ -279,6 +310,9 @@
         "revisionHistoryLimit": {
           "format": "int32",
           "type": "integer"
+        },
+        "scheduling": {
+          "$ref": "#/definitions/io.k8s.api.apps.v1.DeploymentSchedulingConfiguration"
         },
         "selector": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
@@ -408,13 +442,13 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PersistentVolumeClaim"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
         "selector",
-        "template",
-        "serviceName"
+        "template"
       ],
       "type": "object"
     },
@@ -523,6 +557,9 @@
         "stabilizationWindowSeconds": {
           "format": "int32",
           "type": "integer"
+        },
+        "tolerance": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
         }
       },
       "type": "object"
@@ -723,6 +760,33 @@
       ],
       "type": "object"
     },
+    "io.k8s.api.batch.v1.JobSchedulingConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "disruptionMode": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupDisruptionMode"
+        },
+        "resourceClaims": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim"
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "name",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "schedulingConstraints": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingConstraints"
+        },
+        "schedulingPolicy": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingPolicy"
+        }
+      },
+      "type": "object"
+    },
     "io.k8s.api.batch.v1.JobSpec": {
       "additionalProperties": false,
       "properties": {
@@ -745,6 +809,9 @@
           "format": "int32",
           "type": "integer"
         },
+        "managedBy": {
+          "type": "string"
+        },
         "manualSelector": {
           "type": "boolean"
         },
@@ -762,8 +829,14 @@
         "podReplacementPolicy": {
           "type": "string"
         },
+        "scheduling": {
+          "$ref": "#/definitions/io.k8s.api.batch.v1.JobSchedulingConfiguration"
+        },
         "selector": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        },
+        "successPolicy": {
+          "$ref": "#/definitions/io.k8s.api.batch.v1.SuccessPolicy"
         },
         "suspend": {
           "type": "boolean"
@@ -791,6 +864,9 @@
           "$ref": "#/definitions/io.k8s.api.batch.v1.JobSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object"
     },
     "io.k8s.api.batch.v1.PodFailurePolicy": {
@@ -804,9 +880,6 @@
           "x-kubernetes-list-type": "atomic"
         }
       },
-      "required": [
-        "rules"
-      ],
       "type": "object"
     },
     "io.k8s.api.batch.v1.PodFailurePolicyOnExitCodesRequirement": {
@@ -844,8 +917,7 @@
         }
       },
       "required": [
-        "type",
-        "status"
+        "type"
       ],
       "type": "object"
     },
@@ -853,6 +925,9 @@
       "additionalProperties": false,
       "properties": {
         "action": {
+          "type": "string"
+        },
+        "name": {
           "type": "string"
         },
         "onExitCodes": {
@@ -869,6 +944,35 @@
       "required": [
         "action"
       ],
+      "type": "object"
+    },
+    "io.k8s.api.batch.v1.SuccessPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.batch.v1.SuccessPolicyRule"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "required": [
+        "rules"
+      ],
+      "type": "object"
+    },
+    "io.k8s.api.batch.v1.SuccessPolicyRule": {
+      "additionalProperties": false,
+      "properties": {
+        "succeededCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "succeededIndexes": {
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "io.k8s.api.certificates.v1.CertificateSigningRequestSpec": {
@@ -896,8 +1000,7 @@
         },
         "request": {
           "format": "byte",
-          "type": "string",
-          "x-kubernetes-list-type": "atomic"
+          "type": "string"
         },
         "signerName": {
           "type": "string"
@@ -918,7 +1021,8 @@
       },
       "required": [
         "request",
-        "signerName"
+        "signerName",
+        "usages"
       ],
       "type": "object"
     },
@@ -958,6 +1062,29 @@
         }
       },
       "type": "object"
+    },
+    "io.k8s.api.core.v1.AppArmorProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "localhostProfile": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-kubernetes-unions": [
+        {
+          "discriminator": "type",
+          "fields-to-discriminateBy": {
+            "localhostProfile": "LocalhostProfile"
+          }
+        }
+      ]
     },
     "io.k8s.api.core.v1.AzureDiskVolumeSource": {
       "additionalProperties": false,
@@ -1105,13 +1232,15 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "drop": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -1123,7 +1252,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "path": {
           "type": "string"
@@ -1153,7 +1283,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "path": {
           "type": "string"
@@ -1174,6 +1305,15 @@
       "required": [
         "monitors"
       ],
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.CgroupOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "mountMode": {
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "io.k8s.api.core.v1.CinderPersistentVolumeSource": {
@@ -1218,18 +1358,6 @@
       ],
       "type": "object"
     },
-    "io.k8s.api.core.v1.ClaimSource": {
-      "additionalProperties": false,
-      "properties": {
-        "resourceClaimName": {
-          "type": "string"
-        },
-        "resourceClaimTemplateName": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
     "io.k8s.api.core.v1.ClientIPConfig": {
       "additionalProperties": false,
       "properties": {
@@ -1257,6 +1385,10 @@
         },
         "signerName": {
           "type": "string"
+        },
+        "user": {
+          "format": "int64",
+          "type": "integer"
         }
       },
       "required": [
@@ -1302,7 +1434,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.KeyToPath"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "name": {
           "type": "string"
@@ -1320,11 +1453,16 @@
           "format": "int32",
           "type": "integer"
         },
+        "defaultUser": {
+          "format": "int64",
+          "type": "integer"
+        },
         "items": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.KeyToPath"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "name": {
           "type": "string"
@@ -1342,19 +1480,25 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "command": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "env": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.EnvVar"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -1362,7 +1506,11 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.EnvFromSource"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "hostCgroupNamespace": {
+          "type": "boolean"
         },
         "image": {
           "type": "string"
@@ -1408,6 +1556,13 @@
         "restartPolicy": {
           "type": "string"
         },
+        "restartPolicyRules": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.ContainerRestartRule"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
         "securityContext": {
           "$ref": "#/definitions/io.k8s.api.core.v1.SecurityContext"
         },
@@ -1434,6 +1589,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.VolumeDevice"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "devicePath"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "devicePath",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -1442,6 +1601,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.VolumeMount"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "mountPath"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "mountPath",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -1496,6 +1659,41 @@
       ],
       "type": "object"
     },
+    "io.k8s.api.core.v1.ContainerRestartRule": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "exitCodes": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ContainerRestartRuleOnExitCodes"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.ContainerRestartRuleOnExitCodes": {
+      "additionalProperties": false,
+      "properties": {
+        "operator": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        }
+      },
+      "required": [
+        "operator"
+      ],
+      "type": "object"
+    },
     "io.k8s.api.core.v1.DownwardAPIProjection": {
       "additionalProperties": false,
       "properties": {
@@ -1503,7 +1701,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.DownwardAPIVolumeFile"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -1523,6 +1722,10 @@
         },
         "resourceFieldRef": {
           "$ref": "#/definitions/io.k8s.api.core.v1.ResourceFieldSelector"
+        },
+        "user": {
+          "format": "int64",
+          "type": "integer"
         }
       },
       "required": [
@@ -1537,11 +1740,16 @@
           "format": "int32",
           "type": "integer"
         },
+        "defaultUser": {
+          "format": "int64",
+          "type": "integer"
+        },
         "items": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.DownwardAPIVolumeFile"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -1551,6 +1759,10 @@
       "properties": {
         "medium": {
           "type": "string"
+        },
+        "mode": {
+          "format": "int32",
+          "type": "integer"
         },
         "sizeLimit": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
@@ -1600,6 +1812,9 @@
         "fieldRef": {
           "$ref": "#/definitions/io.k8s.api.core.v1.ObjectFieldSelector"
         },
+        "fileKeyRef": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.FileKeySelector"
+        },
         "resourceFieldRef": {
           "$ref": "#/definitions/io.k8s.api.core.v1.ResourceFieldSelector"
         },
@@ -1616,19 +1831,25 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "command": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "env": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.EnvVar"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -1636,7 +1857,11 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.EnvFromSource"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "hostCgroupNamespace": {
+          "type": "boolean"
         },
         "image": {
           "type": "string"
@@ -1682,6 +1907,13 @@
         "restartPolicy": {
           "type": "string"
         },
+        "restartPolicyRules": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.ContainerRestartRule"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
         "securityContext": {
           "$ref": "#/definitions/io.k8s.api.core.v1.SecurityContext"
         },
@@ -1711,6 +1943,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.VolumeDevice"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "devicePath"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "devicePath",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -1719,6 +1955,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.VolumeMount"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "mountPath"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "mountPath",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -1738,7 +1978,28 @@
           "$ref": "#/definitions/io.k8s.api.core.v1.PersistentVolumeClaimTemplate"
         }
       },
+      "required": [
+        "volumeClaimTemplate"
+      ],
       "type": "object"
+    },
+    "io.k8s.api.core.v1.EvictionResponder": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "priority": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "priority"
+      ],
+      "type": "object",
+      "x-kubernetes-map-type": "atomic"
     },
     "io.k8s.api.core.v1.ExecAction": {
       "additionalProperties": false,
@@ -1747,7 +2008,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -1769,16 +2031,42 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "wwids": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
+    },
+    "io.k8s.api.core.v1.FileKeySelector": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string"
+        },
+        "volumeName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "volumeName",
+        "path",
+        "key"
+      ],
+      "type": "object",
+      "x-kubernetes-map-type": "atomic"
     },
     "io.k8s.api.core.v1.FlexPersistentVolumeSource": {
       "additionalProperties": false,
@@ -1871,6 +2159,9 @@
     "io.k8s.api.core.v1.GRPCAction": {
       "additionalProperties": false,
       "properties": {
+        "mode": {
+          "type": "string"
+        },
         "port": {
           "format": "int32",
           "type": "integer"
@@ -1953,13 +2244,17 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.HTTPHeader"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "path": {
           "type": "string"
         },
         "port": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+        },
+        "protocol": {
+          "type": "string"
         },
         "scheme": {
           "type": "string"
@@ -1993,12 +2288,16 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "ip": {
           "type": "string"
         }
       },
+      "required": [
+        "ip"
+      ],
       "type": "object"
     },
     "io.k8s.api.core.v1.HostPathVolumeSource": {
@@ -2045,7 +2344,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "readOnly": {
           "type": "boolean"
@@ -2059,8 +2359,7 @@
       },
       "required": [
         "targetPortal",
-        "iqn",
-        "lun"
+        "iqn"
       ],
       "type": "object"
     },
@@ -2093,7 +2392,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "readOnly": {
           "type": "boolean"
@@ -2107,9 +2407,20 @@
       },
       "required": [
         "targetPortal",
-        "iqn",
-        "lun"
+        "iqn"
       ],
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.ImageVolumeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "pullPolicy": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "io.k8s.api.core.v1.KeyToPath": {
@@ -2124,6 +2435,10 @@
         },
         "path": {
           "type": "string"
+        },
+        "user": {
+          "format": "int64",
+          "type": "integer"
         }
       },
       "required": [
@@ -2140,6 +2455,9 @@
         },
         "preStop": {
           "$ref": "#/definitions/io.k8s.api.core.v1.LifecycleHandler"
+        },
+        "stopSignal": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -2211,7 +2529,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.LimitRangeItem"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -2254,9 +2573,6 @@
           "type": "string"
         }
       },
-      "required": [
-        "status"
-      ],
       "type": "object"
     },
     "io.k8s.api.core.v1.NFSVolumeSource": {
@@ -2285,7 +2601,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -2297,7 +2614,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PreferredSchedulingTerm"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "requiredDuringSchedulingIgnoredDuringExecution": {
           "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelector"
@@ -2312,7 +2630,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelectorTerm"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -2334,7 +2653,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -2350,13 +2670,15 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelectorRequirement"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "matchFields": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelectorRequirement"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object",
@@ -2475,7 +2797,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "dataSource": {
           "$ref": "#/definitions/io.k8s.api.core.v1.TypedLocalObjectReference"
@@ -2511,7 +2834,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "allocatedResourceStatuses": {
           "additionalProperties": {
@@ -2537,11 +2861,18 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.PersistentVolumeClaimCondition"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "type",
           "x-kubernetes-patch-strategy": "merge"
         },
         "currentVolumeAttributesClassName": {
           "type": "string"
+        },
+        "healthStatus": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.VolumeHealthStatus"
         },
         "modifyVolumeStatus": {
           "$ref": "#/definitions/io.k8s.api.core.v1.ModifyVolumeStatus"
@@ -2589,7 +2920,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "awsElasticBlockStore": {
           "$ref": "#/definitions/io.k8s.api.core.v1.AWSElasticBlockStoreVolumeSource"
@@ -2647,7 +2979,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "nfs": {
           "$ref": "#/definitions/io.k8s.api.core.v1.NFSVolumeSource"
@@ -2713,13 +3046,15 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.WeightedPodAffinityTerm"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "requiredDuringSchedulingIgnoredDuringExecution": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PodAffinityTerm"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -2751,7 +3086,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "topologyKey": {
           "type": "string"
@@ -2769,15 +3105,56 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.WeightedPodAffinityTerm"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "requiredDuringSchedulingIgnoredDuringExecution": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PodAffinityTerm"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.PodCertificateProjection": {
+      "additionalProperties": false,
+      "properties": {
+        "certificateChainPath": {
+          "type": "string"
+        },
+        "credentialBundlePath": {
+          "type": "string"
+        },
+        "keyPath": {
+          "type": "string"
+        },
+        "keyType": {
+          "type": "string"
+        },
+        "maxExpirationSeconds": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "signerName": {
+          "type": "string"
+        },
+        "user": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "userAnnotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "signerName",
+        "keyType"
+      ],
       "type": "object"
     },
     "io.k8s.api.core.v1.PodDNSConfig": {
@@ -2787,19 +3164,22 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "options": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PodDNSConfigOption"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "searches": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -2846,8 +3226,11 @@
         "name": {
           "type": "string"
         },
-        "source": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.ClaimSource"
+        "resourceClaimName": {
+          "type": "string"
+        },
+        "resourceClaimTemplateName": {
+          "type": "string"
         }
       },
       "required": [
@@ -2867,9 +3250,28 @@
       ],
       "type": "object"
     },
+    "io.k8s.api.core.v1.PodSchedulingGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "podGroupName": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-unions": [
+        {
+          "fields-to-discriminateBy": {
+            "podGroupName": "PodGroupName"
+          }
+        }
+      ]
+    },
     "io.k8s.api.core.v1.PodSecurityContext": {
       "additionalProperties": false,
       "properties": {
+        "appArmorProfile": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.AppArmorProfile"
+        },
         "fsGroup": {
           "format": "int64",
           "type": "integer"
@@ -2888,6 +3290,9 @@
           "format": "int64",
           "type": "integer"
         },
+        "seLinuxChangePolicy": {
+          "type": "string"
+        },
         "seLinuxOptions": {
           "$ref": "#/definitions/io.k8s.api.core.v1.SELinuxOptions"
         },
@@ -2899,13 +3304,18 @@
             "format": "int64",
             "type": "integer"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "supplementalGroupsPolicy": {
+          "type": "string"
         },
         "sysctls": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.Sysctl"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "windowsOptions": {
           "$ref": "#/definitions/io.k8s.api.core.v1.WindowsSecurityContextOptions"
@@ -2931,6 +3341,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.Container"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -2948,6 +3362,22 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.EphemeralContainer"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "name",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "evictionResponders": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.EvictionResponder"
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -2956,6 +3386,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.HostAlias"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "ip"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "ip",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -2974,11 +3408,18 @@
         "hostname": {
           "type": "string"
         },
+        "hostnameOverride": {
+          "type": "string"
+        },
         "imagePullSecrets": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.LocalObjectReference"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -2987,6 +3428,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.Container"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -3009,6 +3454,9 @@
           },
           "type": "object"
         },
+        "podNetwork": {
+          "type": "string"
+        },
         "preemptionPolicy": {
           "type": "string"
         },
@@ -3023,7 +3471,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PodReadinessGate"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "resourceClaims": {
           "items": {
@@ -3036,6 +3485,9 @@
           "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge,retainKeys"
+        },
+        "resources": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
         },
         "restartPolicy": {
           "type": "string"
@@ -3057,6 +3509,9 @@
           "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
+        },
+        "schedulingGroup": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.PodSchedulingGroup"
         },
         "securityContext": {
           "$ref": "#/definitions/io.k8s.api.core.v1.PodSecurityContext"
@@ -3084,7 +3539,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.Toleration"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "topologySpreadConstraints": {
           "items": {
@@ -3104,6 +3560,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.Volume"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge,retainKeys"
         }
@@ -3209,11 +3669,16 @@
           "format": "int32",
           "type": "integer"
         },
+        "defaultUser": {
+          "format": "int64",
+          "type": "integer"
+        },
         "sources": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.VolumeProjection"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -3262,7 +3727,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "pool": {
           "type": "string"
@@ -3299,7 +3765,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "pool": {
           "type": "string"
@@ -3324,6 +3791,9 @@
       "additionalProperties": false,
       "properties": {
         "name": {
+          "type": "string"
+        },
+        "request": {
           "type": "string"
         }
       },
@@ -3367,7 +3837,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -3455,7 +3926,7 @@
       "required": [
         "gateway",
         "system",
-        "secretRef"
+        "volumeName"
       ],
       "type": "object"
     },
@@ -3496,7 +3967,7 @@
       "required": [
         "gateway",
         "system",
-        "secretRef"
+        "volumeName"
       ],
       "type": "object"
     },
@@ -3507,7 +3978,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.ScopedResourceSelectorRequirement"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object",
@@ -3526,7 +3998,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -3541,6 +4014,9 @@
         "localhostProfile": {
           "type": "string"
         },
+        "oci": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.SecurityProfileOCI"
+        },
         "type": {
           "type": "string"
         }
@@ -3553,7 +4029,8 @@
         {
           "discriminator": "type",
           "fields-to-discriminateBy": {
-            "localhostProfile": "LocalhostProfile"
+            "localhostProfile": "LocalhostProfile",
+            "oci": "OCI"
           }
         }
       ]
@@ -3596,7 +4073,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.KeyToPath"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "name": {
           "type": "string"
@@ -3627,11 +4105,16 @@
           "format": "int32",
           "type": "integer"
         },
+        "defaultUser": {
+          "format": "int64",
+          "type": "integer"
+        },
         "items": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.KeyToPath"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "optional": {
           "type": "boolean"
@@ -3648,8 +4131,14 @@
         "allowPrivilegeEscalation": {
           "type": "boolean"
         },
+        "appArmorProfile": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.AppArmorProfile"
+        },
         "capabilities": {
           "$ref": "#/definitions/io.k8s.api.core.v1.Capabilities"
+        },
+        "cgroupOptions": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.CgroupOptions"
         },
         "privileged": {
           "type": "boolean"
@@ -3683,6 +4172,44 @@
       },
       "type": "object"
     },
+    "io.k8s.api.core.v1.SecurityProfileOCI": {
+      "additionalProperties": false,
+      "properties": {
+        "baseProfile": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.SecurityProfileOCIBase"
+        },
+        "ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.SecurityProfileOCIBase": {
+      "additionalProperties": false,
+      "properties": {
+        "localhostProfile": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-kubernetes-unions": [
+        {
+          "discriminator": "type",
+          "fields-to-discriminateBy": {
+            "localhostProfile": "LocalhostProfile"
+          }
+        }
+      ]
+    },
     "io.k8s.api.core.v1.ServiceAccountTokenProjection": {
       "additionalProperties": false,
       "properties": {
@@ -3695,6 +4222,10 @@
         },
         "path": {
           "type": "string"
+        },
+        "user": {
+          "format": "int64",
+          "type": "integer"
         }
       },
       "required": [
@@ -3751,7 +4282,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "externalName": {
           "type": "string"
@@ -3786,7 +4318,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "ports": {
           "items": {
@@ -3816,6 +4349,9 @@
         },
         "sessionAffinityConfig": {
           "$ref": "#/definitions/io.k8s.api.core.v1.SessionAffinityConfig"
+        },
+        "trafficDistribution": {
+          "type": "string"
         },
         "type": {
           "type": "string"
@@ -3864,6 +4400,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "volumeName"
+      ],
       "type": "object"
     },
     "io.k8s.api.core.v1.StorageOSVolumeSource": {
@@ -3885,6 +4424,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "volumeName"
+      ],
       "type": "object"
     },
     "io.k8s.api.core.v1.Sysctl": {
@@ -3950,7 +4492,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -3966,7 +4509,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.TopologySelectorLabelRequirement"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object",
@@ -4109,6 +4653,9 @@
         "hostPath": {
           "$ref": "#/definitions/io.k8s.api.core.v1.HostPathVolumeSource"
         },
+        "image": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ImageVolumeSource"
+        },
         "iscsi": {
           "$ref": "#/definitions/io.k8s.api.core.v1.ISCSIVolumeSource"
         },
@@ -4170,9 +4717,55 @@
       ],
       "type": "object"
     },
+    "io.k8s.api.core.v1.VolumeHealthCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.VolumeHealthStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "healthConditions": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.VolumeHealthCondition"
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "status",
+            "reason"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "lastTransitionTime": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        }
+      },
+      "type": "object"
+    },
     "io.k8s.api.core.v1.VolumeMount": {
       "additionalProperties": false,
       "properties": {
+        "bindMountOptions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
         "mountPath": {
           "type": "string"
         },
@@ -4184,6 +4777,9 @@
         },
         "readOnly": {
           "type": "boolean"
+        },
+        "recursiveReadOnly": {
+          "type": "string"
         },
         "subPath": {
           "type": "string"
@@ -4205,6 +4801,9 @@
           "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelector"
         }
       },
+      "required": [
+        "required"
+      ],
       "type": "object"
     },
     "io.k8s.api.core.v1.VolumeProjection": {
@@ -4218,6 +4817,9 @@
         },
         "downwardAPI": {
           "$ref": "#/definitions/io.k8s.api.core.v1.DownwardAPIProjection"
+        },
+        "podCertificate": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.PodCertificateProjection"
         },
         "secret": {
           "$ref": "#/definitions/io.k8s.api.core.v1.SecretProjection"
@@ -4408,6 +5010,9 @@
           "type": "integer"
         }
       },
+      "required": [
+        "limitResponse"
+      ],
       "type": "object"
     },
     "io.k8s.api.flowcontrol.v1.NonResourcePolicyRule": {
@@ -4667,7 +5272,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -4722,6 +5328,9 @@
           "$ref": "#/definitions/io.k8s.api.networking.v1.IngressClassParametersReference"
         }
       },
+      "required": [
+        "controller"
+      ],
       "type": "object"
     },
     "io.k8s.api.networking.v1.IngressRule": {
@@ -4800,13 +5409,15 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyPort"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "to": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyPeer"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -4818,13 +5429,15 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyPeer"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "ports": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyPort"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -4867,13 +5480,15 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyEgressRule"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "ingress": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.networking.v1.NetworkPolicyIngressRule"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "podSelector": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
@@ -4882,12 +5497,10 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
-      "required": [
-        "podSelector"
-      ],
       "type": "object"
     },
     "io.k8s.api.networking.v1.ServiceBackendPort": {
@@ -4901,7 +5514,8 @@
           "type": "integer"
         }
       },
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-map-type": "atomic"
     },
     "io.k8s.api.policy.v1.PodDisruptionBudgetSpec": {
       "additionalProperties": false,
@@ -4929,7 +5543,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -4941,31 +5556,36 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "nonResourceURLs": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "resourceNames": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "resources": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "verbs": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -4987,7 +5607,6 @@
         }
       },
       "required": [
-        "apiGroup",
         "kind",
         "name"
       ],
@@ -5017,6 +5636,108 @@
       "type": "object",
       "x-kubernetes-map-type": "atomic"
     },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupAllDisruptionMode": {
+      "type": "object"
+    },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupBasicSchedulingPolicy": {
+      "type": "object"
+    },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupDisruptionMode": {
+      "additionalProperties": false,
+      "properties": {
+        "all": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupAllDisruptionMode"
+        },
+        "single": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupSingleDisruptionMode"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-unions": [
+        {
+          "fields-to-discriminateBy": {
+            "all": "All",
+            "single": "Single"
+          }
+        }
+      ]
+    },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupGangSchedulingPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "minCount": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "resourceClaimName": {
+          "type": "string"
+        },
+        "resourceClaimTemplateName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "topology": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadTopologyConstraint"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "basic": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupBasicSchedulingPolicy"
+        },
+        "gang": {
+          "$ref": "#/definitions/io.k8s.api.scheduling.v1.WorkloadPodGroupGangSchedulingPolicy"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-unions": [
+        {
+          "fields-to-discriminateBy": {
+            "basic": "Basic",
+            "gang": "Gang"
+          }
+        }
+      ]
+    },
+    "io.k8s.api.scheduling.v1.WorkloadPodGroupSingleDisruptionMode": {
+      "type": "object"
+    },
+    "io.k8s.api.scheduling.v1.WorkloadTopologyConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
     "io.k8s.api.storage.v1.CSIDriverSpec": {
       "additionalProperties": false,
       "properties": {
@@ -5026,13 +5747,23 @@
         "fsGroupPolicy": {
           "type": "string"
         },
+        "nodeAllocatableUpdatePeriodSeconds": {
+          "format": "int64",
+          "type": "integer"
+        },
         "podInfoOnMount": {
+          "type": "boolean"
+        },
+        "preventPodSchedulingIfMissing": {
           "type": "boolean"
         },
         "requiresRepublish": {
           "type": "boolean"
         },
         "seLinuxMount": {
+          "type": "boolean"
+        },
+        "serviceAccountTokenInSecrets": {
           "type": "boolean"
         },
         "storageCapacity": {
@@ -5066,9 +5797,6 @@
           "type": "integer"
         }
       },
-      "required": [
-        "audience"
-      ],
       "type": "object"
     },
     "io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.CustomResourceColumnDefinition": {
@@ -5123,7 +5851,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "kind": {
           "type": "string"
@@ -5138,7 +5867,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "singular": {
           "type": "string"
@@ -5172,7 +5902,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.CustomResourceDefinitionVersion"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -5190,7 +5921,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.CustomResourceColumnDefinition"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "deprecated": {
           "type": "boolean"
@@ -5203,6 +5935,13 @@
         },
         "schema": {
           "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.CustomResourceValidation"
+        },
+        "selectableFields": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.SelectableField"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "served": {
           "type": "boolean"
@@ -5296,13 +6035,15 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "anyOf": {
           "items": {
             "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "default": {
           "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
@@ -5326,7 +6067,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "example": {
           "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
@@ -5395,7 +6137,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "pattern": {
           "type": "string"
@@ -5416,7 +6159,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "title": {
           "type": "string"
@@ -5437,7 +6181,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "x-kubernetes-list-type": {
           "type": "string"
@@ -5466,6 +6211,18 @@
     "io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaPropsOrArray": {},
     "io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaPropsOrBool": {},
     "io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaPropsOrStringArray": {},
+    "io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.SelectableField": {
+      "additionalProperties": false,
+      "properties": {
+        "jsonPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "jsonPath"
+      ],
+      "type": "object"
+    },
     "io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.ServiceReference": {
       "additionalProperties": false,
       "properties": {
@@ -5542,7 +6299,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -5570,7 +6328,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "matchLabels": {
           "additionalProperties": {
@@ -5595,7 +6354,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -5655,6 +6415,7 @@
             "type": "string"
           },
           "type": "array",
+          "x-kubernetes-list-type": "set",
           "x-kubernetes-patch-strategy": "merge"
         },
         "generateName": {
@@ -5674,7 +6435,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "name": {
           "type": "string"
@@ -5687,6 +6449,10 @@
             "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "uid"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "uid",
           "x-kubernetes-patch-strategy": "merge"
         },
@@ -5798,31 +6564,12 @@
       },
       "type": "object"
     },
-    "metachart.api.core.v1.Pod": {
-      "additionalProperties": false,
-      "properties": {
-        "enabled": {
-          "$ref": "#/definitions/metachart.interface.boolean"
-        },
-        "metadata": {
-          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
-        },
-        "spec": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.PodSpec"
-        }
-      },
-      "type": "object",
-      "x-kubernetes-group-version-kind": [
-        {
-          "group": "",
-          "kind": "Pod",
-          "version": "v1"
-        }
-      ]
-    },
     "metachart.api.io.k8s.api.admissionregistration.v1.MutatingWebhookConfiguration": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5834,6 +6581,10 @@
             "$ref": "#/definitions/io.k8s.api.admissionregistration.v1.MutatingWebhook"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         }
@@ -5850,6 +6601,9 @@
     "metachart.api.io.k8s.api.admissionregistration.v1.ValidatingWebhookConfiguration": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5861,6 +6615,10 @@
             "$ref": "#/definitions/io.k8s.api.admissionregistration.v1.ValidatingWebhook"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         }
@@ -5877,6 +6635,9 @@
     "metachart.api.io.k8s.api.apps.v1.DaemonSet": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5887,6 +6648,9 @@
           "$ref": "#/definitions/io.k8s.api.apps.v1.DaemonSetSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -5899,6 +6663,9 @@
     "metachart.api.io.k8s.api.apps.v1.Deployment": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5909,6 +6676,9 @@
           "$ref": "#/definitions/io.k8s.api.apps.v1.DeploymentSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -5921,6 +6691,9 @@
     "metachart.api.io.k8s.api.apps.v1.StatefulSet": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5931,6 +6704,9 @@
           "$ref": "#/definitions/io.k8s.api.apps.v1.StatefulSetSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -5943,6 +6719,9 @@
     "metachart.api.io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5953,6 +6732,9 @@
           "$ref": "#/definitions/io.k8s.api.autoscaling.v2.HorizontalPodAutoscalerSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -5965,6 +6747,9 @@
     "metachart.api.io.k8s.api.batch.v1.CronJob": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5975,6 +6760,9 @@
           "$ref": "#/definitions/io.k8s.api.batch.v1.CronJobSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -5987,6 +6775,9 @@
     "metachart.api.io.k8s.api.batch.v1.Job": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -5997,6 +6788,9 @@
           "$ref": "#/definitions/io.k8s.api.batch.v1.JobSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -6009,6 +6803,9 @@
     "metachart.api.io.k8s.api.certificates.v1.CertificateSigningRequest": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6041,6 +6838,9 @@
           },
           "type": "object"
         },
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "data": {
           "additionalProperties": {
             "type": "string"
@@ -6069,6 +6869,9 @@
     "metachart.api.io.k8s.api.core.v1.LimitRange": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6091,6 +6894,9 @@
     "metachart.api.io.k8s.api.core.v1.Namespace": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6113,6 +6919,9 @@
     "metachart.api.io.k8s.api.core.v1.PersistentVolume": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6135,6 +6944,9 @@
     "metachart.api.io.k8s.api.core.v1.PersistentVolumeClaim": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6154,9 +6966,37 @@
         }
       ]
     },
+    "metachart.api.io.k8s.api.core.v1.Pod": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.PodSpec"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "",
+          "kind": "Pod",
+          "version": "v1"
+        }
+      ]
+    },
     "metachart.api.io.k8s.api.core.v1.PodTemplate": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6179,6 +7019,9 @@
     "metachart.api.io.k8s.api.core.v1.ResourceQuota": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6201,6 +7044,9 @@
     "metachart.api.io.k8s.api.core.v1.Secret": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "data": {
           "additionalProperties": {
             "format": "byte",
@@ -6239,6 +7085,9 @@
     "metachart.api.io.k8s.api.core.v1.Service": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6264,6 +7113,9 @@
         "automountServiceAccountToken": {
           "type": "boolean"
         },
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6271,7 +7123,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.LocalObjectReference"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "metadata": {
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
@@ -6281,6 +7134,10 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.ObjectReference"
           },
           "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
           "x-kubernetes-patch-merge-key": "name",
           "x-kubernetes-patch-strategy": "merge"
         }
@@ -6297,6 +7154,9 @@
     "metachart.api.io.k8s.api.flowcontrol.v1.FlowSchema": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6307,6 +7167,9 @@
           "$ref": "#/definitions/io.k8s.api.flowcontrol.v1.FlowSchemaSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -6319,6 +7182,9 @@
     "metachart.api.io.k8s.api.flowcontrol.v1.PriorityLevelConfiguration": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6329,6 +7195,9 @@
           "$ref": "#/definitions/io.k8s.api.flowcontrol.v1.PriorityLevelConfigurationSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -6341,6 +7210,9 @@
     "metachart.api.io.k8s.api.networking.v1.Ingress": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6363,6 +7235,9 @@
     "metachart.api.io.k8s.api.networking.v1.IngressClass": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6373,6 +7248,9 @@
           "$ref": "#/definitions/io.k8s.api.networking.v1.IngressClassSpec"
         }
       },
+      "required": [
+        "spec"
+      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -6385,6 +7263,9 @@
     "metachart.api.io.k8s.api.networking.v1.NetworkPolicy": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6407,6 +7288,9 @@
     "metachart.api.io.k8s.api.policy.v1.PodDisruptionBudget": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6432,6 +7316,9 @@
         "aggregationRule": {
           "$ref": "#/definitions/io.k8s.api.rbac.v1.AggregationRule"
         },
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6442,7 +7329,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.rbac.v1.PolicyRule"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object",
@@ -6457,6 +7345,9 @@
     "metachart.api.io.k8s.api.rbac.v1.ClusterRoleBinding": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6470,7 +7361,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.rbac.v1.Subject"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -6488,6 +7380,9 @@
     "metachart.api.io.k8s.api.rbac.v1.Role": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6498,7 +7393,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.rbac.v1.PolicyRule"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object",
@@ -6513,6 +7409,9 @@
     "metachart.api.io.k8s.api.rbac.v1.RoleBinding": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6526,7 +7425,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.api.rbac.v1.Subject"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -6544,6 +7444,9 @@
     "metachart.api.io.k8s.api.scheduling.v1.PriorityClass": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "description": {
           "type": "string"
         },
@@ -6564,9 +7467,6 @@
           "type": "integer"
         }
       },
-      "required": [
-        "value"
-      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -6579,6 +7479,9 @@
     "metachart.api.io.k8s.api.storage.v1.CSIDriver": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6589,9 +7492,6 @@
           "$ref": "#/definitions/io.k8s.api.storage.v1.CSIDriverSpec"
         }
       },
-      "required": [
-        "spec"
-      ],
       "type": "object",
       "x-kubernetes-group-version-kind": [
         {
@@ -6614,6 +7514,9 @@
           "type": "array",
           "x-kubernetes-list-type": "atomic"
         },
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6624,7 +7527,8 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "parameters": {
           "additionalProperties": {
@@ -6657,6 +7561,9 @@
     "metachart.api.io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.CustomResourceDefinition": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6682,6 +7589,9 @@
     "metachart.api.io.k8s.kube-aggregator.pkg.apis.apiregistration.v1.APIService": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -6718,6 +7628,7 @@
             "type": "string"
           },
           "type": "array",
+          "x-kubernetes-list-type": "set",
           "x-kubernetes-patch-strategy": "merge"
         },
         "labels": {
@@ -6740,7 +7651,14 @@
       "type": "string"
     },
     "metachart.interface.boolean": {
-      "type": "boolean"
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "metachart.interface.checksumEntryList": {
       "anyOf": [
@@ -6866,6 +7784,9 @@
         }
       },
       "type": "object"
+    },
+    "metachart.interface.context": {
+      "type": "object"
     }
   },
   "properties": {
@@ -6915,7 +7836,7 @@
       "type": "object"
     },
     "context": {
-      "description": "Any content which can be used for config rendering without schema defined by the chart",
+      "description": "Release context: free form facts used by templates. Merged with `global.context` before rendering and inherited by every resource as the bottom layer of its own `context` ($.Metachart.Resource.context)",
       "type": "object"
     },
     "cronjobs": {
@@ -6981,6 +7902,18 @@
           "type": "null"
         }
       ]
+    },
+    "global": {
+      "description": "Values shared with sub-charts. `settings`, `context` and every root key marked `global: true` in the chart config are merged into the top-level keys of the same name before rendering: local keys win, dictionaries merge recursively, lists are concatenated",
+      "properties": {
+        "context": {
+          "$ref": "#/properties/context"
+        },
+        "settings": {
+          "$ref": "#/properties/settings"
+        }
+      },
+      "type": "object"
     },
     "horizontalpodautoscalers": {
       "additionalProperties": false,
@@ -7085,7 +8018,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.core.v1.Pod"
+          "$ref": "#/definitions/metachart.api.io.k8s.api.core.v1.Pod"
         }
       },
       "type": "object"
@@ -7230,14 +8163,6 @@
             "disabled": {
               "description": "Disable all resources of this kind",
               "type": "boolean"
-            }
-          },
-          "type": "object"
-        },
-        "containers": {
-          "properties": {
-            "defaults": {
-              "$ref": "#/definitions/metachart.api.core.v1.Container"
             }
           },
           "type": "object"
@@ -7467,7 +8392,7 @@
         "pods": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.core.v1.Pod"
+              "$ref": "#/definitions/metachart.api.io.k8s.api.core.v1.Pod"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
