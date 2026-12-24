@@ -732,7 +732,6 @@
       "type": "object"
     },
     "sh.karpenter.v1.NillableDuration": {
-      "pattern": "^(([0-9]+(s|m|h))+|Never)$",
       "type": "string"
     },
     "sh.karpenter.v1.NodeClaimSpec": {

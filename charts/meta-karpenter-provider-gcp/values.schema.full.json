@@ -924,8 +924,7 @@
       "type": "object"
     },
     "sh.karpenter.v1.NillableDuration": {
-      "description": "Duration string, e.g. \"720h\", or \"Never\" to disable. Overrides the definition generated from the Go sources, which describes the type as an object while the API accepts a string.",
-      "pattern": "^(([0-9]+(s|m|h))+|Never)$",
+      "description": "Duration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. In particular, it marshals into strings, which can be used as map keys in json.",
       "type": "string"
     },
     "sh.karpenter.v1.NodeClaimSpec": {
