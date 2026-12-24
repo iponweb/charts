@@ -134,6 +134,28 @@ entries:
     urls:
     - https://github.com/iponweb/charts/releases/download/meta-karpenter-0.19.2/meta-karpenter-0.19.2.tgz
     version: 0.19.2
+  meta-karpenter-provider-aws:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:59:06.090939071Z"
+    description: Metachart born Helm Chart for karpenter-provider-aws resources
+    digest: 839a0daeda5677e9d57052d790c29e42d70952d1eedf7ae82cef57cd5d81d2d2
+    name: meta-karpenter-provider-aws
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-karpenter-provider-aws-1.15.0/meta-karpenter-provider-aws-1.15.0.tgz
+    version: 1.15.0
+  meta-karpenter-provider-gcp:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:59:06.362000477Z"
+    description: Metachart born Helm Chart for karpenter-provider-gcp resources
+    digest: 8f2570b559cedf831f38266645371e27105c0308bc0811d076315efac124ef7e
+    name: meta-karpenter-provider-gcp
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-karpenter-provider-gcp-0.9.0/meta-karpenter-provider-gcp-0.9.0.tgz
+    version: 0.9.0
   meta-kubernetes:
   - apiVersion: v2
     appVersion: none
@@ -343,6 +365,16 @@ entries:
   simple:
   - apiVersion: v2
     appVersion: none
+    created: "2026-12-24T18:59:06.602408807Z"
+    description: Metachart born Helm Chart
+    digest: 058129c3fd52f3b18a31447c27b59e7532a9e7121dd449f7ce984811aa4761b7
+    name: simple
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/simple-0.4.0/simple-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
+    appVersion: none
     created: "2025-07-07T12:04:45.319436606Z"
     description: Metachart born Helm Chart
     digest: 7894e89b52da805276b7174bde67fc09e2b1c1c4e970168cb387af082cc77812
@@ -421,4 +453,4 @@ entries:
     urls:
     - https://github.com/iponweb/charts/releases/download/simple-0.1.0/simple-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-24T18:24:11.392848299Z"
+generated: "2026-12-24T18:59:06.602513763Z"
