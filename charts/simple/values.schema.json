@@ -11167,108 +11167,6 @@
       ],
       "type": "object"
     },
-    "io.k8s.api.core.v1.Volume": {
-      "additionalProperties": false,
-      "properties": {
-        "awsElasticBlockStore": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.AWSElasticBlockStoreVolumeSource"
-        },
-        "azureDisk": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.AzureDiskVolumeSource"
-        },
-        "azureFile": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.AzureFileVolumeSource"
-        },
-        "cephfs": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.CephFSVolumeSource"
-        },
-        "cinder": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.CinderVolumeSource"
-        },
-        "configMap": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.ConfigMapVolumeSource"
-        },
-        "csi": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.CSIVolumeSource"
-        },
-        "downwardAPI": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.DownwardAPIVolumeSource"
-        },
-        "emptyDir": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.EmptyDirVolumeSource"
-        },
-        "ephemeral": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.EphemeralVolumeSource"
-        },
-        "fc": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.FCVolumeSource"
-        },
-        "flexVolume": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.FlexVolumeSource"
-        },
-        "flocker": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.FlockerVolumeSource"
-        },
-        "gcePersistentDisk": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.GCEPersistentDiskVolumeSource"
-        },
-        "gitRepo": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.GitRepoVolumeSource"
-        },
-        "glusterfs": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.GlusterfsVolumeSource"
-        },
-        "hostPath": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.HostPathVolumeSource"
-        },
-        "image": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.ImageVolumeSource"
-        },
-        "iscsi": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.ISCSIVolumeSource"
-        },
-        "name": {
-          "type": "string"
-        },
-        "nfs": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.NFSVolumeSource"
-        },
-        "persistentVolumeClaim": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.PersistentVolumeClaimVolumeSource"
-        },
-        "photonPersistentDisk": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.PhotonPersistentDiskVolumeSource"
-        },
-        "portworxVolume": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.PortworxVolumeSource"
-        },
-        "projected": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.ProjectedVolumeSource"
-        },
-        "quobyte": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.QuobyteVolumeSource"
-        },
-        "rbd": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.RBDVolumeSource"
-        },
-        "scaleIO": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.ScaleIOVolumeSource"
-        },
-        "secret": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.SecretVolumeSource"
-        },
-        "storageos": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.StorageOSVolumeSource"
-        },
-        "vsphereVolume": {
-          "$ref": "#/definitions/io.k8s.api.core.v1.VsphereVirtualDiskVolumeSource"
-        }
-      },
-      "required": [
-        "name"
-      ],
-      "type": "object"
-    },
     "io.k8s.api.core.v1.VolumeDevice": {
       "additionalProperties": false,
       "properties": {
@@ -12921,27 +12819,17 @@
           "type": "array",
           "x-kubernetes-list-type": "atomic"
         },
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
         "env": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.api.core.v1.EnvVar"
-          },
-          "type": "array",
-          "x-kubernetes-list-map-keys": [
-            "name"
-          ],
-          "x-kubernetes-list-type": "map",
-          "x-kubernetes-patch-merge-key": "name",
-          "x-kubernetes-patch-strategy": "merge"
+          "$ref": "#/definitions/metachart.api.core.v1.EnvVarList"
         },
         "envFrom": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.api.core.v1.EnvFromSource"
-          },
-          "type": "array",
-          "x-kubernetes-list-type": "atomic"
+          "$ref": "#/definitions/metachart.api.core.v1.EnvFromSourceList"
         },
         "hostCgroupNamespace": {
           "type": "boolean"
@@ -13025,16 +12913,7 @@
           "x-kubernetes-patch-strategy": "merge"
         },
         "volumeMounts": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.api.core.v1.VolumeMount"
-          },
-          "type": "array",
-          "x-kubernetes-list-map-keys": [
-            "mountPath"
-          ],
-          "x-kubernetes-list-type": "map",
-          "x-kubernetes-patch-merge-key": "mountPath",
-          "x-kubernetes-patch-strategy": "merge"
+          "$ref": "#/definitions/metachart.api.core.v1.VolumeMountList"
         },
         "workingDir": {
           "type": "string"
@@ -13053,6 +12932,57 @@
         }
       },
       "type": "object"
+    },
+    "metachart.api.core.v1.EnvFromSource": {
+      "additionalProperties": false,
+      "properties": {
+        "configMapRef": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ConfigMapEnvSource"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "secretRef": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.SecretEnvSource"
+        }
+      },
+      "type": "object"
+    },
+    "metachart.api.core.v1.EnvFromSourceList": {
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.EnvFromSource"
+      },
+      "type": "array"
+    },
+    "metachart.api.core.v1.EnvVar": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "valueFrom": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.EnvVarSource"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "metachart.api.core.v1.EnvVarList": {
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.EnvVar"
+      },
+      "type": "array"
     },
     "metachart.api.core.v1.PodSpec": {
       "additionalProperties": false,
@@ -13170,6 +13100,12 @@
           },
           "type": "object"
         },
+        "podAffinityPreset": {
+          "$ref": "#/definitions/metachart.api.internal.AffinityOption"
+        },
+        "podAntiAffinityPreset": {
+          "$ref": "#/definitions/metachart.api.internal.AffinityOption"
+        },
         "podNetwork": {
           "type": "string"
         },
@@ -13272,22 +13208,178 @@
           "x-kubernetes-patch-strategy": "merge"
         },
         "volumes": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.api.core.v1.Volume"
-          },
-          "type": "array",
-          "x-kubernetes-list-map-keys": [
-            "name"
-          ],
-          "x-kubernetes-list-type": "map",
-          "x-kubernetes-patch-merge-key": "name",
-          "x-kubernetes-patch-strategy": "merge,retainKeys"
+          "$ref": "#/definitions/metachart.api.core.v1.VolumeList"
         }
       },
       "required": [
         "containers"
       ],
       "type": "object"
+    },
+    "metachart.api.core.v1.Volume": {
+      "additionalProperties": false,
+      "properties": {
+        "awsElasticBlockStore": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.AWSElasticBlockStoreVolumeSource"
+        },
+        "azureDisk": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.AzureDiskVolumeSource"
+        },
+        "azureFile": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.AzureFileVolumeSource"
+        },
+        "cephfs": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.CephFSVolumeSource"
+        },
+        "cinder": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.CinderVolumeSource"
+        },
+        "configMap": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ConfigMapVolumeSource"
+        },
+        "csi": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.CSIVolumeSource"
+        },
+        "downwardAPI": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.DownwardAPIVolumeSource"
+        },
+        "emptyDir": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.EmptyDirVolumeSource"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "ephemeral": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.EphemeralVolumeSource"
+        },
+        "fc": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.FCVolumeSource"
+        },
+        "flexVolume": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.FlexVolumeSource"
+        },
+        "flocker": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.FlockerVolumeSource"
+        },
+        "gcePersistentDisk": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.GCEPersistentDiskVolumeSource"
+        },
+        "gitRepo": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.GitRepoVolumeSource"
+        },
+        "glusterfs": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.GlusterfsVolumeSource"
+        },
+        "hostPath": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.HostPathVolumeSource"
+        },
+        "image": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ImageVolumeSource"
+        },
+        "iscsi": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ISCSIVolumeSource"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nfs": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.NFSVolumeSource"
+        },
+        "persistentVolumeClaim": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.PersistentVolumeClaimVolumeSource"
+        },
+        "photonPersistentDisk": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.PhotonPersistentDiskVolumeSource"
+        },
+        "portworxVolume": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.PortworxVolumeSource"
+        },
+        "projected": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ProjectedVolumeSource"
+        },
+        "quobyte": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.QuobyteVolumeSource"
+        },
+        "rbd": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.RBDVolumeSource"
+        },
+        "scaleIO": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.ScaleIOVolumeSource"
+        },
+        "secret": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.SecretVolumeSource"
+        },
+        "storageos": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.StorageOSVolumeSource"
+        },
+        "vsphereVolume": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.VsphereVirtualDiskVolumeSource"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "metachart.api.core.v1.VolumeList": {
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.Volume"
+      },
+      "type": "array"
+    },
+    "metachart.api.core.v1.VolumeMount": {
+      "additionalProperties": false,
+      "properties": {
+        "bindMountOptions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "mountPath": {
+          "type": "string"
+        },
+        "mountPropagation": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "recursiveReadOnly": {
+          "type": "string"
+        },
+        "subPath": {
+          "type": "string"
+        },
+        "subPathExpr": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "mountPath"
+      ],
+      "type": "object"
+    },
+    "metachart.api.core.v1.VolumeMountList": {
+      "items": {
+        "$ref": "#/definitions/metachart.api.core.v1.VolumeMount"
+      },
+      "type": "array"
+    },
+    "metachart.api.internal.AffinityOption": {
+      "enum": [
+        "soft",
+        "hard"
+      ],
+      "type": "string"
     },
     "metachart.api.internal.Image": {
       "additionalProperties": false,

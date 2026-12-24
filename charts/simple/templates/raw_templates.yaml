@@ -1,0 +1,2 @@
+{{- include "metachart.applyGlobal" $ -}}
+{{- include "metachart.renderRawTemplates" $ }}

@@ -17,6 +17,26 @@ spec:
         properties:
           checksums: metachart.interface.checksums
 
+      #: v1 - list items with the `enabled` flag: filtered out by the pods and
+      #: containers preprocessors (metachart.filterEnabled), so defaults and
+      #: parent charts can declare env vars, volumes and mounts conditionally
+      - target: metachart.api.core.v1.EnvVar
+        source: io.k8s.api.core.v1.EnvVar
+        properties:
+          enabled: metachart.interface.boolean
+      - target: metachart.api.core.v1.EnvFromSource
+        source: io.k8s.api.core.v1.EnvFromSource
+        properties:
+          enabled: metachart.interface.boolean
+      - target: metachart.api.core.v1.VolumeMount
+        source: io.k8s.api.core.v1.VolumeMount
+        properties:
+          enabled: metachart.interface.boolean
+      - target: metachart.api.core.v1.Volume
+        source: io.k8s.api.core.v1.Volume
+        properties:
+          enabled: metachart.interface.boolean
+
       #: v1 - Container
       - target: metachart.api.core.v1.Container
         source: io.k8s.api.core.v1.Container
@@ -26,15 +46,25 @@ spec:
           - imagePullPolicy
         properties:
           enabled: metachart.interface.boolean
+          #: Facts of the container, merged over the resource context into
+          #: $.Metachart.Context for the `enabled` of its env, envFrom and
+          #: volumeMounts items (containers preprocessor)
+          context: metachart.interface.context
           imageRef: metachart.interface.FQDNitem
+          env: metachart.api.core.v1.EnvVarList
+          envFrom: metachart.api.core.v1.EnvFromSourceList
+          volumeMounts: metachart.api.core.v1.VolumeMountList
         required:
           - imageRef
       #: v1 - PodSpec
       - target: metachart.api.core.v1.PodSpec
         source: io.k8s.api.core.v1.PodSpec
         properties:
+          podAffinityPreset: metachart.api.internal.AffinityOption
+          podAntiAffinityPreset: metachart.api.internal.AffinityOption
           containers: metachart.api.core.v1.ContainerList
           initContainers: metachart.api.core.v1.ContainerList
+          volumes: metachart.api.core.v1.VolumeList
           metadata: metachart.api.meta.v1.ObjectMeta
 
       #: apps/v1 - specs with the `pod` key instead of the pod template

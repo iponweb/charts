@@ -1,6 +1,8 @@
 #: Additional context for string values rendering
 context:
   hostname: "example.com"
+  #: Used by the `enabled` fields below
+  debug: false
 
 #: Images to be used by the release
 images:
@@ -138,6 +140,12 @@ deployments:
               #: Use `nginx` images by reference
               imageRef: nginx
 
+              env:
+                - name: NGINX_ENTRYPOINT_QUIET_LOGS
+                  #: Add the variable only if debug is off
+                  enabled: '{{ not $.Values.context.debug }}'
+                  value: "1"
+
               ports:
                 - name: http
                   containerPort: 80
@@ -154,8 +162,10 @@ deployments:
                 - -nginx.scrape-uri=http://localhost:8080/stub_status
 
             debug:
-              #: Disable container by default
-              enabled: false
+              #: `enabled` is a boolean or a template which renders to `true` or
+              #: `false`. Also available for `volumes`, `env`, `envFrom` and
+              #: `volumeMounts` items
+              enabled: '{{ $.Values.context.debug }}'
 
               imageRef: alpine
               tty: true

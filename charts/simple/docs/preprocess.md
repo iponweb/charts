@@ -20,6 +20,107 @@ images:
     pullPolicy: Always
 ```
 
+## Conditional items
+
+The `enabled` field is available not only for resources, but also for:
+
+- `spec.containers` and `spec.initContainers` of a [Pod](#Pod)
+- items of `spec.volumes` of a [Pod](#Pod)
+- items of `env`, `envFrom` and `volumeMounts` of a [Container](#Container)
+
+The value is a boolean or a string. A string is rendered as a template and must
+produce `true` or `false`, otherwise the render fails. Items without the field
+are enabled. Disabled items are dropped, the field itself is never rendered.
+
+It works for `settings.<kind>.defaults` too, so an item can be declared once for
+all containers or pods and switched by a single value.
+
+Example:
+
+```yaml
+context:
+  tls:
+    enabled: false
+
+settings:
+  pods:
+    defaults:
+      spec:
+        volumes:
+          - name: tls
+            enabled: '{{ $.Values.context.tls.enabled }}'
+            secret:
+              secretName: tls
+        #: Required by the schema
+        containers: {}
+
+  containers:
+    defaults:
+      #: Required by the schema
+      imageRef: nginx
+      env:
+        - name: TLS_CERT
+          enabled: '{{ $.Values.context.tls.enabled }}'
+          value: /etc/tls/tls.crt
+      volumeMounts:
+        - name: tls
+          enabled: '{{ $.Values.context.tls.enabled }}'
+          mountPath: /etc/tls
+```
+
+### Nested context
+
+Jobs of a [CronJob](#CronJob), pods and containers accept the optional `context`
+field with facts of their own. `enabled` of nested items reads them through
+`$.Metachart.Context`, which is merged from the following layers, the last one
+wins:
+
+1. `context` of the release
+2. `settings.<kind>.defaults.context`, where the kind is the one of the resource
+   itself, for example `deployments`
+3. `context` of the resource
+4. `settings.jobs.defaults.context`, then `context` of the job (`spec.job`)
+5. `settings.pods.defaults.context`, then `context` of the pod (`spec.pod`)
+6. `settings.containers.defaults.context`, then `context` of the container
+
+The field is never rendered. `enabled` of containers and `spec.volumes` items
+sees the layers up to the pod, `enabled` of `env`, `envFrom` and `volumeMounts`
+items sees all of them. All other template strings get the context of the
+resource.
+
+Example, a sidecar which does not get the variables shared by all containers:
+
+```yaml
+images:
+  nginx:
+    repository: nginx
+    tag: latest
+    pullPolicy: Always
+
+settings:
+  containers:
+    defaults:
+      #: Required by the schema
+      imageRef: nginx
+      context:
+        database: true
+      envFrom:
+        - enabled: '{{ $.Metachart.Context.database }}'
+          secretRef:
+            name: database
+
+pods:
+  main:
+    spec:
+      containers:
+        main:
+          imageRef: nginx
+        sidecar:
+          imageRef: nginx
+          context:
+            database: false
+```
+
 ## Container
 
 That's not a independent resource but a part of the [Pod](#Pod) resource.
@@ -27,10 +128,16 @@ That's not a independent resource but a part of the [Pod](#Pod) resource.
 The `image` and `imagePullPolicy` replaced by the `imageRef` field which value
 is a name of a [Image](#Image) object.
 
+Items of `env`, `envFrom` and `volumeMounts` accept the optional `enabled`
+field, see [Conditional items](#conditional-items).
+
 ## Pod
 
 Fields `spec.containers` and `spec.initContainers` are maps instead of lists
 which keys and values are [Container](#Container) names definition.
+
+Containers, init containers and items of `spec.volumes` accept the optional
+`enabled` field, see [Conditional items](#conditional-items).
 
 Example:
 
@@ -69,6 +176,14 @@ spec:
     imagePullPolicy: Always
     name: main
 ```
+
+### Affinity presets
+
+Fields `podAffinityPreset` and `podAntiAffinityPreset` accept `soft` or `hard`
+and generate affinity to the pods of the same resource by the
+`kubernetes.io/hostname` topology key, similar to the Bitnami charts, see
+[_affinities.tpl](https://github.com/bitnami/charts/blob/main/bitnami/common/templates/_affinities.tpl).
+They are ignored if the standard `affinity` field is set.
 
 ## Deployment
 
@@ -143,7 +258,7 @@ Same as [Deployment](#Deployment) preprocessor.
 1. Same as [Deployment](#Deployment) preprocessor.
 2. Field `spec.volumeClaimTemplates` is a map instead of list
    which keys and values are PersistentVolumeClaim template names and
-   definitions.
+   definitions. Annotations of the templates are not rendered.
 
 Example:
 

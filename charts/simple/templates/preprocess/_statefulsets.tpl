@@ -41,8 +41,9 @@
 {{- $volumeClaimTemplates := list }}
 {{- range $volumeClaimTemplateName, $volumeClaimTemplate := (default $definition.spec.volumeClaimTemplates list) }}
   {{- $persistentVolumeClaim := omit ($volumeClaimTemplate | deepCopy) "metadata" }}
+  {{- /* Remove all annotations and labels */}}
   {{- $volumeClaimTemplates = append $volumeClaimTemplates (dict
-    "metadata" (include "metachart.resourceMeta" (merge (dict "params"
+    "metadata" (omit (include "metachart.resourceMeta" (merge (dict "params"
       (dict
         "definition" .
         "name" $volumeClaimTemplateName
@@ -50,7 +51,7 @@
         "withNameFullnamePrefix" false
         "withSelectorLabelsOnly" true
       )) $context) | fromJson
-    )
+    ) "annotations")
     "spec" $persistentVolumeClaim.spec
   ) }}
 {{- end }}
