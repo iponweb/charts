@@ -7,7 +7,8 @@ custom resource kinds required to install most kinds of software.
 Custom resources are supported from:
 
 - [external-secrets](https://github.com/external-secrets/external-secrets)
-- [prometheus-operator](https://github.com/external-secrets/prometheus-operator)
+- [prometheus-operator](https://github.com/prometheus-operator/prometheus-operator)
+- [secrets-store-csi-driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver)
 
 ## What is it?
 

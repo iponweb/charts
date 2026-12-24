@@ -40,7 +40,7 @@ A set of resources supported by the chart
 | statefulsets   | StatefulSet | [link](templates/preprocess/_statefulsets.tpl) |
 
 
-## autoscaling/v1
+## autoscaling/v2
 
 | Values file key | Kind | Preprocessor |
 | --------------- | ---- | ------------ |
@@ -76,7 +76,7 @@ A set of resources supported by the chart
 
 | Values file key | Kind | Preprocessor |
 | --------------- | ---- | ------------ |
-| clusterpushsecrets   | PushSecret | - |
+| clusterpushsecrets   | ClusterPushSecret | - |
 | pushsecrets   | PushSecret | - |
 
 
@@ -85,15 +85,19 @@ A set of resources supported by the chart
 | Values file key | Kind | Preprocessor |
 | --------------- | ---- | ------------ |
 | acraccesstokens   | ACRAccessToken | - |
+| beyondtrustworkloadcredentialsdynamicsecrets   | BeyondtrustWorkloadCredentialsDynamicSecret | - |
+| cloudsmithaccesstokens   | CloudsmithAccessToken | - |
 | clustergenerators   | ClusterGenerator | - |
 | ecrauthorizationtokens   | ECRAuthorizationToken | - |
 | fakes   | Fake | - |
 | gcraccesstokens   | GCRAccessToken | - |
 | githubaccesstokens   | GithubAccessToken | - |
+| gitlabdeploytokens   | GitlabDeployToken | - |
 | grafanas   | Grafana | - |
 | mfas   | MFA | - |
 | passwords   | Password | - |
 | quayaccesstokens   | QuayAccessToken | - |
+| sshkeys   | SSHKey | - |
 | stssessiontokens   | STSSessionToken | - |
 | uuids   | UUID | - |
 | vaultdynamicsecrets   | VaultDynamicSecret | - |
@@ -119,9 +123,9 @@ A set of resources supported by the chart
 
 | Values file key | Kind | Preprocessor |
 | --------------- | ---- | ------------ |
-| ingressclasses   | Ingress | - |
+| ingressclasses   | IngressClass | - |
 | ingresses   | Ingress | - |
-| networkpolicies   | Ingress | - |
+| networkpolicies   | NetworkPolicy | - |
 
 
 ## policy/v1
