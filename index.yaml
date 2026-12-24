@@ -3,6 +3,16 @@ entries:
   meta-cert-manager:
   - apiVersion: v2
     appVersion: none
+    created: "2026-12-24T18:24:09.253455971Z"
+    description: Metachart born Helm Chart for cert-manager resources
+    digest: 8f4690f653f2484cf6ff47aefb9bef870ee081612e9b0374fe8534023c9f9668
+    name: meta-cert-manager
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-cert-manager-1.22.0/meta-cert-manager-1.22.0.tgz
+    version: 1.22.0
+  - apiVersion: v2
+    appVersion: none
     created: "2024-05-22T18:01:10.713775943Z"
     description: Metachart born Helm Chart for cert-manager resources
     digest: 1eda68d51c950f02ae4311452c9222875c196a69c7b108cc3288ca8907f957a9
@@ -12,6 +22,16 @@ entries:
     - https://github.com/iponweb/charts/releases/download/meta-cert-manager-1.14.5/meta-cert-manager-1.14.5.tgz
     version: 1.14.5
   meta-external-secrets:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:24:09.466006673Z"
+    description: Metachart born Helm Chart for external-secrets resources
+    digest: b17fc73063fe1934785734612f792aef8686d4bcb542eff32b5a5cf971822bb9
+    name: meta-external-secrets
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-external-secrets-3.0.0/meta-external-secrets-3.0.0.tgz
+    version: 3.0.0
   - apiVersion: v2
     appVersion: none
     created: "2025-07-04T09:30:54.807332666Z"
@@ -75,6 +95,16 @@ entries:
   meta-gatekeeper:
   - apiVersion: v2
     appVersion: none
+    created: "2026-12-24T18:24:09.696711949Z"
+    description: Metachart born Helm Chart for gatekeeper resources
+    digest: 83679fd02f70fa32bb766776b28af158d5c63ee8e14928c23f0719f8a71d9263
+    name: meta-gatekeeper
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-gatekeeper-3.24.0/meta-gatekeeper-3.24.0.tgz
+    version: 3.24.0
+  - apiVersion: v2
+    appVersion: none
     created: "2023-02-22T22:26:48.577021452Z"
     description: Metachart born Helm Chart for gatekeeper resources
     digest: e992b40f76e93ced06fece0d287233f84f64b84c3a8a0fba73f121f49c7e9fc3
@@ -104,7 +134,39 @@ entries:
     urls:
     - https://github.com/iponweb/charts/releases/download/meta-karpenter-0.19.2/meta-karpenter-0.19.2.tgz
     version: 0.19.2
+  meta-karpenter-provider-aws:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:24:10.084625812Z"
+    description: Metachart born Helm Chart for karpenter-provider-aws resources
+    digest: 4f9b952a5e3c51a00031ea13cb0d34c9361ca62e732dfa3142f32e8b70310a09
+    name: meta-karpenter-provider-aws
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-karpenter-provider-aws-1.15.0/meta-karpenter-provider-aws-1.15.0.tgz
+    version: 1.15.0
+  meta-karpenter-provider-gcp:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:24:10.320149535Z"
+    description: Metachart born Helm Chart for karpenter-provider-gcp resources
+    digest: 685bb6ed5653745e5ec19e2b426a14c9b7336c8c7dbf87d780ba5659390e54e2
+    name: meta-karpenter-provider-gcp
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-karpenter-provider-gcp-0.9.0/meta-karpenter-provider-gcp-0.9.0.tgz
+    version: 0.9.0
   meta-kubernetes:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:24:10.519443034Z"
+    description: Metachart born Helm Chart for Kubernetes resources
+    digest: 154f0c2291403f1cffd5d8e77fab7920abd697bf6f27dfbc02cfc16aa6ae22f2
+    name: meta-kubernetes
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-kubernetes-1.38.0/meta-kubernetes-1.38.0.tgz
+    version: 1.38.0
   - apiVersion: v2
     appVersion: none
     created: "2025-02-12T11:08:53.201188201Z"
@@ -138,6 +200,16 @@ entries:
   meta-kubernetes-gateway-api:
   - apiVersion: v2
     appVersion: none
+    created: "2026-12-24T18:24:10.735583668Z"
+    description: Metachart born Helm Chart for Kubernetes Gateway API
+    digest: d2f7f2075640dfb3f5526b7684566aaebc014882ee1b0a3470c38ad08cf974fa
+    name: meta-kubernetes-gateway-api
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-kubernetes-gateway-api-1.7.0/meta-kubernetes-gateway-api-1.7.0.tgz
+    version: 1.7.0
+  - apiVersion: v2
+    appVersion: none
     created: "2025-02-12T11:08:53.33075202Z"
     description: Metachart born Helm Chart for Kubernetes Gateway API
     digest: 42beaf03761b0a866e637dc46f5c77d1188729155a59d5c9cdc6d65c8760a327
@@ -159,6 +231,16 @@ entries:
   meta-kubernetes-preprocessed:
   - apiVersion: v2
     appVersion: none
+    created: "2026-12-24T18:24:10.943833846Z"
+    description: Metachart born Helm Chart for Kubernetes resources with preprocessors
+    digest: dc5dd1d77f0a51856efa7aaf04d59d4d37cf7d61aaef899be1edfd11910cb518
+    name: meta-kubernetes-preprocessed
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-kubernetes-preprocessed-1.38.0/meta-kubernetes-preprocessed-1.38.0.tgz
+    version: 1.38.0
+  - apiVersion: v2
+    appVersion: none
     created: "2025-02-12T11:08:53.450198734Z"
     description: Metachart born Helm Chart for Kubernetes resources with preprocessors
     digest: 2af431f18df2f0081ab4891b835104e6599124773f2ec9e896a9276d16495a53
@@ -178,6 +260,16 @@ entries:
     - https://github.com/iponweb/charts/releases/download/meta-kubernetes-preprocessed-1.29.0/meta-kubernetes-preprocessed-1.29.0.tgz
     version: 1.29.0
   meta-prometheus-operator:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:24:11.184642738Z"
+    description: Metachart born Helm Chart for prometheus-operator resources
+    digest: f42b8acdae4f32bf6c07fc4b5b2ba451070713edea6badb42826527009bf6513
+    name: meta-prometheus-operator
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-prometheus-operator-0.96.0/meta-prometheus-operator-0.96.0.tgz
+    version: 0.96.0
   - apiVersion: v2
     appVersion: none
     created: "2023-02-24T15:04:35.154280977Z"
@@ -209,6 +301,16 @@ entries:
     - https://github.com/iponweb/charts/releases/download/meta-prometheus-operator-0.60.1/meta-prometheus-operator-0.60.1.tgz
     version: 0.60.1
   meta-victoriametrics-operator:
+  - apiVersion: v2
+    appVersion: none
+    created: "2026-12-24T18:24:11.392768287Z"
+    description: Metachart born Helm Chart for victoriametrics-operator resources
+    digest: 1c97aa8b4817eb05a899c1a4cd3e1c9c105c84a9bd99cd6ce16dfc4c3e2998df
+    name: meta-victoriametrics-operator
+    type: application
+    urls:
+    - https://github.com/iponweb/charts/releases/download/meta-victoriametrics-operator-0.76.0/meta-victoriametrics-operator-0.76.0.tgz
+    version: 0.76.0
   - apiVersion: v2
     appVersion: none
     created: "2025-09-26T20:49:30.545439905Z"
@@ -341,4 +443,4 @@ entries:
     urls:
     - https://github.com/iponweb/charts/releases/download/simple-0.1.0/simple-0.1.0.tgz
     version: 0.1.0
-generated: "2025-09-26T20:49:30.545518061Z"
+generated: "2026-12-24T18:24:11.392848299Z"
