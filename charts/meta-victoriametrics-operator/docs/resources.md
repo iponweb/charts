@@ -10,8 +10,19 @@ A set of resources supported by the chart
 | vlclusters   | VLCluster | - |
 | vlsingles   | VLSingle | - |
 | vmanomalies   | VMAnomaly | - |
+| vmanomalyconfigs   | VMAnomalyConfig | - |
+| vmestimators   | VMEstimator | - |
+| vtagents   | VTAgent | - |
 | vtclusters   | VTCluster | - |
 | vtsingles   | VTSingle | - |
+
+
+## operator.victoriametrics.com/v1alpha1
+
+| Values file key | Kind | Preprocessor |
+| --------------- | ---- | ------------ |
+| vldistributed   | VLDistributed | - |
+| vmdistributed   | VMDistributed | - |
 
 
 ## operator.victoriametrics.com/v1beta1

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: meta-karpenter-provider-gcp
+description: Metachart born Helm Chart for karpenter-provider-gcp resources
+type: application
+version: "0.9.0"
+appVersion: none

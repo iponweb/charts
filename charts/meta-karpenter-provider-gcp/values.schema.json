@@ -1,0 +1,1260 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "definitions": {
+    "gcp.k8s.karpenter.v1alpha1.AdditionalNetworkInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "network": {
+          "type": "string"
+        },
+        "subnetwork": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subnetwork"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.AdvancedMachineFeatures": {
+      "additionalProperties": false,
+      "properties": {
+        "enableNestedVirtualization": {
+          "type": "boolean"
+        },
+        "threadsPerCore": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.Disk": {
+      "additionalProperties": false,
+      "properties": {
+        "boot": {
+          "default": false,
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string"
+        },
+        "deviceName": {
+          "type": "string"
+        },
+        "kmsKeyName": {
+          "type": "string"
+        },
+        "kmsKeyServiceAccount": {
+          "type": "string"
+        },
+        "provisionedIOPS": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "provisionedThroughput": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "secondaryBootImage": {
+          "type": "string"
+        },
+        "secondaryBootMode": {
+          "type": "string"
+        },
+        "sizeGiB": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypePrices": {
+      "additionalProperties": false,
+      "properties": {
+        "onDemand": {
+          "default": "",
+          "type": "string"
+        },
+        "spot": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "onDemand",
+        "spot"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypeSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "machineType": {
+          "default": "",
+          "type": "string"
+        },
+        "prices": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypePrices",
+          "default": {}
+        }
+      },
+      "required": [
+        "machineType",
+        "prices"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GCENodeClassSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "advancedMachineFeatures": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.AdvancedMachineFeatures"
+        },
+        "autoGPUTaint": {
+          "type": "boolean"
+        },
+        "confidentialInstanceType": {
+          "type": "string"
+        },
+        "disks": {
+          "items": {
+            "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.Disk",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "gpuDriverVersion": {
+          "type": "string"
+        },
+        "gpuSharingConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GPUSharingConfig"
+        },
+        "gvnic": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.VirtualNIC"
+        },
+        "imageFamily": {
+          "type": "string"
+        },
+        "imageSelectorTerms": {
+          "items": {
+            "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.ImageSelectorTerm",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "kubeletConfiguration": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.KubeletConfiguration"
+        },
+        "labels": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "linuxNodeConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.LinuxNodeConfig"
+        },
+        "localSsdMode": {
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "minCpuPlatform": {
+          "type": "string"
+        },
+        "networkConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.NetworkConfig"
+        },
+        "networkTags": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preemptionNoticeDuration": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        },
+        "resourceManagerTags": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "serviceAccount": {
+          "type": "string"
+        },
+        "shieldedInstanceConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.ShieldedInstanceConfig"
+        },
+        "subnetRangeName": {
+          "type": "string"
+        },
+        "subnetRangeNames": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "imageSelectorTerms"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.GPUSharingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "maxSharedClientsPerGPU": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "strategy": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategy",
+        "maxSharedClientsPerGPU"
+      ],
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.HugepagesConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "hugepageSize1g": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "hugepageSize2m": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.ImageSelectorTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "osVersion": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.KubeletConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "clusterDNS": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cpuCFSQuota": {
+          "type": "boolean"
+        },
+        "cpuManagerPolicy": {
+          "type": "string"
+        },
+        "evictionHard": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "evictionMaxPodGracePeriod": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "evictionSoft": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "evictionSoftGracePeriod": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+          },
+          "type": "object"
+        },
+        "failSwapOn": {
+          "type": "boolean"
+        },
+        "imageGCHighThresholdPercent": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "imageGCLowThresholdPercent": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "kubeReserved": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "maxParallelImagePulls": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "maxPods": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "memorySwap": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.MemorySwapConfiguration"
+        },
+        "podsPerCore": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "serializeImagePulls": {
+          "type": "boolean"
+        },
+        "shutdownGracePeriod": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        },
+        "shutdownGracePeriodCriticalPods": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        },
+        "systemReserved": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.LinuxNodeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "hugepages": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.HugepagesConfig"
+        },
+        "swapConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.SwapConfig"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.MemorySwapConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "swapBehavior": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.NetworkConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "additionalNetworkInterfaces": {
+          "items": {
+            "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.AdditionalNetworkInterface",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "canIpForward": {
+          "type": "boolean"
+        },
+        "enablePrivateNodes": {
+          "type": "boolean"
+        },
+        "subnetwork": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.ShieldedInstanceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enableIntegrityMonitoring": {
+          "type": "boolean"
+        },
+        "enableSecureBoot": {
+          "type": "boolean"
+        },
+        "enableVtpm": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.SwapBootDiskProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "swapSizeGib": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.SwapConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "bootDiskProfile": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.SwapBootDiskProfile"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "encryptionConfig": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.SwapEncryptionConfig"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.SwapEncryptionConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "disabled": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "gcp.k8s.karpenter.v1alpha1.VirtualNIC": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.Taint": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "default": "",
+          "enum": [
+            "NoExecute",
+            "NoSchedule",
+            "PreferNoSchedule"
+          ],
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "timeAdded": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "effect"
+      ],
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.api.resource.Quantity": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Duration": {
+      "type": "string"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Time": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "metachart.api.gcp.k8s.karpenter.v1alpha1.GCECustomMachineType": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypeSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.k8s.gcp",
+          "kind": "GCECustomMachineType",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.gcp.k8s.karpenter.v1alpha1.GCENodeClass": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/gcp.k8s.karpenter.v1alpha1.GCENodeClassSpec",
+          "default": {}
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.k8s.gcp",
+          "kind": "GCENodeClass",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.meta.v1.ObjectMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "checksums": {
+          "$ref": "#/definitions/metachart.interface.checksums"
+        },
+        "finalizers": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "labels": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "metachart.api.sh.karpenter.v1.NodeClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClaimSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.sh",
+          "kind": "NodeClaim",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.sh.karpenter.v1.NodePool": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodePoolSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.sh",
+          "kind": "NodePool",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.sh.karpenter.v1alpha1.NodeOverlay": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1alpha1.NodeOverlaySpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "karpenter.sh",
+          "kind": "NodeOverlay",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.interface.FQDNitem": {
+      "pattern": "^[a-z][0-9a-z]*(-[0-9a-z]+)*$",
+      "type": "string"
+    },
+    "metachart.interface.boolean": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "metachart.interface.checksumEntryList": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/definitions/metachart.interface.FQDNitem"
+          },
+          "type": "array"
+        },
+        {
+          "enum": [
+            "*"
+          ]
+        }
+      ]
+    },
+    "metachart.interface.checksums": {
+      "properties": {
+        "gcecustommachinetypes": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "gcenodeclasses": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "nodeclaims": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "nodeoverlays": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "nodepools": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        }
+      },
+      "type": "object"
+    },
+    "metachart.interface.context": {
+      "type": "object"
+    },
+    "sh.karpenter.v1.Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        },
+        "nodes": {
+          "default": "",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "schedule": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nodes"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.Disruption": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1.Budget",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "consolidateAfter": {
+          "$ref": "#/definitions/sh.karpenter.v1.NillableDuration"
+        },
+        "consolidationPolicy": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.karpenter.v1.NillableDuration": {
+      "pattern": "^(([0-9]+(s|m|h))+|Never)$",
+      "type": "string"
+    },
+    "sh.karpenter.v1.NodeClaimSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "expireAfter": {
+          "$ref": "#/definitions/sh.karpenter.v1.NillableDuration"
+        },
+        "nodeClassRef": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClassReference"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1.NodeSelectorRequirementWithMinValues",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "resources": {
+          "$ref": "#/definitions/sh.karpenter.v1.ResourceRequirements",
+          "default": {}
+        },
+        "startupTaints": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "taints": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "terminationGracePeriod": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        }
+      },
+      "required": [
+        "requirements",
+        "nodeClassRef"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeClaimTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "$ref": "#/definitions/sh.karpenter.v1.ObjectMeta",
+          "default": {}
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClaimTemplateSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeClaimTemplateSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "expireAfter": {
+          "$ref": "#/definitions/sh.karpenter.v1.NillableDuration"
+        },
+        "nodeClassRef": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClassReference"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1.NodeSelectorRequirementWithMinValues",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "startupTaints": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "taints": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Taint",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "terminationGracePeriod": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        }
+      },
+      "required": [
+        "requirements",
+        "nodeClassRef"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeClassReference": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "group"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodePoolSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "disruption": {
+          "$ref": "#/definitions/sh.karpenter.v1.Disruption",
+          "default": {}
+        },
+        "limits": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "type": "object"
+        },
+        "replicas": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "template": {
+          "$ref": "#/definitions/sh.karpenter.v1.NodeClaimTemplate",
+          "default": {}
+        },
+        "weight": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "template"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.NodeSelectorRequirementWithMinValues": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "minValues": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "operator": {
+          "enum": [
+            "DoesNotExist",
+            "Exists",
+            "Gt",
+            "Gte",
+            "In",
+            "Lt",
+            "Lte",
+            "NotIn"
+          ],
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "required": [
+        "key",
+        "operator"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1.ObjectMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object",
+          "x-kubernetes-map-type": "granular"
+        },
+        "labels": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object",
+          "x-kubernetes-map-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "sh.karpenter.v1.ResourceRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "requests": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "sh.karpenter.v1alpha1.NodeOverlaySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "type": "object"
+        },
+        "price": {
+          "type": "string"
+        },
+        "priceAdjustment": {
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/definitions/sh.karpenter.v1alpha1.NodeSelectorRequirement",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "weight": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requirements"
+      ],
+      "type": "object"
+    },
+    "sh.karpenter.v1alpha1.NodeSelectorRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "DoesNotExist",
+            "Exists",
+            "Gt",
+            "Gte",
+            "In",
+            "Lt",
+            "Lte",
+            "NotIn"
+          ],
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "required": [
+        "key",
+        "operator"
+      ],
+      "type": "object"
+    }
+  },
+  "properties": {
+    "context": {
+      "description": "Release context: free form facts used by templates. Merged with `global.context` before rendering and inherited by every resource as the bottom layer of its own `context` ($.Metachart.Resource.context)",
+      "type": "object"
+    },
+    "fullnameOverride": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/metachart.interface.FQDNitem"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gcecustommachinetypes": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCECustomMachineType"
+        }
+      },
+      "type": "object"
+    },
+    "gcenodeclasses": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCENodeClass"
+        }
+      },
+      "type": "object"
+    },
+    "global": {
+      "description": "Values shared with sub-charts. `settings`, `context` and every root key marked `global: true` in the chart config are merged into the top-level keys of the same name before rendering: local keys win, dictionaries merge recursively, lists are concatenated",
+      "properties": {
+        "context": {
+          "$ref": "#/properties/context"
+        },
+        "settings": {
+          "$ref": "#/properties/settings"
+        }
+      },
+      "type": "object"
+    },
+    "nodeclaims": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodeClaim"
+        }
+      },
+      "type": "object"
+    },
+    "nodeoverlays": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.karpenter.v1alpha1.NodeOverlay"
+        }
+      },
+      "type": "object"
+    },
+    "nodepools": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodePool"
+        }
+      },
+      "type": "object"
+    },
+    "settings": {
+      "additionalProperties": false,
+      "properties": {
+        "gcecustommachinetypes": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCECustomMachineType"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "gcenodeclasses": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.gcp.k8s.karpenter.v1alpha1.GCENodeClass"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "global": {
+          "additionalProperties": false,
+          "properties": {
+            "annotations": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "nodeclaims": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodeClaim"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "nodeoverlays": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.karpenter.v1alpha1.NodeOverlay"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "nodepools": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.karpenter.v1.NodePool"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

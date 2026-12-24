@@ -1,0 +1,28 @@
+{{- /* Resources definition */}}
+{{- define "metachart.settings" }}
+capacitybuffers:
+  apiVersion: autoscaling.x-k8s.io/v1beta1
+  kindCamelCase: CapacityBuffer
+  preprocess: false
+ec2nodeclasses:
+  apiVersion: karpenter.k8s.aws/v1
+  kindCamelCase: EC2NodeClass
+  preprocess: false
+nodeclaims:
+  apiVersion: karpenter.sh/v1
+  kindCamelCase: NodeClaim
+  preprocess: false
+nodeoverlays:
+  apiVersion: karpenter.sh/v1alpha1
+  kindCamelCase: NodeOverlay
+  preprocess: false
+nodepools:
+  apiVersion: karpenter.sh/v1
+  kindCamelCase: NodePool
+  preprocess: false
+{{- end }}
+
+{{- /* Root keys merged from global.<key> by metachart.applyGlobal; settings is always merged */}}
+{{- define "metachart.globalKeys" }}
+[]
+{{- end }}

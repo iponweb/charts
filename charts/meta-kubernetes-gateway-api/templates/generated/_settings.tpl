@@ -1,8 +1,8 @@
 {{- /* Resources definition */}}
 {{- define "metachart.settings" }}
-backendlbpolicies:
-  apiVersion: gateway.networking.k8s.io/v1alpha2
-  kindCamelCase: BackendLBPolicy
+backendtlspolicies:
+  apiVersion: gateway.networking.k8s.io/v1
+  kindCamelCase: BackendTLSPolicy
   preprocess: false
 gatewayclasses:
   apiVersion: gateway.networking.k8s.io/v1
@@ -20,20 +20,29 @@ httproutes:
   apiVersion: gateway.networking.k8s.io/v1
   kindCamelCase: HTTPRoute
   preprocess: false
+listenersets:
+  apiVersion: gateway.networking.k8s.io/v1
+  kindCamelCase: ListenerSet
+  preprocess: false
 referencegrants:
-  apiVersion: gateway.networking.k8s.io/v1alpha2
+  apiVersion: gateway.networking.k8s.io/v1
   kindCamelCase: ReferenceGrant
   preprocess: false
 tcproutes:
-  apiVersion: gateway.networking.k8s.io/v1alpha2
+  apiVersion: gateway.networking.k8s.io/v1
   kindCamelCase: TCPRoute
   preprocess: false
 tlsroutes:
-  apiVersion: gateway.networking.k8s.io/v1alpha2
+  apiVersion: gateway.networking.k8s.io/v1
   kindCamelCase: TLSRoute
   preprocess: false
 udproutes:
-  apiVersion: gateway.networking.k8s.io/v1alpha2
+  apiVersion: gateway.networking.k8s.io/v1
   kindCamelCase: UDPRoute
   preprocess: false
+{{- end }}
+
+{{- /* Root keys merged from global.<key> by metachart.applyGlobal; settings is always merged */}}
+{{- define "metachart.globalKeys" }}
+[]
 {{- end }}

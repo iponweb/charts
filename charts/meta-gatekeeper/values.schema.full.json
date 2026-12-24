@@ -36,15 +36,19 @@
         },
         "allOf": {
           "items": {
-            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps",
+            "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "anyOf": {
           "items": {
-            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps",
+            "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "default": {
           "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON",
@@ -52,7 +56,8 @@
         },
         "definitions": {
           "additionalProperties": {
-            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps",
+            "default": {}
           },
           "type": "object"
         },
@@ -69,7 +74,8 @@
           "items": {
             "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "example": {
           "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
@@ -84,7 +90,7 @@
           "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.ExternalDocumentation"
         },
         "format": {
-          "description": "format is an OpenAPI v3 format string. Unknown formats are ignored. The following formats are validated:\n\n- bsonobjectid: a bson object ID, i.e. a 24 characters hex string - uri: an URI as parsed by Golang net/url.ParseRequestURI - email: an email address as parsed by Golang net/mail.ParseAddress - hostname: a valid representation for an Internet host name, as defined by RFC 1034, section 3.1 [RFC1034]. - ipv4: an IPv4 IP as parsed by Golang net.ParseIP - ipv6: an IPv6 IP as parsed by Golang net.ParseIP - cidr: a CIDR as parsed by Golang net.ParseCIDR - mac: a MAC address as parsed by Golang net.ParseMAC - uuid: an UUID that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$ - uuid3: an UUID3 that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?3[0-9a-f]{3}-?[0-9a-f]{4}-?[0-9a-f]{12}$ - uuid4: an UUID4 that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?4[0-9a-f]{3}-?[89ab][0-9a-f]{3}-?[0-9a-f]{12}$ - uuid5: an UUID5 that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?5[0-9a-f]{3}-?[89ab][0-9a-f]{3}-?[0-9a-f]{12}$ - isbn: an ISBN10 or ISBN13 number string like \"0321751043\" or \"978-0321751041\" - isbn10: an ISBN10 number string like \"0321751043\" - isbn13: an ISBN13 number string like \"978-0321751041\" - creditcard: a credit card number defined by the regex ^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\\d{3})\\d{11})$ with any non digit characters mixed in - ssn: a U.S. social security number following the regex ^\\d{3}[- ]?\\d{2}[- ]?\\d{4}$ - hexcolor: an hexadecimal color code like \"#FFFFFF: following the regex ^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$ - rgbcolor: an RGB color code like rgb like \"rgb(255,255,2559\" - byte: base64 encoded binary data - password: any kind of string - date: a date string like \"2006-01-02\" as defined by full-date in RFC3339 - duration: a duration string like \"22 ns\" as parsed by Golang time.ParseDuration or compatible with Scala duration format - datetime: a date time string like \"2014-12-15T19:30:20.000Z\" as defined by date-time in RFC3339.",
+          "description": "format is an OpenAPI v3 format string. Unknown formats are ignored. The following formats are validated:\n\n- bsonobjectid: a bson object ID, i.e. a 24 characters hex string - uri: an URI as parsed by Golang net/url.ParseRequestURI - email: an email address as parsed by Golang net/mail.ParseAddress - hostname: a valid representation for an Internet host name, as defined by RFC 1034, section 3.1 [RFC1034]. - ipv4: an IPv4 IP as parsed by Golang net.ParseIP - ipv6: an IPv6 IP as parsed by Golang net.ParseIP - cidr: a CIDR as parsed by Golang net.ParseCIDR - mac: a MAC address as parsed by Golang net.ParseMAC - uuid: an UUID that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$ - uuid3: an UUID3 that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?3[0-9a-f]{3}-?[0-9a-f]{4}-?[0-9a-f]{12}$ - uuid4: an UUID4 that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?4[0-9a-f]{3}-?[89ab][0-9a-f]{3}-?[0-9a-f]{12}$ - uuid5: an UUID5 that allows uppercase defined by the regex (?i)^[0-9a-f]{8}-?[0-9a-f]{4}-?5[0-9a-f]{3}-?[89ab][0-9a-f]{3}-?[0-9a-f]{12}$ - isbn: an ISBN10 or ISBN13 number string like \"0321751043\" or \"978-0321751041\" - isbn10: an ISBN10 number string like \"0321751043\" - isbn13: an ISBN13 number string like \"978-0321751041\" - creditcard: a credit card number defined by the regex ^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\\\\d{3})\\\\d{11})$ with any non digit characters mixed in - ssn: a U.S. social security number following the regex ^\\\\d{3}[- ]?\\\\d{2}[- ]?\\\\d{4}$ - hexcolor: an hexadecimal color code like \"#FFFFFF: following the regex ^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$ - rgbcolor: an RGB color code like rgb like \"rgb(255,255,2559\" - byte: base64 encoded binary data - password: any kind of string - date: a date string like \"2006-01-02\" as defined by full-date in RFC3339 - duration: a duration string like \"22 ns\" as parsed by Golang time.ParseDuration or compatible with Scala duration format - datetime: a date time string like \"2014-12-15T19:30:20.000Z\" as defined by date-time in RFC3339.",
           "type": "string"
         },
         "id": {
@@ -137,30 +143,36 @@
         },
         "oneOf": {
           "items": {
-            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps",
+            "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "pattern": {
           "type": "string"
         },
         "patternProperties": {
           "additionalProperties": {
-            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps",
+            "default": {}
           },
           "type": "object"
         },
         "properties": {
           "additionalProperties": {
-            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps",
+            "default": {}
           },
           "type": "object"
         },
         "required": {
           "items": {
+            "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "title": {
           "type": "string"
@@ -182,9 +194,11 @@
         "x-kubernetes-list-map-keys": {
           "description": "x-kubernetes-list-map-keys annotates an array with the x-kubernetes-list-type `map` by specifying the keys used as the index of the map.\n\nThis tag MUST only be used on lists that have the \"x-kubernetes-list-type\" extension set to \"map\". Also, the values specified for this attribute must be a scalar typed field of the child structure (no nesting is supported).\n\nThe properties specified must either be required or have a default value, to ensure those properties are present for all list items.",
           "items": {
+            "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "x-kubernetes-list-type": {
           "description": "x-kubernetes-list-type annotates an array to further describe its topology. This extension must only be used on lists and may have 3 possible values:\n\n1) `atomic`: the list is treated as a single entity, like a scalar.\n     Atomic lists will be entirely replaced when updated. This extension\n     may be used on any type of list (struct, scalar, ...).\n2) `set`:\n     Sets are lists that must not have multiple items with the same value. Each\n     value must be a scalar, an object with x-kubernetes-map-type `atomic` or an\n     array with x-kubernetes-list-type `atomic`.\n3) `map`:\n     These lists are like maps in that their elements have a non-index key\n     used to identify them. Order is preserved upon merge. The map tag\n     must only be used on a list with elements of type object.\nDefaults to atomic for arrays.",
@@ -199,9 +213,10 @@
           "type": "boolean"
         },
         "x-kubernetes-validations": {
-          "description": "x-kubernetes-validations describes a list of validation rules written in the CEL expression language. This field is an alpha-level. Using this field requires the feature gate `CustomResourceValidationExpressions` to be enabled.",
+          "description": "x-kubernetes-validations describes a list of validation rules written in the CEL expression language.",
           "items": {
-            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.ValidationRule"
+            "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.ValidationRule",
+            "default": {}
           },
           "type": "array",
           "x-kubernetes-list-map-keys": [
@@ -227,12 +242,35 @@
       "additionalProperties": false,
       "description": "ValidationRule describes a validation rule written in the CEL expression language.",
       "properties": {
+        "fieldPath": {
+          "description": "fieldPath represents the field path returned when the validation fails. It must be a relative JSON path (i.e. with array notation) scoped to the location of this x-kubernetes-validations extension in the schema and refer to an existing field. e.g. when validation checks if a specific attribute `foo` under a map `testMap`, the fieldPath could be set to `.testMap.foo` If the validation checks two lists must have unique attributes, the fieldPath could be set to either of the list: e.g. `.testList` It does not support list numeric index. It supports child operation to refer to an existing field currently. Refer to [JSONPath support in Kubernetes](https://kubernetes.io/docs/reference/kubectl/jsonpath/) for more info. Numeric index of array is not supported. For field name which contains special characters, use `['specialName']` to refer the field name. e.g. for attribute `foo.34$` appears in a list `testList`, the fieldPath could be set to `.testList['foo.34$']`",
+          "type": "string"
+        },
         "message": {
           "description": "Message represents the message displayed when validation fails. The message is required if the Rule contains line breaks. The message must not contain line breaks. If unset, the message is \"failed rule: {Rule}\". e.g. \"must be a URL with the host matching spec.host\"",
           "type": "string"
         },
+        "messageExpression": {
+          "description": "MessageExpression declares a CEL expression that evaluates to the validation failure message that is returned when this rule fails. Since messageExpression is used as a failure message, it must evaluate to a string. If both message and messageExpression are present on a rule, then messageExpression will be used if validation fails. If messageExpression results in a runtime error, the runtime error is logged, and the validation failure message is produced as if the messageExpression field were unset. If messageExpression evaluates to an empty string, a string with only spaces, or a string that contains line breaks, then the validation failure message will also be produced as if the messageExpression field were unset, and the fact that messageExpression produced an empty string/string with only spaces/string with line breaks will be logged. messageExpression has access to all the same variables as the rule; the only difference is the return type. Example: \"x must be less than max (\"+string(self.max)+\")\"",
+          "type": "string"
+        },
+        "optionalOldSelf": {
+          "description": "optionalOldSelf is used to opt a transition rule into evaluation even when the object is first created, or if the old object is missing the value.\n\nWhen enabled `oldSelf` will be a CEL optional whose value will be `None` if there is no old value, or when the object is initially created.\n\nYou may check for presence of oldSelf using `oldSelf.hasValue()` and unwrap it after checking using `oldSelf.value()`. Check the CEL documentation for Optional types for more information: https://pkg.go.dev/github.com/google/cel-go/cel#OptionalTypes\n\nMay not be set unless `oldSelf` is used in `rule`.",
+          "type": "boolean"
+        },
+        "reason": {
+          "description": "reason provides a machine-readable validation failure reason that is returned to the caller when a request fails this validation rule. The HTTP status code returned to the caller will match the reason of the reason of the first failed validation rule. The currently supported reasons are: \"FieldValueInvalid\", \"FieldValueForbidden\", \"FieldValueRequired\", \"FieldValueDuplicate\". If not set, default to use \"FieldValueInvalid\". All future added reasons must be accepted by clients when reading this value and unknown reasons should be treated as FieldValueInvalid.\n\nPossible enum values:\n - `\"FieldValueDuplicate\"` is used to report collisions of values that must be unique (e.g. unique IDs).\n - `\"FieldValueForbidden\"` is used to report valid (as per formatting rules) values which would be accepted under some conditions, but which are not permitted by the current conditions (such as security policy).\n - `\"FieldValueInvalid\"` is used to report malformed values (e.g. failed regex match, too long, out of bounds).\n - `\"FieldValueRequired\"` is used to report required values that are not provided (e.g. empty strings, null values, or empty arrays).",
+          "enum": [
+            "FieldValueDuplicate",
+            "FieldValueForbidden",
+            "FieldValueInvalid",
+            "FieldValueRequired"
+          ],
+          "type": "string"
+        },
         "rule": {
-          "description": "Rule represents the expression which will be evaluated by CEL. ref: https://github.com/google/cel-spec The Rule is scoped to the location of the x-kubernetes-validations extension in the schema. The `self` variable in the CEL expression is bound to the scoped value. Example: - Rule scoped to the root of a resource with a status subresource: {\"rule\": \"self.status.actual \u003c= self.spec.maxDesired\"}\n\nIf the Rule is scoped to an object with properties, the accessible properties of the object are field selectable via `self.field` and field presence can be checked via `has(self.field)`. Null valued fields are treated as absent fields in CEL expressions. If the Rule is scoped to an object with additionalProperties (i.e. a map) the value of the map are accessible via `self[mapKey]`, map containment can be checked via `mapKey in self` and all entries of the map are accessible via CEL macros and functions such as `self.all(...)`. If the Rule is scoped to an array, the elements of the array are accessible via `self[i]` and also by macros and functions. If the Rule is scoped to a scalar, `self` is bound to the scalar value. Examples: - Rule scoped to a map of objects: {\"rule\": \"self.components['Widget'].priority \u003c 10\"} - Rule scoped to a list of integers: {\"rule\": \"self.values.all(value, value \u003e= 0 \u0026\u0026 value \u003c 100)\"} - Rule scoped to a string value: {\"rule\": \"self.startsWith('kube')\"}\n\nThe `apiVersion`, `kind`, `metadata.name` and `metadata.generateName` are always accessible from the root of the object and from any x-kubernetes-embedded-resource annotated objects. No other metadata properties are accessible.\n\nUnknown data preserved in custom resources via x-kubernetes-preserve-unknown-fields is not accessible in CEL expressions. This includes: - Unknown field values that are preserved by object schemas with x-kubernetes-preserve-unknown-fields. - Object properties where the property schema is of an \"unknown type\". An \"unknown type\" is recursively defined as:\n  - A schema with no type and x-kubernetes-preserve-unknown-fields set to true\n  - An array where the items schema is of an \"unknown type\"\n  - An object where the additionalProperties schema is of an \"unknown type\"\n\nOnly property names of the form `[a-zA-Z_.-/][a-zA-Z0-9_.-/]*` are accessible. Accessible property names are escaped according to the following rules when accessed in the expression: - '__' escapes to '__underscores__' - '.' escapes to '__dot__' - '-' escapes to '__dash__' - '/' escapes to '__slash__' - Property names that exactly match a CEL RESERVED keyword escape to '__{keyword}__'. The keywords are:\n\t  \"true\", \"false\", \"null\", \"in\", \"as\", \"break\", \"const\", \"continue\", \"else\", \"for\", \"function\", \"if\",\n\t  \"import\", \"let\", \"loop\", \"package\", \"namespace\", \"return\".\nExamples:\n  - Rule accessing a property named \"namespace\": {\"rule\": \"self.__namespace__ \u003e 0\"}\n  - Rule accessing a property named \"x-prop\": {\"rule\": \"self.x__dash__prop \u003e 0\"}\n  - Rule accessing a property named \"redact__d\": {\"rule\": \"self.redact__underscores__d \u003e 0\"}\n\nEquality on arrays with x-kubernetes-list-type of 'set' or 'map' ignores element order, i.e. [1, 2] == [2, 1]. Concatenation on arrays with x-kubernetes-list-type use the semantics of the list type:\n  - 'set': `X + Y` performs a union where the array positions of all elements in `X` are preserved and\n    non-intersecting elements in `Y` are appended, retaining their partial order.\n  - 'map': `X + Y` performs a merge where the array positions of all keys in `X` are preserved but the values\n    are overwritten by values in `Y` when the key sets of `X` and `Y` intersect. Elements in `Y` with\n    non-intersecting keys are appended, retaining their partial order.",
+          "default": "",
+          "description": "Rule represents the expression which will be evaluated by CEL. ref: https://github.com/google/cel-spec The Rule is scoped to the location of the x-kubernetes-validations extension in the schema. The `self` variable in the CEL expression is bound to the scoped value. Example: - Rule scoped to the root of a resource with a status subresource: {\"rule\": \"self.status.actual \u003c= self.spec.maxDesired\"}\n\nIf the Rule is scoped to an object with properties, the accessible properties of the object are field selectable via `self.field` and field presence can be checked via `has(self.field)`. Null valued fields are treated as absent fields in CEL expressions. If the Rule is scoped to an object with additionalProperties (i.e. a map) the value of the map are accessible via `self[mapKey]`, map containment can be checked via `mapKey in self` and all entries of the map are accessible via CEL macros and functions such as `self.all(...)`. If the Rule is scoped to an array, the elements of the array are accessible via `self[i]` and also by macros and functions. If the Rule is scoped to a scalar, `self` is bound to the scalar value. Examples: - Rule scoped to a map of objects: {\"rule\": \"self.components['Widget'].priority \u003c 10\"} - Rule scoped to a list of integers: {\"rule\": \"self.values.all(value, value \u003e= 0 \u0026\u0026 value \u003c 100)\"} - Rule scoped to a string value: {\"rule\": \"self.startsWith('kube')\"}\n\nThe `apiVersion`, `kind`, `metadata.name` and `metadata.generateName` are always accessible from the root of the object and from any x-kubernetes-embedded-resource annotated objects. No other metadata properties are accessible.\n\nUnknown data preserved in custom resources via x-kubernetes-preserve-unknown-fields is not accessible in CEL expressions. This includes: - Unknown field values that are preserved by object schemas with x-kubernetes-preserve-unknown-fields. - Object properties where the property schema is of an \"unknown type\". An \"unknown type\" is recursively defined as:\n  - A schema with no type and x-kubernetes-preserve-unknown-fields set to true\n  - An array where the items schema is of an \"unknown type\"\n  - An object where the additionalProperties schema is of an \"unknown type\"\n\nOnly property names of the form `[a-zA-Z_.-/][a-zA-Z0-9_.-/]*` are accessible. Accessible property names are escaped according to the following rules when accessed in the expression: - '__' escapes to '__underscores__' - '.' escapes to '__dot__' - '-' escapes to '__dash__' - '/' escapes to '__slash__' - Property names that exactly match a CEL RESERVED keyword escape to '__{keyword}__'. The keywords are:\n\t  \"true\", \"false\", \"null\", \"in\", \"as\", \"break\", \"const\", \"continue\", \"else\", \"for\", \"function\", \"if\",\n\t  \"import\", \"let\", \"loop\", \"package\", \"namespace\", \"return\".\nExamples:\n  - Rule accessing a property named \"namespace\": {\"rule\": \"self.__namespace__ \u003e 0\"}\n  - Rule accessing a property named \"x-prop\": {\"rule\": \"self.x__dash__prop \u003e 0\"}\n  - Rule accessing a property named \"redact__d\": {\"rule\": \"self.redact__underscores__d \u003e 0\"}\n\nEquality on arrays with x-kubernetes-list-type of 'set' or 'map' ignores element order, i.e. [1, 2] == [2, 1]. Concatenation on arrays with x-kubernetes-list-type use the semantics of the list type:\n  - 'set': `X + Y` performs a union where the array positions of all elements in `X` are preserved and\n    non-intersecting elements in `Y` are appended, retaining their partial order.\n  - 'map': `X + Y` performs a merge where the array positions of all keys in `X` are preserved but the values\n    are overwritten by values in `Y` when the key sets of `X` and `Y` intersect. Elements in `Y` with\n    non-intersecting keys are appended, retaining their partial order.\n\nIf `rule` makes use of the `oldSelf` variable it is implicitly a `transition rule`.\n\nBy default, the `oldSelf` variable is the same type as `self`. When `optionalOldSelf` is true, the `oldSelf` variable is a CEL optional\n variable whose value() is the same type as `self`.\nSee the documentation for the `optionalOldSelf` field for details.\n\nTransition rules by default are applied only on UPDATE requests and are skipped if an old value could not be found. You can opt a transition rule into unconditional evaluation by setting `optionalOldSelf` to true.",
           "type": "string"
         }
       },
@@ -251,7 +289,8 @@
             "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "matchLabels": {
           "additionalProperties": {
@@ -272,9 +311,7 @@
         "key": {
           "default": "",
           "description": "key is the label key that the selector applies to.",
-          "type": "string",
-          "x-kubernetes-patch-merge-key": "key",
-          "x-kubernetes-patch-strategy": "merge"
+          "type": "string"
         },
         "operator": {
           "default": "",
@@ -287,7 +324,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -305,7 +343,7 @@
             "default": "",
             "type": "string"
           },
-          "description": "Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: http://kubernetes.io/docs/user-guide/annotations",
+          "description": "Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations",
           "type": "object"
         },
         "checksums": {
@@ -318,6 +356,7 @@
             "type": "string"
           },
           "type": "array",
+          "x-kubernetes-list-type": "set",
           "x-kubernetes-patch-strategy": "merge"
         },
         "labels": {
@@ -325,24 +364,58 @@
             "default": "",
             "type": "string"
           },
-          "description": "Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: http://kubernetes.io/docs/user-guide/labels",
+          "description": "Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels",
           "type": "object"
         },
         "name": {
-          "description": "Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: http://kubernetes.io/docs/user-guide/identifiers#names",
+          "description": "Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names",
           "type": "string"
         },
         "namespace": {
-          "description": "Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the \"default\" namespace, but \"default\" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.\n\nMust be a DNS_LABEL. Cannot be updated. More info: http://kubernetes.io/docs/user-guide/namespaces",
+          "description": "Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the \"default\" namespace, but \"default\" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.\n\nMust be a DNS_LABEL. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "metachart.api.sh.gatekeeper.apis.config.v1alpha1.Config": {
+    "metachart.api.sh.gatekeeper.audit.v1alpha1.AuditTrigger": {
+      "additionalProperties": false,
+      "description": "AuditTrigger requests an audit as soon as possible.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.audit.v1alpha1.AuditTriggerSpec",
+          "default": {},
+          "description": "spec requests an audit by changing its nonce."
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "audit.gatekeeper.sh",
+          "kind": "AuditTrigger",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.config.v1alpha1.Config": {
       "additionalProperties": false,
       "description": "Config is the Schema for the configs API.",
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -350,16 +423,55 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.ConfigSpec",
-          "default": {}
+          "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.ConfigSpec",
+          "default": {},
+          "description": "spec defines the desired state of Config."
         }
       },
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "config.gatekeeper.sh",
+          "kind": "Config",
+          "version": "v1alpha1"
+        }
+      ]
     },
-    "metachart.api.sh.gatekeeper.apis.expansion.v1alpha1.ExpansionTemplate": {
+    "metachart.api.sh.gatekeeper.connection.v1beta1.Connection": {
+      "additionalProperties": false,
+      "description": "Connection is the Schema for the connections API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.connection.v1beta1.ConnectionSpec",
+          "default": {},
+          "description": "spec defines the desired state of Connection."
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "connection.gatekeeper.sh",
+          "kind": "Connection",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.expansion.v1beta1.ExpansionTemplate": {
       "additionalProperties": false,
       "description": "ExpansionTemplate is the Schema for the ExpansionTemplate API.",
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -367,16 +479,27 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.expansion.v1alpha1.ExpansionTemplateSpec",
-          "default": {}
+          "$ref": "#/definitions/sh.gatekeeper.expansion.v1beta1.ExpansionTemplateSpec",
+          "default": {},
+          "description": "spec defines the desired state of ExpansionTemplate."
         }
       },
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "expansion.gatekeeper.sh",
+          "kind": "ExpansionTemplate",
+          "version": "v1beta1"
+        }
+      ]
     },
-    "metachart.api.sh.gatekeeper.apis.mutations.v1.Assign": {
+    "metachart.api.sh.gatekeeper.externaldata.v1beta1.Provider": {
       "additionalProperties": false,
-      "description": "Assign is the Schema for the assign API.",
+      "description": "Provider is the Schema for the providers API.",
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -384,81 +507,27 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.AssignSpec",
-          "default": {}
-        }
-      },
-      "type": "object"
-    },
-    "metachart.api.sh.gatekeeper.apis.mutations.v1.AssignMetadata": {
-      "additionalProperties": false,
-      "description": "AssignMetadata is the Schema for the assignmetadata API.",
-      "properties": {
-        "enabled": {
-          "$ref": "#/definitions/metachart.interface.boolean"
-        },
-        "metadata": {
-          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
-        },
-        "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.AssignMetadataSpec",
-          "default": {}
-        }
-      },
-      "type": "object"
-    },
-    "metachart.api.sh.gatekeeper.apis.mutations.v1.ModifySet": {
-      "additionalProperties": false,
-      "description": "ModifySet allows the user to modify non-keyed lists, such as the list of arguments to a container.",
-      "properties": {
-        "enabled": {
-          "$ref": "#/definitions/metachart.interface.boolean"
-        },
-        "metadata": {
-          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
-        },
-        "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.ModifySetSpec",
-          "default": {}
-        }
-      },
-      "type": "object"
-    },
-    "metachart.api.sh.gatekeeper.apis.status.v1beta1.ConstraintPodStatus": {
-      "additionalProperties": false,
-      "description": "ConstraintPodStatus is the Schema for the constraintpodstatuses API.",
-      "properties": {
-        "enabled": {
-          "$ref": "#/definitions/metachart.interface.boolean"
-        },
-        "metadata": {
-          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
-        }
-      },
-      "type": "object"
-    },
-    "metachart.api.sh.gatekeeper.frameworks.constraint.pkg.apis.externaldata.v1alpha1.Provider": {
-      "additionalProperties": false,
-      "description": "Provider is the Schema for the Provider API",
-      "properties": {
-        "enabled": {
-          "$ref": "#/definitions/metachart.interface.boolean"
-        },
-        "metadata": {
-          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
-        },
-        "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.frameworks.constraint.pkg.apis.externaldata.v1alpha1.ProviderSpec",
+          "$ref": "#/definitions/sh.gatekeeper.externaldata.v1beta1.ProviderSpec",
           "default": {},
           "description": "Spec defines the Provider specifications."
         }
       },
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "externaldata.gatekeeper.sh",
+          "kind": "Provider",
+          "version": "v1beta1"
+        }
+      ]
     },
-    "metachart.api.sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.ConstraintTemplate": {
+    "metachart.api.sh.gatekeeper.mutations.v1.Assign": {
       "additionalProperties": false,
-      "description": "ConstraintTemplate is the Schema for the constrainttemplates API",
+      "description": "Assign is the Schema for the assign API.",
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -466,18 +535,333 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.ConstraintTemplateSpec",
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.AssignSpec",
+          "default": {},
+          "description": "spec defines the desired state of Assign."
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "mutations.gatekeeper.sh",
+          "kind": "Assign",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.mutations.v1.AssignMetadata": {
+      "additionalProperties": false,
+      "description": "AssignMetadata is the Schema for the assignmetadata API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.AssignMetadataSpec",
+          "default": {},
+          "description": "spec defines the desired state of AssignMetadata."
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "mutations.gatekeeper.sh",
+          "kind": "AssignMetadata",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.mutations.v1.ModifySet": {
+      "additionalProperties": false,
+      "description": "ModifySet allows the user to modify non-keyed lists, such as the list of arguments to a container.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.ModifySetSpec",
+          "default": {},
+          "description": "spec defines the desired state of ModifySet."
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "mutations.gatekeeper.sh",
+          "kind": "ModifySet",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.mutations.v1alpha1.AssignImage": {
+      "additionalProperties": false,
+      "description": "AssignImage is the Schema for the assignimage API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1alpha1.AssignImageSpec",
+          "default": {},
+          "description": "spec defines the desired state of AssignImage."
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "mutations.gatekeeper.sh",
+          "kind": "AssignImage",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.status.v1alpha1.ConnectionPodStatus": {
+      "additionalProperties": false,
+      "description": "ConnectionPodStatus is the Schema for the connectionpodstatuses API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "status.gatekeeper.sh",
+          "kind": "ConnectionPodStatus",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.status.v1beta1.ConfigPodStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "status.gatekeeper.sh",
+          "kind": "ConfigPodStatus",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.status.v1beta1.ConstraintPodStatus": {
+      "additionalProperties": false,
+      "description": "ConstraintPodStatus is the Schema for the constraintpodstatuses API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "status.gatekeeper.sh",
+          "kind": "ConstraintPodStatus",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.status.v1beta1.ConstraintTemplatePodStatus": {
+      "additionalProperties": false,
+      "description": "ConstraintTemplatePodStatus is the Schema for the constrainttemplatepodstatuses API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "status.gatekeeper.sh",
+          "kind": "ConstraintTemplatePodStatus",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.status.v1beta1.ExpansionTemplatePodStatus": {
+      "additionalProperties": false,
+      "description": "ExpansionTemplatePodStatus is the Schema for the expansiontemplatepodstatuses API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "status.gatekeeper.sh",
+          "kind": "ExpansionTemplatePodStatus",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.status.v1beta1.MutatorPodStatus": {
+      "additionalProperties": false,
+      "description": "MutatorPodStatus is the Schema for the mutationpodstatuses API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "status.gatekeeper.sh",
+          "kind": "MutatorPodStatus",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.status.v1beta1.ProviderPodStatus": {
+      "additionalProperties": false,
+      "description": "ProviderPodStatus is the Schema for the providerpodstatuses API.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "status.gatekeeper.sh",
+          "kind": "ProviderPodStatus",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.syncset.v1alpha1.SyncSet": {
+      "additionalProperties": false,
+      "description": "SyncSet defines which resources Gatekeeper will cache. The union of all SyncSets plus the syncOnly field of Gatekeeper's Config resource defines the sets of resources that will be synced.",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.syncset.v1alpha1.SyncSetSpec",
+          "default": {},
+          "description": "spec defines the desired state of SyncSet."
+        }
+      },
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "syncset.gatekeeper.sh",
+          "kind": "SyncSet",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "metachart.api.sh.gatekeeper.templates.v1.ConstraintTemplate": {
+      "additionalProperties": false,
+      "description": "ConstraintTemplate is the Schema for the constrainttemplates API",
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.templates.v1.ConstraintTemplateSpec",
           "default": {}
         }
       },
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "templates.gatekeeper.sh",
+          "kind": "ConstraintTemplate",
+          "version": "v1"
+        }
+      ]
     },
     "metachart.interface.FQDNitem": {
       "pattern": "^[a-z][0-9a-z]*(-[0-9a-z]+)*$",
       "type": "string"
     },
     "metachart.interface.boolean": {
-      "type": "boolean"
+      "description": "Boolean flag. A string is rendered as a Go template with the chart context and must produce `true` or `false`",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "metachart.interface.checksumEntryList": {
       "anyOf": [
@@ -499,10 +883,25 @@
         "assign": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
+        "assignimage": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
         "assignmetadata": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
+        "audittriggers": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "configpodstatuses": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
         "configs": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "connectionpodstatuses": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "connections": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
         "constraintpodstatuses": {
@@ -517,67 +916,99 @@
         "expansiontemplate": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
+        "expansiontemplatepodstatuses": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
         "modifyset": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
         "mutatorpodstatuses": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
+        "providerpodstatuses": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
         "providers": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "syncsets": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.ConfigSpec": {
+    "metachart.interface.context": {
+      "description": "Facts about the resource, free form. The resource context is the release `context` merged with `settings.\u003ckind\u003e.defaults.context` and with this key (the resource wins), exposed to the preprocessors and to every template of the resource as `$.Metachart.Resource.context`; never rendered into the object",
+      "type": "object"
+    },
+    "sh.gatekeeper.audit.v1alpha1.AuditTriggerSpec": {
+      "additionalProperties": false,
+      "description": "AuditTriggerSpec requests an immediate audit.",
+      "properties": {
+        "auditNonce": {
+          "default": "",
+          "description": "auditNonce requests an audit as soon as possible when changed. It is a change token, not an execution ID; use metadata.generation to track completion.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "auditNonce"
+      ],
+      "type": "object"
+    },
+    "sh.gatekeeper.config.v1alpha1.ConfigSpec": {
       "additionalProperties": false,
       "description": "ConfigSpec defines the desired state of Config.",
       "properties": {
         "match": {
-          "description": "Configuration for namespace exclusion",
+          "description": "match is the configuration for namespace exclusion",
           "items": {
-            "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.MatchEntry",
+            "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.MatchEntry",
             "default": {}
           },
           "type": "array"
         },
         "readiness": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.ReadinessSpec",
+          "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.ReadinessSpec",
           "default": {},
-          "description": "Configuration for readiness tracker"
+          "description": "readiness is the configuration for readiness tracker"
         },
         "sync": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.Sync",
+          "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.Sync",
           "default": {},
-          "description": "Configuration for syncing k8s objects"
+          "description": "sync is the configuration for syncing k8s objects"
         },
         "validation": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.Validation",
+          "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.Validation",
           "default": {},
-          "description": "Configuration for validation"
+          "description": "validation is the configuration for validation"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.GVK": {
+    "sh.gatekeeper.config.v1alpha1.GVK": {
       "additionalProperties": false,
       "properties": {
         "group": {
+          "description": "group is the API group of the resource.",
           "type": "string"
         },
         "kind": {
+          "description": "kind is the kind of the resource.",
           "type": "string"
         },
         "version": {
+          "description": "version is the API version of the resource.",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.MatchEntry": {
+    "sh.gatekeeper.config.v1alpha1.MatchEntry": {
       "additionalProperties": false,
       "properties": {
         "excludedNamespaces": {
+          "description": "excludedNamespaces lists the namespaces excluded from the listed processes.",
           "items": {
             "default": "",
             "type": "string"
@@ -585,6 +1016,7 @@
           "type": "array"
         },
         "processes": {
+          "description": "processes lists the Gatekeeper processes this exclusion applies to.",
           "items": {
             "default": "",
             "type": "string"
@@ -594,22 +1026,23 @@
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.ReadinessSpec": {
+    "sh.gatekeeper.config.v1alpha1.ReadinessSpec": {
       "additionalProperties": false,
       "properties": {
         "statsEnabled": {
+          "description": "statsEnabled enables reporting of readiness tracker statistics.",
           "type": "boolean"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.Sync": {
+    "sh.gatekeeper.config.v1alpha1.Sync": {
       "additionalProperties": false,
       "properties": {
         "syncOnly": {
-          "description": "If non-empty, only entries on this list will be replicated into OPA",
+          "description": "syncOnly restricts replication into OPA to only the entries on this list, when non-empty",
           "items": {
-            "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.SyncOnlyEntry",
+            "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.SyncOnlyEntry",
             "default": {}
           },
           "type": "array"
@@ -617,47 +1050,50 @@
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.SyncOnlyEntry": {
+    "sh.gatekeeper.config.v1alpha1.SyncOnlyEntry": {
       "additionalProperties": false,
       "properties": {
         "group": {
+          "description": "group is the API group of the resource to sync.",
           "type": "string"
         },
         "kind": {
+          "description": "kind is the kind of the resource to sync.",
           "type": "string"
         },
         "version": {
+          "description": "version is the API version of the resource to sync.",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.Trace": {
+    "sh.gatekeeper.config.v1alpha1.Trace": {
       "additionalProperties": false,
       "properties": {
         "dump": {
-          "description": "Also dump the state of OPA with the trace. Set to `All` to dump everything.",
+          "description": "dump also dumps the state of OPA with the trace. Set to `All` to dump everything.",
           "type": "string"
         },
         "kind": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.GVK",
+          "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.GVK",
           "default": {},
-          "description": "Only trace requests of the following GroupVersionKind"
+          "description": "kind restricts tracing to requests of the following GroupVersionKind"
         },
         "user": {
-          "description": "Only trace requests from the specified user",
+          "description": "user restricts tracing to requests from the specified user",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.config.v1alpha1.Validation": {
+    "sh.gatekeeper.config.v1alpha1.Validation": {
       "additionalProperties": false,
       "properties": {
         "traces": {
-          "description": "List of requests to trace. Both \"user\" and \"kinds\" must be specified",
+          "description": "traces is the list of requests to trace. Both \"user\" and \"kind\" must be specified",
           "items": {
-            "$ref": "#/definitions/sh.gatekeeper.apis.config.v1alpha1.Trace",
+            "$ref": "#/definitions/sh.gatekeeper.config.v1alpha1.Trace",
             "default": {}
           },
           "type": "array"
@@ -665,255 +1101,73 @@
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.expansion.v1alpha1.ExpansionTemplateSpec": {
+    "sh.gatekeeper.connection.v1beta1.ConnectionSpec": {
+      "additionalProperties": false,
+      "description": "ConnectionSpec defines the desired state of Connection.",
+      "properties": {
+        "config": {
+          "$ref": "#/definitions/sh.gatekeeper.types.Anything",
+          "description": "config is the driver-specific configuration for this connection."
+        },
+        "driver": {
+          "default": "",
+          "description": "driver is the name of one of the expected drivers i.e. disk",
+          "type": "string"
+        }
+      },
+      "required": [
+        "driver",
+        "config"
+      ],
+      "type": "object"
+    },
+    "sh.gatekeeper.expansion.v1beta1.ExpansionTemplateSpec": {
       "additionalProperties": false,
       "description": "ExpansionTemplateSpec defines the desired state of ExpansionTemplate.",
       "properties": {
         "applyTo": {
-          "description": "ApplyTo lists the specific groups, versions and kinds of generator resources which will be expanded.",
+          "description": "applyTo lists the specific groups, versions and kinds of generator resources which will be expanded.",
           "items": {
-            "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.match.ApplyTo",
+            "$ref": "#/definitions/sh.gatekeeper.match.ApplyTo",
             "default": {}
           },
           "type": "array"
         },
         "enforcementAction": {
-          "description": "EnforcementAction specifies the enforcement action to be used for resources matching the ExpansionTemplate. Specifying an empty value will use the enforcement action specified by the Constraint in violation.",
+          "description": "enforcementAction specifies the enforcement action to be used for resources matching the ExpansionTemplate. Specifying an empty value will use the enforcement action specified by the Constraint in violation.",
           "type": "string"
         },
         "generatedGVK": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.expansion.v1alpha1.GeneratedGVK",
+          "$ref": "#/definitions/sh.gatekeeper.expansion.v1beta1.GeneratedGVK",
           "default": {},
-          "description": "GeneratedGVK specifies the GVK of the resources which the generator resource creates."
+          "description": "generatedGVK specifies the GVK of the resources which the generator resource creates."
         },
         "templateSource": {
-          "description": "TemplateSource specifies the source field on the generator resource to use as the base for expanded resource. For Pod-creating generators, this is usually spec.template",
+          "description": "templateSource specifies the source field on the generator resource to use as the base for expanded resource. For Pod-creating generators, this is usually spec.template",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.expansion.v1alpha1.GeneratedGVK": {
+    "sh.gatekeeper.expansion.v1beta1.GeneratedGVK": {
       "additionalProperties": false,
       "properties": {
         "group": {
+          "description": "group is the API group of the generated resource.",
           "type": "string"
         },
         "kind": {
+          "description": "kind is the kind of the generated resource.",
           "type": "string"
         },
         "version": {
+          "description": "version is the API version of the generated resource.",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.apis.mutations.v1.AssignField": {
-      "additionalProperties": false,
-      "properties": {
-        "externalData": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.ExternalData",
-          "description": "ExternalData describes the external data provider to be used for mutation."
-        },
-        "fromMetadata": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.FromMetadata",
-          "description": "FromMetadata assigns a value from the specified metadata field."
-        },
-        "value": {
-          "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.types.Anything",
-          "description": "Value is a constant value that will be assigned to `location`"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.AssignMetadataSpec": {
-      "additionalProperties": false,
-      "description": "AssignMetadataSpec defines the desired state of AssignMetadata.",
-      "properties": {
-        "location": {
-          "type": "string"
-        },
-        "match": {
-          "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.match.Match",
-          "default": {}
-        },
-        "parameters": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.MetadataParameters",
-          "default": {}
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.AssignSpec": {
-      "additionalProperties": false,
-      "description": "AssignSpec defines the desired state of Assign.",
-      "properties": {
-        "applyTo": {
-          "description": "ApplyTo lists the specific groups, versions and kinds a mutation will be applied to. This is necessary because every mutation implies part of an object schema and object schemas are associated with specific GVKs.",
-          "items": {
-            "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.match.ApplyTo",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "location": {
-          "description": "Location describes the path to be mutated, for example: `spec.containers[name: main]`.",
-          "type": "string"
-        },
-        "match": {
-          "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.match.Match",
-          "default": {},
-          "description": "Match allows the user to limit which resources get mutated. Individual match criteria are AND-ed together. An undefined match criteria matches everything."
-        },
-        "parameters": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.Parameters",
-          "default": {},
-          "description": "Parameters define the behavior of the mutator."
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.ExternalData": {
-      "additionalProperties": false,
-      "description": "ExternalData describes the external data source to use for the mutation.",
-      "properties": {
-        "dataSource": {
-          "description": "DataSource specifies where to extract the data that will be sent to the external data provider as parameters.",
-          "type": "string"
-        },
-        "default": {
-          "description": "Default specifies the default value to use when the external data provider returns an error and the failure policy is set to \"UseDefault\".",
-          "type": "string"
-        },
-        "failurePolicy": {
-          "description": "FailurePolicy specifies the policy to apply when the external data provider returns an error.",
-          "type": "string"
-        },
-        "provider": {
-          "description": "Provider is the name of the external data provider.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.FromMetadata": {
-      "additionalProperties": false,
-      "properties": {
-        "field": {
-          "description": "Field specifies which metadata field provides the assigned value. Valid fields are `namespace` and `name`.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.MetadataParameters": {
-      "additionalProperties": false,
-      "properties": {
-        "assign": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.AssignField",
-          "default": {},
-          "description": "Assign.value holds the value to be assigned"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.ModifySetParameters": {
-      "additionalProperties": false,
-      "properties": {
-        "operation": {
-          "description": "Operation describes whether values should be merged in (\"merge\"), or pruned (\"prune\"). Default value is \"merge\"",
-          "type": "string"
-        },
-        "pathTests": {
-          "description": "PathTests are a series of existence tests that can be checked before a mutation is applied",
-          "items": {
-            "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.PathTest",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "values": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.Values",
-          "default": {},
-          "description": "Values describes the values provided to the operation as `values.fromList`."
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.ModifySetSpec": {
-      "additionalProperties": false,
-      "description": "ModifySetSpec defines the desired state of ModifySet.",
-      "properties": {
-        "applyTo": {
-          "description": "ApplyTo lists the specific groups, versions and kinds a mutation will be applied to. This is necessary because every mutation implies part of an object schema and object schemas are associated with specific GVKs.",
-          "items": {
-            "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.match.ApplyTo",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "location": {
-          "description": "Location describes the path to be mutated, for example: `spec.containers[name: main].args`.",
-          "type": "string"
-        },
-        "match": {
-          "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.match.Match",
-          "default": {},
-          "description": "Match allows the user to limit which resources get mutated. Individual match criteria are AND-ed together. An undefined match criteria matches everything."
-        },
-        "parameters": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.ModifySetParameters",
-          "default": {},
-          "description": "Parameters define the behavior of the mutator."
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.Parameters": {
-      "additionalProperties": false,
-      "properties": {
-        "assign": {
-          "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.AssignField",
-          "default": {},
-          "description": "Assign.value holds the value to be assigned"
-        },
-        "pathTests": {
-          "items": {
-            "$ref": "#/definitions/sh.gatekeeper.apis.mutations.v1.PathTest",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.PathTest": {
-      "additionalProperties": false,
-      "description": "PathTest allows the user to customize how the mutation works if parent paths are missing. It traverses the list in order. All sub paths are tested against the provided condition, if the test fails, the mutation is not applied. All `subPath` entries must be a prefix of `location`. Any glob characters will take on the same value as was used to expand the matching glob in `location`.\n\nAvailable Tests: * MustExist    - the path must exist or do not mutate * MustNotExist - the path must not exist or do not mutate.",
-      "properties": {
-        "condition": {
-          "type": "string"
-        },
-        "subPath": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.apis.mutations.v1.Values": {
-      "additionalProperties": false,
-      "description": "Values describes the values provided to the operation.",
-      "properties": {
-        "fromList": {
-          "items": {
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.frameworks.constraint.pkg.apis.externaldata.v1alpha1.ProviderSpec": {
+    "sh.gatekeeper.externaldata.v1beta1.ProviderSpec": {
       "additionalProperties": false,
       "description": "ProviderSpec defines the desired state of Provider.",
       "properties": {
@@ -921,113 +1175,25 @@
           "description": "CABundle is a base64-encoded string that contains the TLS CA bundle in PEM format. It is used to verify the signature of the provider's certificate.",
           "type": "string"
         },
-        "insecureTLSSkipVerify": {
-          "description": "InsecureTLSSkipVerify skips the verification of Provider's certificate if enabled.",
-          "type": "boolean"
-        },
         "timeout": {
           "description": "Timeout is the timeout when querying the provider.",
           "format": "int32",
           "type": "integer"
         },
         "url": {
-          "description": "URL is the url for the provider. URL is prefixed with http:// or https://.",
+          "description": "URL is the url for the provider. URL is prefixed with https://.",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.CRD": {
-      "additionalProperties": false,
-      "properties": {
-        "spec": {
-          "$ref": "#/definitions/sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.CRDSpec",
-          "default": {}
-        }
-      },
+    "sh.gatekeeper.frameworks.templates.Anything": {
+      "description": "Anything is a struct wrapper around a field of type `interface{}` that plays nicely with controller-gen",
       "type": "object"
     },
-    "sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.CRDSpec": {
+    "sh.gatekeeper.match.ApplyTo": {
       "additionalProperties": false,
-      "properties": {
-        "names": {
-          "$ref": "#/definitions/sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.Names",
-          "default": {}
-        },
-        "validation": {
-          "$ref": "#/definitions/sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.Validation"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.ConstraintTemplateSpec": {
-      "additionalProperties": false,
-      "description": "ConstraintTemplateSpec defines the desired state of ConstraintTemplate.",
-      "properties": {
-        "crd": {
-          "$ref": "#/definitions/sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.CRD",
-          "default": {}
-        },
-        "targets": {
-          "items": {
-            "$ref": "#/definitions/sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.Target",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.Names": {
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "type": "string"
-        },
-        "shortNames": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.Target": {
-      "additionalProperties": false,
-      "properties": {
-        "libs": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "rego": {
-          "type": "string"
-        },
-        "target": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.Validation": {
-      "additionalProperties": false,
-      "properties": {
-        "legacySchema": {
-          "type": "boolean"
-        },
-        "openAPIV3Schema": {
-          "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
-        }
-      },
-      "type": "object"
-    },
-    "sh.gatekeeper.pkg.mutation.match.ApplyTo": {
-      "additionalProperties": false,
-      "description": "ApplyTo determines what GVKs items the mutation should apply to. Globs are not allowed.",
+      "description": "ApplyTo determines what GVKs the resource applies to. Globs are not allowed.",
       "properties": {
         "groups": {
           "items": {
@@ -1053,7 +1219,7 @@
       },
       "type": "object"
     },
-    "sh.gatekeeper.pkg.mutation.match.Kinds": {
+    "sh.gatekeeper.match.Kinds": {
       "additionalProperties": false,
       "description": "Kinds accepts a list of objects with apiGroups and kinds fields that list the groups/kinds of objects to which the mutation will apply. If multiple groups/kinds objects are specified, only one match is needed for the resource to be in scope.",
       "properties": {
@@ -1075,9 +1241,9 @@
       },
       "type": "object"
     },
-    "sh.gatekeeper.pkg.mutation.match.Match": {
+    "sh.gatekeeper.match.Match": {
       "additionalProperties": false,
-      "description": "Match selects objects to apply mutations to.",
+      "description": "Match selects which objects are in scope.",
       "properties": {
         "excludedNamespaces": {
           "description": "ExcludedNamespaces is a list of namespace names. If defined, a constraint only applies to resources not in a listed namespace. ExcludedNamespaces also supports a prefix or suffix based glob.  For example, `excludedNamespaces: [kube-*]` matches both `kube-system` and `kube-public`, and `excludedNamespaces: [*-system]` matches both `kube-system` and `gatekeeper-system`.",
@@ -1089,7 +1255,7 @@
         },
         "kinds": {
           "items": {
-            "$ref": "#/definitions/sh.gatekeeper.pkg.mutation.match.Kinds",
+            "$ref": "#/definitions/sh.gatekeeper.match.Kinds",
             "default": {}
           },
           "type": "array"
@@ -1125,7 +1291,489 @@
       },
       "type": "object"
     },
-    "sh.gatekeeper.pkg.mutation.types.Anything": {
+    "sh.gatekeeper.match.MutationApplyTo": {
+      "additionalProperties": false,
+      "description": "MutationApplyTo extends ApplyTo with operation filtering for mutations. This type is used by mutation resources (Assign, AssignImage, ModifySet) to specify which GVKs and admission operations trigger the mutation.",
+      "properties": {
+        "groups": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kinds": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "operations": {
+          "description": "Operations specifies which admission operations (CREATE, UPDATE, *) should trigger this mutation. If empty, all operations supported by the mutation webhook are allowed for backward compatibility. The Gatekeeper mutation webhook currently only processes CREATE and UPDATE operations, so those are the only concrete values accepted. DELETE and CONNECT are rejected until the mutation webhook supports them. \"*\" means all operations the mutation webhook currently supports and will broaden automatically if support for additional operations is added in a future release.",
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "versions": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.AssignField": {
+      "additionalProperties": false,
+      "properties": {
+        "externalData": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.ExternalData",
+          "description": "externalData describes the external data provider to be used for mutation."
+        },
+        "fromMetadata": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.FromMetadata",
+          "description": "fromMetadata assigns a value from the specified metadata field."
+        },
+        "value": {
+          "$ref": "#/definitions/sh.gatekeeper.types.Anything",
+          "description": "Value is a constant value that will be assigned to `location`"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.AssignMetadataSpec": {
+      "additionalProperties": false,
+      "description": "AssignMetadataSpec defines the desired state of AssignMetadata.",
+      "properties": {
+        "location": {
+          "description": "location describes the path to be mutated, for example: `metadata.labels.foo`.",
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/definitions/sh.gatekeeper.match.Match",
+          "default": {},
+          "description": "match allows the user to limit which resources get mutated. Individual match criteria are AND-ed together. An undefined match criteria matches everything."
+        },
+        "parameters": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.MetadataParameters",
+          "default": {},
+          "description": "parameters define the behavior of the mutator."
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.AssignSpec": {
+      "additionalProperties": false,
+      "description": "AssignSpec defines the desired state of Assign.",
+      "properties": {
+        "applyTo": {
+          "description": "applyTo lists the specific groups, versions and kinds a mutation will be applied to. This is necessary because every mutation implies part of an object schema and object schemas are associated with specific GVKs.",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.match.MutationApplyTo",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "location": {
+          "description": "location describes the path to be mutated, for example: `spec.containers[name: main]`.",
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/definitions/sh.gatekeeper.match.Match",
+          "default": {},
+          "description": "match allows the user to limit which resources get mutated. Individual match criteria are AND-ed together. An undefined match criteria matches everything."
+        },
+        "parameters": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.Parameters",
+          "default": {},
+          "description": "parameters define the behavior of the mutator."
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.ExternalData": {
+      "additionalProperties": false,
+      "description": "ExternalData describes the external data source to use for the mutation.",
+      "properties": {
+        "dataSource": {
+          "description": "dataSource specifies where to extract the data that will be sent to the external data provider as parameters.",
+          "type": "string"
+        },
+        "default": {
+          "description": "default specifies the default value to use when the external data provider returns an error and the failure policy is set to \"UseDefault\".",
+          "type": "string"
+        },
+        "failurePolicy": {
+          "description": "failurePolicy specifies the policy to apply when the external data provider returns an error.",
+          "type": "string"
+        },
+        "provider": {
+          "description": "provider is the name of the external data provider.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.FromMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "description": "field specifies which metadata field provides the assigned value. Valid fields are `namespace` and `name`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.MetadataParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "assign": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.AssignField",
+          "default": {},
+          "description": "assign holds the value to be assigned via its `value` field."
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.ModifySetParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "description": "operation describes whether values should be merged in (\"merge\"), or pruned (\"prune\"). Default value is \"merge\"",
+          "type": "string"
+        },
+        "pathTests": {
+          "description": "pathTests are a series of existence tests that can be checked before a mutation is applied",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.mutations.v1.PathTest",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "values": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.Values",
+          "default": {},
+          "description": "Values describes the values provided to the operation as `values.fromList`."
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.ModifySetSpec": {
+      "additionalProperties": false,
+      "description": "ModifySetSpec defines the desired state of ModifySet.",
+      "properties": {
+        "applyTo": {
+          "description": "applyTo lists the specific groups, versions and kinds a mutation will be applied to. This is necessary because every mutation implies part of an object schema and object schemas are associated with specific GVKs.",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.match.MutationApplyTo",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "location": {
+          "description": "location describes the path to be mutated, for example: `spec.containers[name: main].args`.",
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/definitions/sh.gatekeeper.match.Match",
+          "default": {},
+          "description": "match allows the user to limit which resources get mutated. Individual match criteria are AND-ed together. An undefined match criteria matches everything."
+        },
+        "parameters": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.ModifySetParameters",
+          "default": {},
+          "description": "parameters define the behavior of the mutator."
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.Parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "assign": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1.AssignField",
+          "default": {},
+          "description": "assign holds the value to be assigned via its `value` field."
+        },
+        "pathTests": {
+          "description": "pathTests are a series of existence tests that can be checked before a mutation is applied.",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.mutations.v1.PathTest",
+            "default": {}
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.PathTest": {
+      "additionalProperties": false,
+      "description": "PathTest allows the user to customize how the mutation works if parent paths are missing. It traverses the list in order. All sub paths are tested against the provided condition, if the test fails, the mutation is not applied. All `subPath` entries must be a prefix of `location`. Any glob characters will take on the same value as was used to expand the matching glob in `location`.\n\nAvailable Tests: * MustExist    - the path must exist or do not mutate * MustNotExist - the path must not exist or do not mutate.",
+      "properties": {
+        "condition": {
+          "description": "condition describes whether the path either MustExist or MustNotExist in the original object.",
+          "type": "string"
+        },
+        "subPath": {
+          "description": "subPath is the path, relative to `location`, that must satisfy `condition`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1.Values": {
+      "additionalProperties": false,
+      "description": "Values describes the values provided to the operation.",
+      "properties": {
+        "fromList": {
+          "description": "fromList is the list of values provided to the operation.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1alpha1.AssignImageParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "assignDomain": {
+          "description": "assignDomain sets the domain component on an image string. The trailing slash should not be included.",
+          "type": "string"
+        },
+        "assignPath": {
+          "description": "assignPath sets the path component on an image string.",
+          "type": "string"
+        },
+        "assignTag": {
+          "description": "assignTag sets the tag or digest component on an image string. It must start with a `:` or `@`.",
+          "type": "string"
+        },
+        "pathTests": {
+          "description": "pathTests are a series of existence tests that can be checked before a mutation is applied.",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.mutations.v1alpha1.PathTest",
+            "default": {}
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1alpha1.AssignImageSpec": {
+      "additionalProperties": false,
+      "description": "AssignImageSpec defines the desired state of AssignImage.",
+      "properties": {
+        "applyTo": {
+          "description": "applyTo lists the specific groups, versions and kinds a mutation will be applied to. This is necessary because every mutation implies part of an object schema and object schemas are associated with specific GVKs.",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.match.MutationApplyTo",
+            "default": {}
+          },
+          "type": "array"
+        },
+        "location": {
+          "description": "location describes the path to be mutated, for example: `spec.containers[name: main].image`.",
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/definitions/sh.gatekeeper.match.Match",
+          "default": {},
+          "description": "match allows the user to limit which resources get mutated. Individual match criteria are AND-ed together. An undefined match criteria matches everything."
+        },
+        "parameters": {
+          "$ref": "#/definitions/sh.gatekeeper.mutations.v1alpha1.AssignImageParameters",
+          "default": {},
+          "description": "parameters define the behavior of the mutator."
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.mutations.v1alpha1.PathTest": {
+      "additionalProperties": false,
+      "description": "PathTest allows the user to customize how the mutation works if parent paths are missing. It traverses the list in order. All sub paths are tested against the provided condition, if the test fails, the mutation is not applied. All `subPath` entries must be a prefix of `location`. Any glob characters will take on the same value as was used to expand the matching glob in `location`.\n\nAvailable Tests: * MustExist    - the path must exist or do not mutate * MustNotExist - the path must not exist or do not mutate.",
+      "properties": {
+        "condition": {
+          "description": "condition describes whether the path either MustExist or MustNotExist in the original object.",
+          "type": "string"
+        },
+        "subPath": {
+          "description": "subPath is the path, relative to `location`, that must satisfy `condition`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.syncset.v1alpha1.GVKEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "group is the API group of the resource to sync.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "kind is the kind of the resource to sync.",
+          "type": "string"
+        },
+        "version": {
+          "description": "version is the API version of the resource to sync.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.syncset.v1alpha1.SyncSetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "gvks": {
+          "description": "gvks lists the group, version and kind of the resources to be synced.",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.syncset.v1alpha1.GVKEntry",
+            "default": {}
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.templates.v1.CRD": {
+      "additionalProperties": false,
+      "description": "CRD defines the custom resource definition specification for the constraint.",
+      "properties": {
+        "spec": {
+          "$ref": "#/definitions/sh.gatekeeper.templates.v1.CRDSpec",
+          "default": {}
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.templates.v1.CRDSpec": {
+      "additionalProperties": false,
+      "description": "CRDSpec defines the spec for the CRD.",
+      "properties": {
+        "names": {
+          "$ref": "#/definitions/sh.gatekeeper.templates.v1.Names",
+          "default": {}
+        },
+        "validation": {
+          "$ref": "#/definitions/sh.gatekeeper.templates.v1.Validation"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.templates.v1.Code": {
+      "additionalProperties": false,
+      "description": "Code defines the policy source code for a specific engine.",
+      "properties": {
+        "engine": {
+          "default": "",
+          "description": "The engine used to evaluate the code. Example: \"Rego\". Required.",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/definitions/sh.gatekeeper.frameworks.templates.Anything",
+          "description": "The source code for the template. Required."
+        }
+      },
+      "required": [
+        "engine",
+        "source"
+      ],
+      "type": "object"
+    },
+    "sh.gatekeeper.templates.v1.ConstraintTemplateSpec": {
+      "additionalProperties": false,
+      "description": "ConstraintTemplateSpec defines the desired state of ConstraintTemplate.",
+      "properties": {
+        "crd": {
+          "$ref": "#/definitions/sh.gatekeeper.templates.v1.CRD",
+          "default": {}
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.templates.v1.Target",
+            "default": {}
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.templates.v1.Names": {
+      "additionalProperties": false,
+      "description": "Names defines the naming conventions for the constraint kind.",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "shortNames": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.templates.v1.Target": {
+      "additionalProperties": false,
+      "description": "Target defines the target handler and policy for the constraint template.",
+      "properties": {
+        "code": {
+          "description": "The source code options for the constraint template. \"Rego\" can only be specified in one place (either here or in the \"rego\" field)",
+          "items": {
+            "$ref": "#/definitions/sh.gatekeeper.templates.v1.Code",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "engine"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "libs": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "operations": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rego": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.templates.v1.Validation": {
+      "additionalProperties": false,
+      "description": "Validation defines the schema for constraint parameters.",
+      "properties": {
+        "legacySchema": {
+          "type": "boolean"
+        },
+        "openAPIV3Schema": {
+          "$ref": "#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSONSchemaProps"
+        }
+      },
+      "type": "object"
+    },
+    "sh.gatekeeper.types.Anything": {
       "description": "Anything is a struct wrapper around a field of type `interface{}` that plays nicely with controller-gen",
       "type": "object"
     }
@@ -1135,7 +1783,16 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.mutations.v1.Assign"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1.Assign"
+        }
+      },
+      "type": "object"
+    },
+    "assignimage": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1alpha1.AssignImage"
         }
       },
       "type": "object"
@@ -1144,7 +1801,25 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.mutations.v1.AssignMetadata"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1.AssignMetadata"
+        }
+      },
+      "type": "object"
+    },
+    "audittriggers": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.audit.v1alpha1.AuditTrigger"
+        }
+      },
+      "type": "object"
+    },
+    "configpodstatuses": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ConfigPodStatus"
         }
       },
       "type": "object"
@@ -1153,7 +1828,25 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.config.v1alpha1.Config"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.config.v1alpha1.Config"
+        }
+      },
+      "type": "object"
+    },
+    "connectionpodstatuses": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1alpha1.ConnectionPodStatus"
+        }
+      },
+      "type": "object"
+    },
+    "connections": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.connection.v1beta1.Connection"
         }
       },
       "type": "object"
@@ -1162,7 +1855,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.status.v1beta1.ConstraintPodStatus"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ConstraintPodStatus"
         }
       },
       "type": "object"
@@ -1171,7 +1864,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ConstraintTemplatePodStatus"
         }
       },
       "type": "object"
@@ -1180,20 +1873,29 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.ConstraintTemplate"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.templates.v1.ConstraintTemplate"
         }
       },
       "type": "object"
     },
     "context": {
-      "description": "Any content which can be used for config rendering without schema defined by the chart",
+      "description": "Release context: free form facts used by templates. Merged with `global.context` before rendering and inherited by every resource as the bottom layer of its own `context` ($.Metachart.Resource.context)",
       "type": "object"
     },
     "expansiontemplate": {
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.expansion.v1alpha1.ExpansionTemplate"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.expansion.v1beta1.ExpansionTemplate"
+        }
+      },
+      "type": "object"
+    },
+    "expansiontemplatepodstatuses": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ExpansionTemplatePodStatus"
         }
       },
       "type": "object"
@@ -1208,11 +1910,23 @@
         }
       ]
     },
+    "global": {
+      "description": "Values shared with sub-charts. `settings`, `context` and every root key marked `global: true` in the chart config are merged into the top-level keys of the same name before rendering: local keys win, dictionaries merge recursively, lists are concatenated",
+      "properties": {
+        "context": {
+          "$ref": "#/properties/context"
+        },
+        "settings": {
+          "$ref": "#/properties/settings"
+        }
+      },
+      "type": "object"
+    },
     "modifyset": {
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.mutations.v1.ModifySet"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1.ModifySet"
         }
       },
       "type": "object"
@@ -1221,7 +1935,16 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.MutatorPodStatus"
+        }
+      },
+      "type": "object"
+    },
+    "providerpodstatuses": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ProviderPodStatus"
         }
       },
       "type": "object"
@@ -1230,7 +1953,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.sh.gatekeeper.frameworks.constraint.pkg.apis.externaldata.v1alpha1.Provider"
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.externaldata.v1beta1.Provider"
         }
       },
       "type": "object"
@@ -1241,7 +1964,19 @@
         "assign": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.mutations.v1.Assign"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1.Assign"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "assignimage": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1alpha1.AssignImage"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1253,7 +1988,31 @@
         "assignmetadata": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.mutations.v1.AssignMetadata"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1.AssignMetadata"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "audittriggers": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.audit.v1alpha1.AuditTrigger"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "configpodstatuses": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ConfigPodStatus"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1265,7 +2024,31 @@
         "configs": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.config.v1alpha1.Config"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.config.v1alpha1.Config"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "connectionpodstatuses": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1alpha1.ConnectionPodStatus"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "connections": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.connection.v1beta1.Connection"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1277,7 +2060,7 @@
         "constraintpodstatuses": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.status.v1beta1.ConstraintPodStatus"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ConstraintPodStatus"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1289,7 +2072,7 @@
         "constrainttemplatepodstatuses": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ConstraintTemplatePodStatus"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1301,7 +2084,7 @@
         "constrainttemplates": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.frameworks.constraint.pkg.apis.templates.v1.ConstraintTemplate"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.templates.v1.ConstraintTemplate"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1313,7 +2096,19 @@
         "expansiontemplate": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.expansion.v1alpha1.ExpansionTemplate"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.expansion.v1beta1.ExpansionTemplate"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "expansiontemplatepodstatuses": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ExpansionTemplatePodStatus"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1343,7 +2138,7 @@
         "modifyset": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.apis.mutations.v1.ModifySet"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.mutations.v1.ModifySet"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1355,7 +2150,19 @@
         "mutatorpodstatuses": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.MutatorPodStatus"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "providerpodstatuses": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.status.v1beta1.ProviderPodStatus"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1367,7 +2174,7 @@
         "providers": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.sh.gatekeeper.frameworks.constraint.pkg.apis.externaldata.v1alpha1.Provider"
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.externaldata.v1beta1.Provider"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1375,6 +2182,27 @@
             }
           },
           "type": "object"
+        },
+        "syncsets": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.sh.gatekeeper.syncset.v1alpha1.SyncSet"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "syncsets": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.sh.gatekeeper.syncset.v1alpha1.SyncSet"
         }
       },
       "type": "object"

@@ -50,23 +50,33 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.AllowedRoutes": {
+    "io.k8s.networking.gateway.v1.AllowedListeners": {
+      "additionalProperties": false,
+      "properties": {
+        "namespaces": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerNamespaces"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.AllowedRoutes": {
       "additionalProperties": false,
       "properties": {
         "kinds": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.RouteGroupKind",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.RouteGroupKind",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "namespaces": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.RouteNamespaces"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.RouteNamespaces"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.BackendObjectReference": {
+    "io.k8s.networking.gateway.v1.BackendObjectReference": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -92,7 +102,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.BackendRef": {
+    "io.k8s.networking.gateway.v1.BackendRef": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -122,37 +132,178 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.CookieConfig": {
+    "io.k8s.networking.gateway.v1.BackendTLSPolicySpec": {
       "additionalProperties": false,
       "properties": {
-        "lifetimeType": {
-          "type": "string"
+        "options": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "targetRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.LocalPolicyTargetReferenceWithSectionName",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "validation": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.BackendTLSPolicyValidation",
+          "default": {}
         }
       },
+      "required": [
+        "targetRefs",
+        "validation"
+      ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.FrontendTLSValidation": {
+    "io.k8s.networking.gateway.v1.BackendTLSPolicyValidation": {
       "additionalProperties": false,
       "properties": {
         "caCertificateRefs": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ObjectReference",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "hostname": {
+          "default": "",
+          "type": "string"
+        },
+        "subjectAltNames": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.SubjectAltName",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "wellKnownCACertificates": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "hostname"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.CookieConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "lifetimeType": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GRPCBackendRef": {
+    "io.k8s.networking.gateway.v1.ForwardBodyConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "maxSize": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.Fraction": {
+      "additionalProperties": false,
+      "properties": {
+        "denominator": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "numerator": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numerator"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.FrontendTLSConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.TLSConfig",
+          "default": {}
+        },
+        "perPort": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.TLSPortConfig",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "port"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      },
+      "required": [
+        "default"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.FrontendTLSValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "caCertificateRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ObjectReference",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "mode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "caCertificateRefs"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.GRPCAuthConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedHeaders": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.GRPCBackendRef": {
       "additionalProperties": false,
       "properties": {
         "filters": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCRouteFilter",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCRouteFilter",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "group": {
           "type": "string"
@@ -181,7 +332,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GRPCHeaderMatch": {
+    "io.k8s.networking.gateway.v1.GRPCHeaderMatch": {
       "additionalProperties": false,
       "properties": {
         "name": {
@@ -202,7 +353,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GRPCMethodMatch": {
+    "io.k8s.networking.gateway.v1.GRPCMethodMatch": {
       "additionalProperties": false,
       "properties": {
         "method": {
@@ -217,20 +368,20 @@
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GRPCRouteFilter": {
+    "io.k8s.networking.gateway.v1.GRPCRouteFilter": {
       "additionalProperties": false,
       "properties": {
         "extensionRef": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.LocalObjectReference"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
         },
         "requestHeaderModifier": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPHeaderFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPHeaderFilter"
         },
         "requestMirror": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRequestMirrorFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRequestMirrorFilter"
         },
         "responseHeaderModifier": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPHeaderFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPHeaderFilter"
         },
         "type": {
           "default": "",
@@ -242,12 +393,12 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GRPCRouteMatch": {
+    "io.k8s.networking.gateway.v1.GRPCRouteMatch": {
       "additionalProperties": false,
       "properties": {
         "headers": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCHeaderMatch",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCHeaderMatch",
             "default": {}
           },
           "type": "array",
@@ -257,42 +408,48 @@
           "x-kubernetes-list-type": "map"
         },
         "method": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCMethodMatch"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCMethodMatch"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GRPCRouteRule": {
+    "io.k8s.networking.gateway.v1.GRPCRouteRule": {
       "additionalProperties": false,
       "properties": {
         "backendRefs": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCBackendRef",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCBackendRef",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "filters": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCRouteFilter",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCRouteFilter",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "matches": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCRouteMatch",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCRouteMatch",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "type": "string"
         },
         "sessionPersistence": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.SessionPersistence"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.SessionPersistence"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GRPCRouteSpec": {
+    "io.k8s.networking.gateway.v1.GRPCRouteSpec": {
       "additionalProperties": false,
       "properties": {
         "hostnames": {
@@ -300,42 +457,41 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "parentRefs": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParentReference",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ParentReference",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "rules": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCRouteRule",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCRouteRule",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "useDefaultGateways": {
+          "type": "string"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GatewayAddress": {
+    "io.k8s.networking.gateway.v1.GatewayBackendTLS": {
       "additionalProperties": false,
       "properties": {
-        "type": {
-          "type": "string"
-        },
-        "value": {
-          "default": "",
-          "type": "string"
+        "clientCertificateRef": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
         }
       },
-      "required": [
-        "value"
-      ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GatewayClassSpec": {
+    "io.k8s.networking.gateway.v1.GatewayClassSpec": {
       "additionalProperties": false,
       "properties": {
         "controllerName": {
@@ -346,7 +502,7 @@
           "type": "string"
         },
         "parametersRef": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParametersReference"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ParametersReference"
         }
       },
       "required": [
@@ -354,7 +510,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GatewayInfrastructure": {
+    "io.k8s.networking.gateway.v1.GatewayInfrastructure": {
       "additionalProperties": false,
       "properties": {
         "annotations": {
@@ -372,31 +528,38 @@
           "type": "object"
         },
         "parametersRef": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.LocalParametersReference"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.LocalParametersReference"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GatewaySpec": {
+    "io.k8s.networking.gateway.v1.GatewaySpec": {
       "additionalProperties": false,
       "properties": {
         "addresses": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GatewayAddress",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.GatewaySpecAddress",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "allowedListeners": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.AllowedListeners"
+        },
+        "defaultScope": {
+          "type": "string"
         },
         "gatewayClassName": {
           "default": "",
           "type": "string"
         },
         "infrastructure": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GatewayInfrastructure"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GatewayInfrastructure"
         },
         "listeners": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.Listener",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.Listener",
             "default": {}
           },
           "type": "array",
@@ -404,6 +567,9 @@
             "name"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "tls": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GatewayTLSConfig"
         }
       },
       "required": [
@@ -412,41 +578,68 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.GatewayTLSConfig": {
+    "io.k8s.networking.gateway.v1.GatewaySpecAddress": {
       "additionalProperties": false,
       "properties": {
-        "certificateRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.SecretObjectReference",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "frontendValidation": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.FrontendTLSValidation"
-        },
-        "mode": {
+        "routability": {
           "type": "string"
         },
-        "options": {
-          "additionalProperties": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "object"
+        "type": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPBackendRef": {
+    "io.k8s.networking.gateway.v1.GatewayTLSConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GatewayBackendTLS"
+        },
+        "frontend": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.FrontendTLSConfig"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.HTTPAuthConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedHeaders": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "allowedResponseHeaders": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.HTTPBackendRef": {
       "additionalProperties": false,
       "properties": {
         "filters": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRouteFilter",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRouteFilter",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "group": {
           "type": "string"
@@ -475,7 +668,78 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPHeader": {
+    "io.k8s.networking.gateway.v1.HTTPCORSFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "allowCredentials": {
+          "type": "boolean"
+        },
+        "allowHeaders": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "allowMethods": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "allowOrigins": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "exposeHeaders": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "set"
+        },
+        "maxAge": {
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.HTTPExternalAuthFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "backendRef": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference",
+          "default": {}
+        },
+        "forwardBody": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ForwardBodyConfig"
+        },
+        "grpc": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCAuthConfig"
+        },
+        "http": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPAuthConfig"
+        },
+        "protocol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol",
+        "backendRef"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.HTTPHeader": {
       "additionalProperties": false,
       "properties": {
         "name": {
@@ -493,12 +757,12 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPHeaderFilter": {
+    "io.k8s.networking.gateway.v1.HTTPHeaderFilter": {
       "additionalProperties": false,
       "properties": {
         "add": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPHeader",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPHeader",
             "default": {}
           },
           "type": "array",
@@ -517,7 +781,7 @@
         },
         "set": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPHeader",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPHeader",
             "default": {}
           },
           "type": "array",
@@ -529,7 +793,7 @@
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPHeaderMatch": {
+    "io.k8s.networking.gateway.v1.HTTPHeaderMatch": {
       "additionalProperties": false,
       "properties": {
         "name": {
@@ -550,7 +814,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPPathMatch": {
+    "io.k8s.networking.gateway.v1.HTTPPathMatch": {
       "additionalProperties": false,
       "properties": {
         "type": {
@@ -562,7 +826,7 @@
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPPathModifier": {
+    "io.k8s.networking.gateway.v1.HTTPPathModifier": {
       "additionalProperties": false,
       "properties": {
         "replaceFullPath": {
@@ -581,7 +845,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPQueryParamMatch": {
+    "io.k8s.networking.gateway.v1.HTTPQueryParamMatch": {
       "additionalProperties": false,
       "properties": {
         "name": {
@@ -602,12 +866,19 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPRequestMirrorFilter": {
+    "io.k8s.networking.gateway.v1.HTTPRequestMirrorFilter": {
       "additionalProperties": false,
       "properties": {
         "backendRef": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.BackendObjectReference",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference",
           "default": {}
+        },
+        "fraction": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.Fraction"
+        },
+        "percent": {
+          "format": "int32",
+          "type": "integer"
         }
       },
       "required": [
@@ -615,14 +886,14 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPRequestRedirectFilter": {
+    "io.k8s.networking.gateway.v1.HTTPRequestRedirectFilter": {
       "additionalProperties": false,
       "properties": {
         "hostname": {
           "type": "string"
         },
         "path": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPPathModifier"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPPathModifier"
         },
         "port": {
           "format": "int32",
@@ -638,30 +909,36 @@
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPRouteFilter": {
+    "io.k8s.networking.gateway.v1.HTTPRouteFilter": {
       "additionalProperties": false,
       "properties": {
+        "cors": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPCORSFilter"
+        },
         "extensionRef": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.LocalObjectReference"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+        },
+        "externalAuth": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPExternalAuthFilter"
         },
         "requestHeaderModifier": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPHeaderFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPHeaderFilter"
         },
         "requestMirror": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRequestMirrorFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRequestMirrorFilter"
         },
         "requestRedirect": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRequestRedirectFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRequestRedirectFilter"
         },
         "responseHeaderModifier": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPHeaderFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPHeaderFilter"
         },
         "type": {
           "default": "",
           "type": "string"
         },
         "urlRewrite": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPURLRewriteFilter"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPURLRewriteFilter"
         }
       },
       "required": [
@@ -669,12 +946,12 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPRouteMatch": {
+    "io.k8s.networking.gateway.v1.HTTPRouteMatch": {
       "additionalProperties": false,
       "properties": {
         "headers": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPHeaderMatch",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPHeaderMatch",
             "default": {}
           },
           "type": "array",
@@ -687,11 +964,11 @@
           "type": "string"
         },
         "path": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPPathMatch"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPPathMatch"
         },
         "queryParams": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPQueryParamMatch",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPQueryParamMatch",
             "default": {}
           },
           "type": "array",
@@ -703,40 +980,71 @@
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPRouteRule": {
+    "io.k8s.networking.gateway.v1.HTTPRouteRetry": {
       "additionalProperties": false,
       "properties": {
-        "backendRefs": {
+        "attempts": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "backoff": {
+          "type": "string"
+        },
+        "codes": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPBackendRef",
-            "default": {}
+            "default": 0,
+            "format": "int32",
+            "type": "integer"
           },
-          "type": "array"
-        },
-        "filters": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRouteFilter",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "matches": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRouteMatch",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "sessionPersistence": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.SessionPersistence"
-        },
-        "timeouts": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRouteTimeouts"
+          "type": "array",
+          "x-kubernetes-list-type": "set"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPRouteSpec": {
+    "io.k8s.networking.gateway.v1.HTTPRouteRule": {
+      "additionalProperties": false,
+      "properties": {
+        "backendRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPBackendRef",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRouteFilter",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRouteMatch",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "type": "string"
+        },
+        "retry": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRouteRetry"
+        },
+        "sessionPersistence": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.SessionPersistence"
+        },
+        "timeouts": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRouteTimeouts"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.HTTPRouteSpec": {
       "additionalProperties": false,
       "properties": {
         "hostnames": {
@@ -744,26 +1052,32 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "parentRefs": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParentReference",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ParentReference",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "rules": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRouteRule",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRouteRule",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "useDefaultGateways": {
+          "type": "string"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPRouteTimeouts": {
+    "io.k8s.networking.gateway.v1.HTTPRouteTimeouts": {
       "additionalProperties": false,
       "properties": {
         "backendRequest": {
@@ -775,23 +1089,39 @@
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.HTTPURLRewriteFilter": {
+    "io.k8s.networking.gateway.v1.HTTPURLRewriteFilter": {
       "additionalProperties": false,
       "properties": {
         "hostname": {
           "type": "string"
         },
         "path": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPPathModifier"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPPathModifier"
         }
       },
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.Listener": {
+    "io.k8s.networking.gateway.v1.HeaderConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.Listener": {
       "additionalProperties": false,
       "properties": {
         "allowedRoutes": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.AllowedRoutes"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.AllowedRoutes"
+        },
+        "filters": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerFilters"
         },
         "hostname": {
           "type": "string"
@@ -810,7 +1140,7 @@
           "type": "string"
         },
         "tls": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GatewayTLSConfig"
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerTLSConfig"
         }
       },
       "required": [
@@ -820,7 +1150,134 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.LocalObjectReference": {
+    "io.k8s.networking.gateway.v1.ListenerEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedRoutes": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.AllowedRoutes"
+        },
+        "filters": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerFilters"
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "port": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "tls": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerTLSConfig"
+        }
+      },
+      "required": [
+        "name",
+        "port",
+        "protocol"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.ListenerFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "extensionRef": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+        },
+        "externalAuth": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPExternalAuthFilter"
+        },
+        "type": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.ListenerFilters": {
+      "additionalProperties": false,
+      "properties": {
+        "requests": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerFilter",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.ListenerNamespaces": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "selector": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.ListenerSetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "listeners": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerEntry",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "parentRef": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ParentGatewayReference",
+          "default": {}
+        }
+      },
+      "required": [
+        "parentRef",
+        "listeners"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.ListenerTLSConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "certificateRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.LocalObjectReference": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -843,7 +1300,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.LocalParametersReference": {
+    "io.k8s.networking.gateway.v1.LocalParametersReference": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -866,7 +1323,33 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.ObjectReference": {
+    "io.k8s.networking.gateway.v1.LocalPolicyTargetReferenceWithSectionName": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "sectionName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "group",
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.ObjectReference": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -892,7 +1375,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.ParametersReference": {
+    "io.k8s.networking.gateway.v1.ParametersReference": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -918,7 +1401,29 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.ParentReference": {
+    "io.k8s.networking.gateway.v1.ParentGatewayReference": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.ParentReference": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -947,241 +1452,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1.RouteGroupKind": {
-      "additionalProperties": false,
-      "properties": {
-        "group": {
-          "type": "string"
-        },
-        "kind": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "kind"
-      ],
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1.RouteNamespaces": {
-      "additionalProperties": false,
-      "properties": {
-        "from": {
-          "type": "string"
-        },
-        "selector": {
-          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
-        }
-      },
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1.SecretObjectReference": {
-      "additionalProperties": false,
-      "properties": {
-        "group": {
-          "type": "string"
-        },
-        "kind": {
-          "type": "string"
-        },
-        "name": {
-          "default": "",
-          "type": "string"
-        },
-        "namespace": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "name"
-      ],
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1.SessionPersistence": {
-      "additionalProperties": false,
-      "properties": {
-        "absoluteTimeout": {
-          "type": "string"
-        },
-        "cookieConfig": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.CookieConfig"
-        },
-        "idleTimeout": {
-          "type": "string"
-        },
-        "sessionName": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.BackendLBPolicySpec": {
-      "additionalProperties": false,
-      "properties": {
-        "sessionPersistence": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.SessionPersistence"
-        },
-        "targetRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.LocalPolicyTargetReference",
-            "default": {}
-          },
-          "type": "array",
-          "x-kubernetes-list-map-keys": [
-            "group",
-            "kind",
-            "name"
-          ],
-          "x-kubernetes-list-type": "map"
-        }
-      },
-      "required": [
-        "targetRefs"
-      ],
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.LocalPolicyTargetReference": {
-      "additionalProperties": false,
-      "properties": {
-        "group": {
-          "default": "",
-          "type": "string"
-        },
-        "kind": {
-          "default": "",
-          "type": "string"
-        },
-        "name": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "group",
-        "kind",
-        "name"
-      ],
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.TCPRouteRule": {
-      "additionalProperties": false,
-      "properties": {
-        "backendRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.BackendRef",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.TCPRouteSpec": {
-      "additionalProperties": false,
-      "properties": {
-        "parentRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParentReference",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "rules": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.TCPRouteRule",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "rules"
-      ],
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.TLSRouteRule": {
-      "additionalProperties": false,
-      "properties": {
-        "backendRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.BackendRef",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.TLSRouteSpec": {
-      "additionalProperties": false,
-      "properties": {
-        "hostnames": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "parentRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParentReference",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "rules": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.TLSRouteRule",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "rules"
-      ],
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.UDPRouteRule": {
-      "additionalProperties": false,
-      "properties": {
-        "backendRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.BackendRef",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1alpha2.UDPRouteSpec": {
-      "additionalProperties": false,
-      "properties": {
-        "parentRefs": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParentReference",
-            "default": {}
-          },
-          "type": "array"
-        },
-        "rules": {
-          "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.UDPRouteRule",
-            "default": {}
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "rules"
-      ],
-      "type": "object"
-    },
-    "io.k8s.sigs.gateway-api.apis.v1beta1.ReferenceGrantFrom": {
+    "io.k8s.networking.gateway.v1.ReferenceGrantFrom": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -1204,22 +1475,24 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1beta1.ReferenceGrantSpec": {
+    "io.k8s.networking.gateway.v1.ReferenceGrantSpec": {
       "additionalProperties": false,
       "properties": {
         "from": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1beta1.ReferenceGrantFrom",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ReferenceGrantFrom",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "to": {
           "items": {
-            "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1beta1.ReferenceGrantTo",
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ReferenceGrantTo",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -1228,7 +1501,7 @@
       ],
       "type": "object"
     },
-    "io.k8s.sigs.gateway-api.apis.v1beta1.ReferenceGrantTo": {
+    "io.k8s.networking.gateway.v1.ReferenceGrantTo": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -1249,25 +1522,280 @@
       ],
       "type": "object"
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1.GRPCRoute": {
+    "io.k8s.networking.gateway.v1.RouteGroupKind": {
       "additionalProperties": false,
       "properties": {
-        "enabled": {
-          "$ref": "#/definitions/metachart.interface.boolean"
+        "group": {
+          "type": "string"
         },
-        "metadata": {
-          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        "kind": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.RouteNamespaces": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string"
         },
-        "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GRPCRouteSpec",
-          "default": {}
+        "selector": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
         }
       },
       "type": "object"
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1.Gateway": {
+    "io.k8s.networking.gateway.v1.SecretObjectReference": {
       "additionalProperties": false,
       "properties": {
+        "group": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.SessionPersistence": {
+      "additionalProperties": false,
+      "properties": {
+        "absoluteTimeout": {
+          "type": "string"
+        },
+        "cookie": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.CookieConfig"
+        },
+        "header": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HeaderConfig"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.SubjectAltName": {
+      "additionalProperties": false,
+      "properties": {
+        "hostname": {
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.TCPRouteRule": {
+      "additionalProperties": false,
+      "properties": {
+        "backendRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.BackendRef",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "backendRefs"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.TCPRouteSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "parentRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ParentReference",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.TCPRouteRule",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "useDefaultGateways": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rules"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.TLSConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "validation": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.FrontendTLSValidation"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.TLSPortConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "port": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "tls": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.TLSConfig",
+          "default": {}
+        }
+      },
+      "required": [
+        "port",
+        "tls"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.TLSRouteRule": {
+      "additionalProperties": false,
+      "properties": {
+        "backendRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.BackendRef",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "backendRefs"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.TLSRouteSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "hostnames": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "parentRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ParentReference",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.TLSRouteRule",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "useDefaultGateways": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "hostnames",
+        "rules"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.UDPRouteRule": {
+      "additionalProperties": false,
+      "properties": {
+        "backendRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.BackendRef",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "backendRefs"
+      ],
+      "type": "object"
+    },
+    "io.k8s.networking.gateway.v1.UDPRouteSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "parentRefs": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.ParentReference",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.networking.gateway.v1.UDPRouteRule",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "useDefaultGateways": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rules"
+      ],
+      "type": "object"
+    },
+    "metachart.api.io.k8s.networking.gateway.v1.BackendTLSPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1275,18 +1803,28 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GatewaySpec",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.BackendTLSPolicySpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "BackendTLSPolicy",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1.GatewayClass": {
+    "metachart.api.io.k8s.networking.gateway.v1.GRPCRoute": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1294,18 +1832,28 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.GatewayClassSpec",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GRPCRouteSpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "GRPCRoute",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1.HTTPRoute": {
+    "metachart.api.io.k8s.networking.gateway.v1.Gateway": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1313,18 +1861,28 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.HTTPRouteSpec",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GatewaySpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "Gateway",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.BackendLBPolicy": {
+    "metachart.api.io.k8s.networking.gateway.v1.GatewayClass": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1332,34 +1890,28 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.BackendLBPolicySpec",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.GatewayClassSpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
-    },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.ReferenceGrant": {
-      "additionalProperties": false,
-      "properties": {
-        "enabled": {
-          "$ref": "#/definitions/metachart.interface.boolean"
-        },
-        "metadata": {
-          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
-        },
-        "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1beta1.ReferenceGrantSpec",
-          "default": {}
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "GatewayClass",
+          "version": "v1"
         }
-      },
-      "type": "object"
+      ]
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.TCPRoute": {
+    "metachart.api.io.k8s.networking.gateway.v1.HTTPRoute": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1367,18 +1919,28 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.TCPRouteSpec",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.HTTPRouteSpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "HTTPRoute",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.TLSRoute": {
+    "metachart.api.io.k8s.networking.gateway.v1.ListenerSet": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1386,18 +1948,28 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.TLSRouteSpec",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ListenerSetSpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "ListenerSet",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.UDPRoute": {
+    "metachart.api.io.k8s.networking.gateway.v1.ReferenceGrant": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1405,14 +1977,108 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.UDPRouteSpec",
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.ReferenceGrantSpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "ReferenceGrant",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.io.k8s.networking.gateway.v1.TCPRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.TCPRouteSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "TCPRoute",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.io.k8s.networking.gateway.v1.TLSRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.TLSRouteSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "TLSRoute",
+          "version": "v1"
+        }
+      ]
+    },
+    "metachart.api.io.k8s.networking.gateway.v1.UDPRoute": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
+        "enabled": {
+          "$ref": "#/definitions/metachart.interface.boolean"
+        },
+        "metadata": {
+          "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "$ref": "#/definitions/io.k8s.networking.gateway.v1.UDPRouteSpec",
+          "default": {}
+        }
+      },
+      "required": [
+        "spec"
+      ],
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "gateway.networking.k8s.io",
+          "kind": "UDPRoute",
+          "version": "v1"
+        }
+      ]
     },
     "metachart.api.meta.v1.ObjectMeta": {
       "additionalProperties": false,
@@ -1457,7 +2123,14 @@
       "type": "string"
     },
     "metachart.interface.boolean": {
-      "type": "boolean"
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "metachart.interface.checksumEntryList": {
       "anyOf": [
@@ -1476,7 +2149,7 @@
     },
     "metachart.interface.checksums": {
       "properties": {
-        "backendlbpolicies": {
+        "backendtlspolicies": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
         "gatewayclasses": {
@@ -1489,6 +2162,9 @@
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
         "httproutes": {
+          "$ref": "#/definitions/metachart.interface.checksumEntryList"
+        },
+        "listenersets": {
           "$ref": "#/definitions/metachart.interface.checksumEntryList"
         },
         "referencegrants": {
@@ -1505,20 +2181,23 @@
         }
       },
       "type": "object"
+    },
+    "metachart.interface.context": {
+      "type": "object"
     }
   },
   "properties": {
-    "backendlbpolicies": {
+    "backendtlspolicies": {
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.BackendLBPolicy"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.BackendTLSPolicy"
         }
       },
       "type": "object"
     },
     "context": {
-      "description": "Any content which can be used for config rendering without schema defined by the chart",
+      "description": "Release context: free form facts used by templates. Merged with `global.context` before rendering and inherited by every resource as the bottom layer of its own `context` ($.Metachart.Resource.context)",
       "type": "object"
     },
     "fullnameOverride": {
@@ -1535,7 +2214,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.GatewayClass"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.GatewayClass"
         }
       },
       "type": "object"
@@ -1544,7 +2223,19 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.Gateway"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.Gateway"
+        }
+      },
+      "type": "object"
+    },
+    "global": {
+      "description": "Values shared with sub-charts. `settings`, `context` and every root key marked `global: true` in the chart config are merged into the top-level keys of the same name before rendering: local keys win, dictionaries merge recursively, lists are concatenated",
+      "properties": {
+        "context": {
+          "$ref": "#/properties/context"
+        },
+        "settings": {
+          "$ref": "#/properties/settings"
         }
       },
       "type": "object"
@@ -1553,7 +2244,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.GRPCRoute"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.GRPCRoute"
         }
       },
       "type": "object"
@@ -1562,7 +2253,16 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.HTTPRoute"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.HTTPRoute"
+        }
+      },
+      "type": "object"
+    },
+    "listenersets": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.ListenerSet"
         }
       },
       "type": "object"
@@ -1571,7 +2271,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.ReferenceGrant"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.ReferenceGrant"
         }
       },
       "type": "object"
@@ -1579,10 +2279,10 @@
     "settings": {
       "additionalProperties": false,
       "properties": {
-        "backendlbpolicies": {
+        "backendtlspolicies": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.BackendLBPolicy"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.BackendTLSPolicy"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1594,7 +2294,7 @@
         "gatewayclasses": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.GatewayClass"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.GatewayClass"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1606,7 +2306,7 @@
         "gateways": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.Gateway"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.Gateway"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1636,7 +2336,7 @@
         "grpcroutes": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.GRPCRoute"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.GRPCRoute"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1648,7 +2348,19 @@
         "httproutes": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1.HTTPRoute"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.HTTPRoute"
+            },
+            "disabled": {
+              "description": "Disable all resources of this kind",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "listenersets": {
+          "properties": {
+            "defaults": {
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.ListenerSet"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1660,7 +2372,7 @@
         "referencegrants": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.ReferenceGrant"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.ReferenceGrant"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1672,7 +2384,7 @@
         "tcproutes": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.TCPRoute"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.TCPRoute"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1684,7 +2396,7 @@
         "tlsroutes": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.TLSRoute"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.TLSRoute"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1696,7 +2408,7 @@
         "udproutes": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.UDPRoute"
+              "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.UDPRoute"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1712,7 +2424,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.TCPRoute"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.TCPRoute"
         }
       },
       "type": "object"
@@ -1721,7 +2433,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.TLSRoute"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.TLSRoute"
         }
       },
       "type": "object"
@@ -1730,7 +2442,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.k8s.sigs.gateway-api.apis.v1alpha2.UDPRoute"
+          "$ref": "#/definitions/metachart.api.io.k8s.networking.gateway.v1.UDPRoute"
         }
       },
       "type": "object"

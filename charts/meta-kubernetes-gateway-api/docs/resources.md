@@ -6,17 +6,12 @@ A set of resources supported by the chart
 
 | Values file key | Kind | Preprocessor |
 | --------------- | ---- | ------------ |
+| backendtlspolicies   | BackendTLSPolicy | - |
 | gatewayclasses   | GatewayClass | - |
 | gateways   | Gateway | - |
 | grpcroutes   | GRPCRoute | - |
 | httproutes   | HTTPRoute | - |
-
-
-## gateway.networking.k8s.io/v1alpha2
-
-| Values file key | Kind | Preprocessor |
-| --------------- | ---- | ------------ |
-| backendlbpolicies   | BackendLBPolicy | - |
+| listenersets   | ListenerSet | - |
 | referencegrants   | ReferenceGrant | - |
 | tcproutes   | TCPRoute | - |
 | tlsroutes   | TLSRoute | - |

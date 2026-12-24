@@ -2,23 +2,6 @@
 context:
   hostname: "example.com"
 
-#: Images to be used by the release
-images:
-  nginx:
-    repository: nginx
-    tag: latest
-    pullPolicy: Always
-
-  nginx-prometheus-exporter:
-    repository: nginx/nginx-prometheus-exporter
-    tag: v0.11.0
-    pullPolicy: Always
-
-  alpine:
-    repository: alpine
-    tag: latest
-    pullPolicy: Always
-
 settings:
   global:
     #: Labels and annotations to be added to all release resources
@@ -26,48 +9,6 @@ settings:
       global-label: global-label-value
     annotations:
       global-annotation: global-annotation-value
-
-  pods:
-    #: Defaults to be added to all release pods including produced by
-    #: `deployments` and other kinds containing Pod definition
-    defaults:
-      metadata:
-        labels:
-          pods-defaults-label: pods-defaults-label-value
-
-      spec:
-        #: Default value for `volumes` will be concatenated with the value
-        #; defined in the particular pod resource
-        volumes:
-          - name: configmap-nginx
-            configMap:
-              #: Refer to the `configmaps.nginx` resource
-              name: '{{ include "metachart.fullname" $ }}-nginx'
-
-        containers: {}
-
-  #: Defaults to be added to all release pod containers including produced by
-  #: `deployments` and other kinds containing Pod definition
-  containers:
-    defaults:
-      imageRef: "nginx"
-
-      #: Default value for `volumeMounts` will be concatenated with the value
-      #; defined in the particular pod container
-      volumeMounts:
-        - name: configmap-nginx
-          mountPath: /etc/nginx/conf.d
-
-  #: `deployments` resources defaults
-  deployments:
-    defaults:
-      spec:
-        pod:
-          metadata:
-            #: Re-create pods of all `deployments` resources on any
-            #: `configmaps` resource change if not overridden
-            checksums:
-              configmaps: "*"
 
 configmaps:
   nginx:
@@ -97,41 +38,38 @@ configmaps:
 deployments:
   nginx:
     spec:
-      pod:
+      replicas: 1
+      selector:
+        matchLabels:
+          app: nginx
+      template:
         metadata:
-          #: Re-create pods only on particular `configmaps` resource change
-          checksums:
-            configmaps:
-              - nginx
+          labels:
+            app: nginx
         spec:
           containers:
-            nginx:
-              #: Use `nginx` images by reference
-              imageRef: nginx
-
+            - name: nginx
+              image: nginx:latest
               ports:
                 - name: http
                   containerPort: 80
+              volumeMounts:
+                - name: configmap-nginx
+                  mountPath: /etc/nginx/conf.d
 
-            metrics-nginx:
-              #: Use `nginx-prometheus-exporter` images by reference
-              imageRef: nginx-prometheus-exporter
-
+            - name: metrics-nginx
+              image: nginx/nginx-prometheus-exporter:v0.11.0
               ports:
                 - name: metrics
                   containerPort: 9113
               command:
                 - nginx-prometheus-exporter
                 - -nginx.scrape-uri=http://localhost:8080/stub_status
-
-            debug:
-              #: Disable container by default
-              enabled: false
-
-              imageRef: alpine
-              tty: true
-              command:
-                - cat
+          volumes:
+            - name: configmap-nginx
+              configMap:
+                #: Refer to the `configmaps.nginx` resource
+                name: '{{ include "metachart.fullname" $ }}-nginx'
 
 ingresses:
   nginx:

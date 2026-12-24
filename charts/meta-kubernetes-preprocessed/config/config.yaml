@@ -1,0 +1,207 @@
+apiVersion: metachart.iponweb.net/v1alpha1
+kind: MetachartConfig
+metadata:
+  name: meta-kubernetes-preprocessed
+spec:
+  schema:
+    rules:
+      #: meta.v1 - ObjectMeta, common metadata used by all resources
+      - target: metachart.api.meta.v1.ObjectMeta
+        source: io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta
+        allowed:
+          - annotations
+          - labels
+          - finalizers
+          - namespace
+          - name
+        properties:
+          checksums: metachart.interface.checksums
+
+      #: v1 - Container
+      - target: metachart.api.core.v1.Container
+        source: io.k8s.api.core.v1.Container
+        disallowed:
+          - name
+          - image
+          - imagePullPolicy
+        properties:
+          enabled: metachart.interface.boolean
+          imageRef: metachart.interface.FQDNitem
+        required:
+          - imageRef
+      #: v1 - PodSpec
+      - target: metachart.api.core.v1.PodSpec
+        source: io.k8s.api.core.v1.PodSpec
+        properties:
+          containers: metachart.api.core.v1.ContainerList
+          initContainers: metachart.api.core.v1.ContainerList
+          metadata: metachart.api.meta.v1.ObjectMeta
+
+      #: apps/v1 - specs with the `pod` key instead of the pod template
+      - target: metachart.api.io.k8s.api.apps.v1.DeploymentSpec
+        source: io.k8s.api.apps.v1.DeploymentSpec
+        disallowed:
+          - template
+          - selector
+        properties:
+          pod: metachart.api.io.k8s.api.core.v1.Pod
+        required:
+          - pod
+      - target: metachart.api.io.k8s.api.apps.v1.DaemonSetSpec
+        source: io.k8s.api.apps.v1.DaemonSetSpec
+        disallowed:
+          - template
+          - selector
+        properties:
+          pod: metachart.api.io.k8s.api.core.v1.Pod
+        required:
+          - pod
+      - target: metachart.api.io.k8s.api.apps.v1.StatefulSetSpec
+        source: io.k8s.api.apps.v1.StatefulSetSpec
+        disallowed:
+          - template
+          - selector
+        properties:
+          pod: metachart.api.io.k8s.api.core.v1.Pod
+          volumeClaimTemplates: metachart.api.internal.volumeClaimTemplates
+        required:
+          - pod
+
+      #: batch/v1 - specs with the `job` and `pod` keys instead of the templates
+      - target: metachart.api.io.k8s.api.batch.v1.CronJobSpec
+        source: io.k8s.api.batch.v1.CronJobSpec
+        disallowed:
+          - jobTemplate
+          - selector
+        properties:
+          job: metachart.api.io.k8s.api.batch.v1.Job
+        required:
+          - job
+      - target: metachart.api.io.k8s.api.batch.v1.JobSpec
+        source: io.k8s.api.batch.v1.JobSpec
+        disallowed:
+          - template
+        properties:
+          pod: metachart.api.io.k8s.api.core.v1.Pod
+        required:
+          - pod
+
+  autodiscover:
+    #: Named API groups
+    - version: "v1.38.0"
+      discovery: "https://raw.githubusercontent.com/iponweb/schemas/refs/heads/main/schemas/kubernetes/kubernetes/{{ .version }}/discovery/apis.json"
+      definitions: "https://raw.githubusercontent.com/iponweb/schemas/refs/heads/main/schemas/kubernetes/kubernetes/{{ .version }}/json-schema/source/_definitions.json"
+      include:
+        - apiVersion: "rbac.authorization.k8s.io/v1"
+          kind:
+            - Role
+            - RoleBinding
+            - ClusterRole
+            - ClusterRoleBinding
+        - apiVersion: "apiregistration.k8s.io/v1"
+          kind:
+            - APIService
+        - apiVersion: "admissionregistration.k8s.io/v1"
+          kind:
+            - MutatingWebhookConfiguration
+            - ValidatingWebhookConfiguration
+        - apiVersion: "apiextensions.k8s.io/v1"
+          kind:
+            - CustomResourceDefinition
+        - apiVersion: "networking.k8s.io/v1"
+          kind:
+            - Ingress
+            - IngressClass
+            - NetworkPolicy
+        - apiVersion: "storage.k8s.io/v1"
+          kind:
+            - StorageClass
+            - CSIDriver
+        - apiVersion: "apps/v1"
+          kind:
+            - Deployment
+          properties:
+            spec: metachart.api.io.k8s.api.apps.v1.DeploymentSpec
+          related:
+            - plural:
+                - services
+                - poddisruptionbudgets
+        - apiVersion: "apps/v1"
+          kind:
+            - DaemonSet
+          properties:
+            spec: metachart.api.io.k8s.api.apps.v1.DaemonSetSpec
+          related:
+            - plural:
+                - services
+        - apiVersion: "apps/v1"
+          kind:
+            - StatefulSet
+          properties:
+            spec: metachart.api.io.k8s.api.apps.v1.StatefulSetSpec
+          related:
+            - plural:
+                - services
+                - poddisruptionbudgets
+        - apiVersion: "autoscaling/v2"
+          kind:
+            - HorizontalPodAutoscaler
+        - apiVersion: "batch/v1"
+          kind:
+            - CronJob
+          properties:
+            spec: metachart.api.io.k8s.api.batch.v1.CronJobSpec
+        - apiVersion: "batch/v1"
+          kind:
+            - Job
+          properties:
+            spec: metachart.api.io.k8s.api.batch.v1.JobSpec
+        - apiVersion: "certificates.k8s.io/v1"
+          kind:
+            - CertificateSigningRequest
+        - apiVersion: "policy/v1"
+          kind:
+            - PodDisruptionBudget
+        - apiVersion: "scheduling.k8s.io/v1"
+          kind:
+            - PriorityClass
+        - apiVersion: "flowcontrol.apiserver.k8s.io/v1"
+          kind:
+            - FlowSchema
+            - PriorityLevelConfiguration
+
+    #: Core API group (v1), not included in apis.json
+    - version: "v1.38.0"
+      discovery: "https://raw.githubusercontent.com/iponweb/schemas/refs/heads/main/schemas/kubernetes/kubernetes/{{ .version }}/discovery/api__v1.json"
+      definitions: "https://raw.githubusercontent.com/iponweb/schemas/refs/heads/main/schemas/kubernetes/kubernetes/{{ .version }}/json-schema/source/_definitions.json"
+      include:
+        - apiVersion: "v1"
+          kind:
+            - LimitRange
+            - Namespace
+            - PodTemplate
+            - ResourceQuota
+            - ServiceAccount
+            - PersistentVolume
+            - PersistentVolumeClaim
+            - ConfigMap
+            - Secret
+            - Service
+        - apiVersion: "v1"
+          kind:
+            - Pod
+          properties:
+            spec: metachart.api.core.v1.PodSpec
+
+  resources:
+    #: Virtual resources, not rendered on their own
+    images:
+      template: false
+      root: true
+      defaults: false
+      jsonSchemaRef: metachart.api.internal.Image
+    containers:
+      template: false
+      root: false
+      defaults: true
+      jsonSchemaRef: metachart.api.core.v1.Container

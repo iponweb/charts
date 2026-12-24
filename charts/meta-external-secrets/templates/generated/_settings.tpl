@@ -4,6 +4,14 @@ acraccesstokens:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: ACRAccessToken
   preprocess: false
+beyondtrustworkloadcredentialsdynamicsecrets:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: BeyondtrustWorkloadCredentialsDynamicSecret
+  preprocess: false
+cloudsmithaccesstokens:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: CloudsmithAccessToken
+  preprocess: false
 clusterexternalsecrets:
   apiVersion: external-secrets.io/v1
   kindCamelCase: ClusterExternalSecret
@@ -14,7 +22,7 @@ clustergenerators:
   preprocess: false
 clusterpushsecrets:
   apiVersion: external-secrets.io/v1alpha1
-  kindCamelCase: PushSecret
+  kindCamelCase: ClusterPushSecret
   preprocess: false
 clustersecretstores:
   apiVersion: external-secrets.io/v1
@@ -40,6 +48,10 @@ githubaccesstokens:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: GithubAccessToken
   preprocess: false
+gitlabdeploytokens:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: GitlabDeployToken
+  preprocess: false
 grafanas:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: Grafana
@@ -64,6 +76,10 @@ secretstores:
   apiVersion: external-secrets.io/v1
   kindCamelCase: SecretStore
   preprocess: false
+sshkeys:
+  apiVersion: generators.external-secrets.io/v1alpha1
+  kindCamelCase: SSHKey
+  preprocess: false
 stssessiontokens:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: STSSessionToken
@@ -80,4 +96,9 @@ webhooks:
   apiVersion: generators.external-secrets.io/v1alpha1
   kindCamelCase: Webhook
   preprocess: false
+{{- end }}
+
+{{- /* Root keys merged from global.<key> by metachart.applyGlobal; settings is always merged */}}
+{{- define "metachart.globalKeys" }}
+[]
 {{- end }}

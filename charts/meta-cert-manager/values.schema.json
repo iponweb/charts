@@ -2,70 +2,81 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "definitions": {
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolver": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolver": {
       "additionalProperties": false,
       "properties": {
         "dns01": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverDNS01"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverDNS01"
         },
         "http01": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01"
         },
         "selector": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.CertificateDNSNameSelector"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.CertificateDNSNameSelector"
+        },
+        "waitInsteadOfSelfCheck": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverDNS01": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverDNS01": {
       "additionalProperties": false,
       "properties": {
         "acmeDNS": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderAcmeDNS"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderAcmeDNS"
         },
         "akamai": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderAkamai"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderAkamai"
         },
         "azureDNS": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderAzureDNS"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderAzureDNS"
         },
         "cloudDNS": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderCloudDNS"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderCloudDNS"
         },
         "cloudflare": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderCloudflare"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderCloudflare"
         },
         "cnameStrategy": {
           "type": "string"
         },
         "digitalocean": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderDigitalOcean"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderDigitalOcean"
+        },
+        "nameservers": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "rfc2136": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderRFC2136"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderRFC2136"
         },
         "route53": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderRoute53"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderRoute53"
         },
         "webhook": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderWebhook"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderWebhook"
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01": {
       "additionalProperties": false,
       "properties": {
         "gatewayHTTPRoute": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01GatewayHTTPRoute"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01GatewayHTTPRoute"
         },
         "ingress": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01Ingress"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01Ingress"
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01GatewayHTTPRoute": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01GatewayHTTPRoute": {
       "additionalProperties": false,
       "properties": {
         "labels": {
@@ -80,7 +91,11 @@
             "$ref": "#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParentReference",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "podTemplate": {
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodTemplate"
         },
         "serviceType": {
           "enum": [
@@ -94,7 +109,7 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01Ingress": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01Ingress": {
       "additionalProperties": false,
       "properties": {
         "class": {
@@ -104,13 +119,13 @@
           "type": "string"
         },
         "ingressTemplate": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressTemplate"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressTemplate"
         },
         "name": {
           "type": "string"
         },
         "podTemplate": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressPodTemplate"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodTemplate"
         },
         "serviceType": {
           "enum": [
@@ -124,7 +139,7 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressObjectMeta": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressObjectMeta": {
       "additionalProperties": false,
       "properties": {
         "annotations": {
@@ -144,7 +159,7 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressPodObjectMeta": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodObjectMeta": {
       "additionalProperties": false,
       "properties": {
         "annotations": {
@@ -164,7 +179,76 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressPodSpec": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodResources": {
+      "additionalProperties": false,
+      "properties": {
+        "limits": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "type": "object"
+        },
+        "requests": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodSecurityContext": {
+      "additionalProperties": false,
+      "properties": {
+        "fsGroup": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "fsGroupChangePolicy": {
+          "enum": [
+            "Always",
+            "OnRootMismatch"
+          ],
+          "type": "string"
+        },
+        "runAsGroup": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "runAsNonRoot": {
+          "type": "boolean"
+        },
+        "runAsUser": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "seLinuxOptions": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.SELinuxOptions"
+        },
+        "seccompProfile": {
+          "$ref": "#/definitions/io.k8s.api.core.v1.SeccompProfile"
+        },
+        "supplementalGroups": {
+          "items": {
+            "default": 0,
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "sysctls": {
+          "items": {
+            "$ref": "#/definitions/io.k8s.api.core.v1.Sysctl",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodSpec": {
       "additionalProperties": false,
       "properties": {
         "affinity": {
@@ -175,7 +259,13 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.LocalObjectReference",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "name",
+          "x-kubernetes-patch-strategy": "merge"
         },
         "nodeSelector": {
           "additionalProperties": {
@@ -187,6 +277,12 @@
         "priorityClassName": {
           "type": "string"
         },
+        "resources": {
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodResources"
+        },
+        "securityContext": {
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodSecurityContext"
+        },
         "serviceAccountName": {
           "type": "string"
         },
@@ -195,36 +291,37 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.Toleration",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressPodTemplate": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodTemplate": {
       "additionalProperties": false,
       "properties": {
         "metadata": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressPodObjectMeta",
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodObjectMeta",
           "default": {}
         },
         "spec": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressPodSpec",
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressPodSpec",
           "default": {}
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressTemplate": {
+    "io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressTemplate": {
       "additionalProperties": false,
       "properties": {
         "metadata": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolverHTTP01IngressObjectMeta",
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolverHTTP01IngressObjectMeta",
           "default": {}
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEExternalAccountBinding": {
+    "io.cert-manager.acme.v1.ACMEExternalAccountBinding": {
       "additionalProperties": false,
       "properties": {
         "keyAlgorithm": {
@@ -235,7 +332,7 @@
           "type": "string"
         },
         "keySecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         }
       },
@@ -245,7 +342,7 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuer": {
+    "io.cert-manager.acme.v1.ACMEIssuer": {
       "additionalProperties": false,
       "properties": {
         "caBundle": {
@@ -262,14 +359,20 @@
           "type": "boolean"
         },
         "externalAccountBinding": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEExternalAccountBinding"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEExternalAccountBinding"
         },
         "preferredChain": {
           "type": "string"
         },
         "privateKeySecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
+        },
+        "profile": {
+          "type": "string"
+        },
+        "renewalInformationSource": {
+          "type": "string"
         },
         "server": {
           "default": "",
@@ -280,10 +383,11 @@
         },
         "solvers": {
           "items": {
-            "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolver",
+            "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolver",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -292,11 +396,11 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderAcmeDNS": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderAcmeDNS": {
       "additionalProperties": false,
       "properties": {
         "accountSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         },
         "host": {
@@ -310,19 +414,19 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderAkamai": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderAkamai": {
       "additionalProperties": false,
       "properties": {
         "accessTokenSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         },
         "clientSecretSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         },
         "clientTokenSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         },
         "serviceConsumerDomain": {
@@ -338,14 +442,14 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderAzureDNS": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderAzureDNS": {
       "additionalProperties": false,
       "properties": {
         "clientID": {
           "type": "string"
         },
         "clientSecretSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector"
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
         },
         "environment": {
           "type": "string"
@@ -354,7 +458,7 @@
           "type": "string"
         },
         "managedIdentity": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.AzureManagedIdentity"
+          "$ref": "#/definitions/io.cert-manager.acme.v1.AzureManagedIdentity"
         },
         "resourceGroupName": {
           "default": "",
@@ -366,6 +470,9 @@
         },
         "tenantID": {
           "type": "string"
+        },
+        "zoneType": {
+          "type": "string"
         }
       },
       "required": [
@@ -374,7 +481,7 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderCloudDNS": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderCloudDNS": {
       "additionalProperties": false,
       "properties": {
         "hostedZoneName": {
@@ -385,7 +492,7 @@
           "type": "string"
         },
         "serviceAccountSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector"
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
         }
       },
       "required": [
@@ -393,14 +500,14 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderCloudflare": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderCloudflare": {
       "additionalProperties": false,
       "properties": {
         "apiKeySecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector"
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
         },
         "apiTokenSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector"
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
         },
         "email": {
           "type": "string"
@@ -408,11 +515,11 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderDigitalOcean": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderDigitalOcean": {
       "additionalProperties": false,
       "properties": {
         "tokenSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         }
       },
@@ -421,11 +528,14 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderRFC2136": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderRFC2136": {
       "additionalProperties": false,
       "properties": {
         "nameserver": {
           "default": "",
+          "type": "string"
+        },
+        "protocol": {
           "type": "string"
         },
         "tsigAlgorithm": {
@@ -435,7 +545,7 @@
           "type": "string"
         },
         "tsigSecretSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         }
       },
@@ -444,36 +554,35 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderRoute53": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderRoute53": {
       "additionalProperties": false,
       "properties": {
         "accessKeyID": {
           "type": "string"
         },
         "accessKeyIDSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector"
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
+        },
+        "auth": {
+          "$ref": "#/definitions/io.cert-manager.acme.v1.Route53Auth"
         },
         "hostedZoneID": {
           "type": "string"
         },
         "region": {
-          "default": "",
           "type": "string"
         },
         "role": {
           "type": "string"
         },
         "secretAccessKeySecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
           "default": {}
         }
       },
-      "required": [
-        "region"
-      ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ACMEIssuerDNS01ProviderWebhook": {
+    "io.cert-manager.acme.v1.ACMEIssuerDNS01ProviderWebhook": {
       "additionalProperties": false,
       "properties": {
         "config": {
@@ -494,7 +603,7 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.AzureManagedIdentity": {
+    "io.cert-manager.acme.v1.AzureManagedIdentity": {
       "additionalProperties": false,
       "properties": {
         "clientID": {
@@ -502,11 +611,14 @@
         },
         "resourceID": {
           "type": "string"
+        },
+        "tenantID": {
+          "type": "string"
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.CertificateDNSNameSelector": {
+    "io.cert-manager.acme.v1.CertificateDNSNameSelector": {
       "additionalProperties": false,
       "properties": {
         "dnsNames": {
@@ -514,14 +626,16 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "dnsZones": {
           "items": {
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "matchLabels": {
           "additionalProperties": {
@@ -533,7 +647,7 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.ChallengeSpec": {
+    "io.cert-manager.acme.v1.ChallengeSpec": {
       "additionalProperties": false,
       "properties": {
         "authorizationURL": {
@@ -545,7 +659,7 @@
           "type": "string"
         },
         "issuerRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.ObjectReference",
+          "$ref": "#/definitions/io.cert-manager.v1.IssuerReference",
           "default": {}
         },
         "key": {
@@ -553,7 +667,7 @@
           "type": "string"
         },
         "solver": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEChallengeSolver",
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEChallengeSolver",
           "default": {}
         },
         "token": {
@@ -585,7 +699,7 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.acme.v1.OrderSpec": {
+    "io.cert-manager.acme.v1.OrderSpec": {
       "additionalProperties": false,
       "properties": {
         "commonName": {
@@ -596,7 +710,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "duration": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
@@ -606,11 +721,18 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "issuerRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.ObjectReference",
+          "$ref": "#/definitions/io.cert-manager.v1.IssuerReference",
           "default": {}
+        },
+        "profile": {
+          "type": "string"
+        },
+        "replaces": {
+          "type": "string"
         },
         "request": {
           "format": "byte",
@@ -623,7 +745,52 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.CAIssuer": {
+    "io.cert-manager.acme.v1.Route53Auth": {
+      "additionalProperties": false,
+      "properties": {
+        "kubernetes": {
+          "$ref": "#/definitions/io.cert-manager.acme.v1.Route53KubernetesAuth"
+        }
+      },
+      "required": [
+        "kubernetes"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.acme.v1.Route53KubernetesAuth": {
+      "additionalProperties": false,
+      "properties": {
+        "serviceAccountRef": {
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ServiceAccountRef"
+        }
+      },
+      "required": [
+        "serviceAccountRef"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.acme.v1.ServiceAccountRef": {
+      "additionalProperties": false,
+      "properties": {
+        "audiences": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.CAIssuer": {
       "additionalProperties": false,
       "properties": {
         "crlDistributionPoints": {
@@ -631,21 +798,24 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "issuingCertificateURLs": {
           "items": {
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "ocspServers": {
           "items": {
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "secretName": {
           "default": "",
@@ -657,7 +827,7 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.CertificateAdditionalOutputFormat": {
+    "io.cert-manager.v1.CertificateAdditionalOutputFormat": {
       "additionalProperties": false,
       "properties": {
         "type": {
@@ -670,19 +840,19 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.CertificateKeystores": {
+    "io.cert-manager.v1.CertificateKeystores": {
       "additionalProperties": false,
       "properties": {
         "jks": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.JKSKeystore"
+          "$ref": "#/definitions/io.cert-manager.v1.JKSKeystore"
         },
         "pkcs12": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.PKCS12Keystore"
+          "$ref": "#/definitions/io.cert-manager.v1.PKCS12Keystore"
         }
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.CertificatePrivateKey": {
+    "io.cert-manager.v1.CertificatePrivateKey": {
       "additionalProperties": false,
       "properties": {
         "algorithm": {
@@ -701,7 +871,43 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.CertificateRequestSpec": {
+    "io.cert-manager.v1.CertificateRenewal": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "type": "string"
+        },
+        "windows": {
+          "items": {
+            "$ref": "#/definitions/io.cert-manager.v1.CertificateRenewalWindows",
+            "default": {}
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.CertificateRenewalWindows": {
+      "additionalProperties": false,
+      "properties": {
+        "cron": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "windowDuration": {
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        }
+      },
+      "required": [
+        "windowDuration",
+        "cron"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.CertificateRequestSpec": {
       "additionalProperties": false,
       "properties": {
         "duration": {
@@ -729,7 +935,7 @@
           "type": "boolean"
         },
         "issuerRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.ObjectReference",
+          "$ref": "#/definitions/io.cert-manager.v1.IssuerReference",
           "default": {}
         },
         "request": {
@@ -744,7 +950,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "username": {
           "type": "string"
@@ -756,7 +963,7 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.CertificateSecretTemplate": {
+    "io.cert-manager.v1.CertificateSecretTemplate": {
       "additionalProperties": false,
       "properties": {
         "annotations": {
@@ -776,15 +983,16 @@
       },
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.CertificateSpec": {
+    "io.cert-manager.v1.CertificateSpec": {
       "additionalProperties": false,
       "properties": {
         "additionalOutputFormats": {
           "items": {
-            "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.CertificateAdditionalOutputFormat",
+            "$ref": "#/definitions/io.cert-manager.v1.CertificateAdditionalOutputFormat",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "commonName": {
           "type": "string"
@@ -794,7 +1002,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "duration": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
@@ -804,7 +1013,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "encodeUsagesInRequest": {
           "type": "boolean"
@@ -814,36 +1024,45 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "isCA": {
           "type": "boolean"
         },
         "issuerRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.ObjectReference",
+          "$ref": "#/definitions/io.cert-manager.v1.IssuerReference",
           "default": {}
         },
         "keystores": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.CertificateKeystores"
+          "$ref": "#/definitions/io.cert-manager.v1.CertificateKeystores"
         },
         "literalSubject": {
           "type": "string"
         },
         "nameConstraints": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.NameConstraints"
+          "$ref": "#/definitions/io.cert-manager.v1.NameConstraints"
         },
         "otherNames": {
           "items": {
-            "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.OtherName",
+            "$ref": "#/definitions/io.cert-manager.v1.OtherName",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "privateKey": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.CertificatePrivateKey"
+          "$ref": "#/definitions/io.cert-manager.v1.CertificatePrivateKey"
         },
         "renewBefore": {
           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+        },
+        "renewBeforePercentage": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "renewal": {
+          "$ref": "#/definitions/io.cert-manager.v1.CertificateRenewal"
         },
         "revisionHistoryLimit": {
           "format": "int32",
@@ -854,24 +1073,29 @@
           "type": "string"
         },
         "secretTemplate": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.CertificateSecretTemplate"
+          "$ref": "#/definitions/io.cert-manager.v1.CertificateSecretTemplate"
+        },
+        "signatureAlgorithm": {
+          "type": "string"
         },
         "subject": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.X509Subject"
+          "$ref": "#/definitions/io.cert-manager.v1.X509Subject"
         },
         "uris": {
           "items": {
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "usages": {
           "items": {
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -880,376 +1104,7 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.certmanager.v1.IssuerSpec": {
-      "additionalProperties": false,
-      "properties": {
-        "acme": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ACMEIssuer"
-        },
-        "ca": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.CAIssuer"
-        },
-        "selfSigned": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.SelfSignedIssuer"
-        },
-        "vault": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.VaultIssuer"
-        },
-        "venafi": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.VenafiIssuer"
-        }
-      },
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.JKSKeystore": {
-      "additionalProperties": false,
-      "properties": {
-        "create": {
-          "default": false,
-          "type": "boolean"
-        },
-        "passwordSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
-          "default": {}
-        }
-      },
-      "required": [
-        "create",
-        "passwordSecretRef"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.NameConstraintItem": {
-      "additionalProperties": false,
-      "properties": {
-        "dnsDomains": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "emailAddresses": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "ipRanges": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "uriDomains": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.NameConstraints": {
-      "additionalProperties": false,
-      "properties": {
-        "critical": {
-          "type": "boolean"
-        },
-        "excluded": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.NameConstraintItem"
-        },
-        "permitted": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.NameConstraintItem"
-        }
-      },
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.OtherName": {
-      "additionalProperties": false,
-      "properties": {
-        "oid": {
-          "type": "string"
-        },
-        "utf8Value": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.PKCS12Keystore": {
-      "additionalProperties": false,
-      "properties": {
-        "create": {
-          "default": false,
-          "type": "boolean"
-        },
-        "passwordSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
-          "default": {}
-        },
-        "profile": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "create",
-        "passwordSecretRef"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.SelfSignedIssuer": {
-      "additionalProperties": false,
-      "properties": {
-        "crlDistributionPoints": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.ServiceAccountRef": {
-      "additionalProperties": false,
-      "properties": {
-        "name": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "name"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.VaultAppRole": {
-      "additionalProperties": false,
-      "properties": {
-        "path": {
-          "default": "",
-          "type": "string"
-        },
-        "roleId": {
-          "default": "",
-          "type": "string"
-        },
-        "secretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
-          "default": {}
-        }
-      },
-      "required": [
-        "path",
-        "roleId",
-        "secretRef"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.VaultAuth": {
-      "additionalProperties": false,
-      "properties": {
-        "appRole": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.VaultAppRole"
-        },
-        "kubernetes": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.VaultKubernetesAuth"
-        },
-        "tokenSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector"
-        }
-      },
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.VaultIssuer": {
-      "additionalProperties": false,
-      "properties": {
-        "auth": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.VaultAuth",
-          "default": {}
-        },
-        "caBundle": {
-          "format": "byte",
-          "type": "string"
-        },
-        "caBundleSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector"
-        },
-        "namespace": {
-          "type": "string"
-        },
-        "path": {
-          "default": "",
-          "type": "string"
-        },
-        "server": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "auth",
-        "server",
-        "path"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.VaultKubernetesAuth": {
-      "additionalProperties": false,
-      "properties": {
-        "mountPath": {
-          "type": "string"
-        },
-        "role": {
-          "default": "",
-          "type": "string"
-        },
-        "secretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
-          "default": {}
-        },
-        "serviceAccountRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.ServiceAccountRef"
-        }
-      },
-      "required": [
-        "role"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.VenafiCloud": {
-      "additionalProperties": false,
-      "properties": {
-        "apiTokenSecretRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.SecretKeySelector",
-          "default": {}
-        },
-        "url": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "apiTokenSecretRef"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.VenafiIssuer": {
-      "additionalProperties": false,
-      "properties": {
-        "cloud": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.VenafiCloud"
-        },
-        "tpp": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.VenafiTPP"
-        },
-        "zone": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "zone"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.VenafiTPP": {
-      "additionalProperties": false,
-      "properties": {
-        "caBundle": {
-          "format": "byte",
-          "type": "string"
-        },
-        "credentialsRef": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.meta.v1.LocalObjectReference",
-          "default": {}
-        },
-        "url": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "url",
-        "credentialsRef"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.certmanager.v1.X509Subject": {
-      "additionalProperties": false,
-      "properties": {
-        "countries": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "localities": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "organizationalUnits": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "organizations": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "postalCodes": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "provinces": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "serialNumber": {
-          "type": "string"
-        },
-        "streetAddresses": {
-          "items": {
-            "default": "",
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.meta.v1.LocalObjectReference": {
-      "additionalProperties": false,
-      "properties": {
-        "name": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "name"
-      ],
-      "type": "object"
-    },
-    "io.cert-manager.pkg.apis.meta.v1.ObjectReference": {
+    "io.cert-manager.v1.IssuerReference": {
       "additionalProperties": false,
       "properties": {
         "group": {
@@ -1268,7 +1123,152 @@
       ],
       "type": "object"
     },
-    "io.cert-manager.pkg.apis.meta.v1.SecretKeySelector": {
+    "io.cert-manager.v1.IssuerSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "acme": {
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ACMEIssuer"
+        },
+        "ca": {
+          "$ref": "#/definitions/io.cert-manager.v1.CAIssuer"
+        },
+        "selfSigned": {
+          "$ref": "#/definitions/io.cert-manager.v1.SelfSignedIssuer"
+        },
+        "vault": {
+          "$ref": "#/definitions/io.cert-manager.v1.VaultIssuer"
+        },
+        "venafi": {
+          "$ref": "#/definitions/io.cert-manager.v1.VenafiIssuer"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.JKSKeystore": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "create": {
+          "default": false,
+          "type": "boolean"
+        },
+        "password": {
+          "type": "string"
+        },
+        "passwordSecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
+          "default": {}
+        }
+      },
+      "required": [
+        "create"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.LocalObjectReference": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.NameConstraintItem": {
+      "additionalProperties": false,
+      "properties": {
+        "dnsDomains": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "emailAddresses": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "ipRanges": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "uriDomains": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.NameConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "critical": {
+          "type": "boolean"
+        },
+        "excluded": {
+          "$ref": "#/definitions/io.cert-manager.v1.NameConstraintItem"
+        },
+        "permitted": {
+          "$ref": "#/definitions/io.cert-manager.v1.NameConstraintItem"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.OtherName": {
+      "additionalProperties": false,
+      "properties": {
+        "oid": {
+          "type": "string"
+        },
+        "utf8Value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.PKCS12Keystore": {
+      "additionalProperties": false,
+      "properties": {
+        "create": {
+          "default": false,
+          "type": "boolean"
+        },
+        "password": {
+          "type": "string"
+        },
+        "passwordSecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
+          "default": {}
+        },
+        "profile": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "create"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.SecretKeySelector": {
       "additionalProperties": false,
       "properties": {
         "key": {
@@ -1282,6 +1282,348 @@
       "required": [
         "name"
       ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.SelfSignedIssuer": {
+      "additionalProperties": false,
+      "properties": {
+        "crlDistributionPoints": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.ServiceAccountRef": {
+      "additionalProperties": false,
+      "properties": {
+        "audiences": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VaultAWSAuth": {
+      "additionalProperties": false,
+      "properties": {
+        "iamRoleArn": {
+          "type": "string"
+        },
+        "mountPath": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "type": "string"
+        },
+        "serviceAccountRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.ServiceAccountRef"
+        },
+        "vaultHeaderValue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VaultAppRole": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "default": "",
+          "type": "string"
+        },
+        "roleId": {
+          "default": "",
+          "type": "string"
+        },
+        "secretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
+          "default": {}
+        }
+      },
+      "required": [
+        "path",
+        "roleId",
+        "secretRef"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VaultAuth": {
+      "additionalProperties": false,
+      "properties": {
+        "appRole": {
+          "$ref": "#/definitions/io.cert-manager.v1.VaultAppRole"
+        },
+        "aws": {
+          "$ref": "#/definitions/io.cert-manager.v1.VaultAWSAuth"
+        },
+        "clientCertificate": {
+          "$ref": "#/definitions/io.cert-manager.v1.VaultClientCertificateAuth"
+        },
+        "kubernetes": {
+          "$ref": "#/definitions/io.cert-manager.v1.VaultKubernetesAuth"
+        },
+        "tokenSecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.VaultClientCertificateAuth": {
+      "additionalProperties": false,
+      "properties": {
+        "mountPath": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "secretName": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "io.cert-manager.v1.VaultIssuer": {
+      "additionalProperties": false,
+      "properties": {
+        "auth": {
+          "$ref": "#/definitions/io.cert-manager.v1.VaultAuth",
+          "default": {}
+        },
+        "caBundle": {
+          "format": "byte",
+          "type": "string"
+        },
+        "caBundleSecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
+        },
+        "clientCertSecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
+        },
+        "clientKeySecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "type": "string"
+        },
+        "server": {
+          "default": "",
+          "type": "string"
+        },
+        "serverName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "auth",
+        "server",
+        "path"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VaultKubernetesAuth": {
+      "additionalProperties": false,
+      "properties": {
+        "mountPath": {
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "type": "string"
+        },
+        "secretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
+          "default": {}
+        },
+        "serviceAccountRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.ServiceAccountRef"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VenafiCloud": {
+      "additionalProperties": false,
+      "properties": {
+        "apiTokenSecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector",
+          "default": {}
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiTokenSecretRef"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VenafiIssuer": {
+      "additionalProperties": false,
+      "properties": {
+        "cloud": {
+          "$ref": "#/definitions/io.cert-manager.v1.VenafiCloud"
+        },
+        "ngts": {
+          "$ref": "#/definitions/io.cert-manager.v1.VenafiNGTS"
+        },
+        "tpp": {
+          "$ref": "#/definitions/io.cert-manager.v1.VenafiTPP"
+        },
+        "zone": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "zone"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VenafiNGTS": {
+      "additionalProperties": false,
+      "properties": {
+        "credentialsRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.LocalObjectReference",
+          "default": {}
+        },
+        "tokenEndpoint": {
+          "type": "string"
+        },
+        "tsgID": {
+          "default": "",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "workspaceID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tsgID",
+        "credentialsRef"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.VenafiTPP": {
+      "additionalProperties": false,
+      "properties": {
+        "caBundle": {
+          "format": "byte",
+          "type": "string"
+        },
+        "caBundleSecretRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.SecretKeySelector"
+        },
+        "credentialsRef": {
+          "$ref": "#/definitions/io.cert-manager.v1.LocalObjectReference",
+          "default": {}
+        },
+        "url": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "credentialsRef"
+      ],
+      "type": "object"
+    },
+    "io.cert-manager.v1.X509Subject": {
+      "additionalProperties": false,
+      "properties": {
+        "countries": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "localities": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "organizationalUnits": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "organizations": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "postalCodes": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "provinces": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        },
+        "serialNumber": {
+          "type": "string"
+        },
+        "streetAddresses": {
+          "items": {
+            "default": "",
+            "type": "string"
+          },
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
       "type": "object"
     },
     "io.k8s.api.core.v1.Affinity": {
@@ -1303,6 +1645,7 @@
       "additionalProperties": false,
       "properties": {
         "name": {
+          "default": "",
           "type": "string"
         }
       },
@@ -1317,7 +1660,8 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.PreferredSchedulingTerm",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "requiredDuringSchedulingIgnoredDuringExecution": {
           "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelector"
@@ -1333,7 +1677,8 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelectorTerm",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -1366,7 +1711,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -1383,14 +1729,16 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelectorRequirement",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "matchFields": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.NodeSelectorRequirement",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object",
@@ -1404,14 +1752,16 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.WeightedPodAffinityTerm",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "requiredDuringSchedulingIgnoredDuringExecution": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PodAffinityTerm",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -1446,7 +1796,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "topologyKey": {
           "default": "",
@@ -1466,14 +1817,16 @@
             "$ref": "#/definitions/io.k8s.api.core.v1.WeightedPodAffinityTerm",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "requiredDuringSchedulingIgnoredDuringExecution": {
           "items": {
             "$ref": "#/definitions/io.k8s.api.core.v1.PodAffinityTerm",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "type": "object"
@@ -1497,6 +1850,71 @@
       ],
       "type": "object"
     },
+    "io.k8s.api.core.v1.SELinuxOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.api.core.v1.SeccompProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "localhostProfile": {
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "enum": [
+            "Localhost",
+            "RuntimeDefault",
+            "Unconfined"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-kubernetes-unions": [
+        {
+          "discriminator": "type",
+          "fields-to-discriminateBy": {
+            "localhostProfile": "LocalhostProfile"
+          }
+        }
+      ]
+    },
+    "io.k8s.api.core.v1.Sysctl": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "value": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "type": "object"
+    },
     "io.k8s.api.core.v1.Toleration": {
       "additionalProperties": false,
       "properties": {
@@ -1514,7 +1932,9 @@
         "operator": {
           "enum": [
             "Equal",
-            "Exists"
+            "Exists",
+            "Gt",
+            "Lt"
           ],
           "type": "string"
         },
@@ -1548,6 +1968,16 @@
       "type": "object"
     },
     "io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON": {},
+    "io.k8s.apimachinery.pkg.api.resource.Quantity": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
     "io.k8s.apimachinery.pkg.apis.meta.v1.Duration": {
       "type": "string"
     },
@@ -1559,7 +1989,8 @@
             "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement",
             "default": {}
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         },
         "matchLabels": {
           "additionalProperties": {
@@ -1588,7 +2019,8 @@
             "default": "",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-list-type": "atomic"
         }
       },
       "required": [
@@ -1626,9 +2058,12 @@
       ],
       "type": "object"
     },
-    "metachart.api.io.cert-manager.pkg.apis.acme.v1.Challenge": {
+    "metachart.api.io.cert-manager.acme.v1.Challenge": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1636,7 +2071,7 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.ChallengeSpec",
+          "$ref": "#/definitions/io.cert-manager.acme.v1.ChallengeSpec",
           "default": {}
         }
       },
@@ -1644,11 +2079,21 @@
         "metadata",
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "acme.cert-manager.io",
+          "kind": "Challenge",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.cert-manager.pkg.apis.acme.v1.Order": {
+    "metachart.api.io.cert-manager.acme.v1.Order": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1656,7 +2101,7 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.acme.v1.OrderSpec",
+          "$ref": "#/definitions/io.cert-manager.acme.v1.OrderSpec",
           "default": {}
         }
       },
@@ -1664,11 +2109,21 @@
         "metadata",
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "acme.cert-manager.io",
+          "kind": "Order",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.cert-manager.pkg.apis.certmanager.v1.Certificate": {
+    "metachart.api.io.cert-manager.v1.Certificate": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1676,15 +2131,25 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.CertificateSpec",
+          "$ref": "#/definitions/io.cert-manager.v1.CertificateSpec",
           "default": {}
         }
       },
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cert-manager.io",
+          "kind": "Certificate",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.cert-manager.pkg.apis.certmanager.v1.CertificateRequest": {
+    "metachart.api.io.cert-manager.v1.CertificateRequest": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1692,15 +2157,25 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.CertificateRequestSpec",
+          "$ref": "#/definitions/io.cert-manager.v1.CertificateRequestSpec",
           "default": {}
         }
       },
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cert-manager.io",
+          "kind": "CertificateRequest",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.cert-manager.pkg.apis.certmanager.v1.ClusterIssuer": {
+    "metachart.api.io.cert-manager.v1.ClusterIssuer": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1708,18 +2183,28 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.IssuerSpec",
+          "$ref": "#/definitions/io.cert-manager.v1.IssuerSpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cert-manager.io",
+          "kind": "ClusterIssuer",
+          "version": "v1"
+        }
+      ]
     },
-    "metachart.api.io.cert-manager.pkg.apis.certmanager.v1.Issuer": {
+    "metachart.api.io.cert-manager.v1.Issuer": {
       "additionalProperties": false,
       "properties": {
+        "context": {
+          "$ref": "#/definitions/metachart.interface.context"
+        },
         "enabled": {
           "$ref": "#/definitions/metachart.interface.boolean"
         },
@@ -1727,14 +2212,21 @@
           "$ref": "#/definitions/metachart.api.meta.v1.ObjectMeta"
         },
         "spec": {
-          "$ref": "#/definitions/io.cert-manager.pkg.apis.certmanager.v1.IssuerSpec",
+          "$ref": "#/definitions/io.cert-manager.v1.IssuerSpec",
           "default": {}
         }
       },
       "required": [
         "spec"
       ],
-      "type": "object"
+      "type": "object",
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cert-manager.io",
+          "kind": "Issuer",
+          "version": "v1"
+        }
+      ]
     },
     "metachart.api.meta.v1.ObjectMeta": {
       "additionalProperties": false,
@@ -1755,6 +2247,7 @@
             "type": "string"
           },
           "type": "array",
+          "x-kubernetes-list-type": "set",
           "x-kubernetes-patch-strategy": "merge"
         },
         "labels": {
@@ -1778,7 +2271,14 @@
       "type": "string"
     },
     "metachart.interface.boolean": {
-      "type": "boolean"
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "metachart.interface.checksumEntryList": {
       "anyOf": [
@@ -1817,6 +2317,9 @@
         }
       },
       "type": "object"
+    },
+    "metachart.interface.context": {
+      "type": "object"
     }
   },
   "properties": {
@@ -1824,7 +2327,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.CertificateRequest"
+          "$ref": "#/definitions/metachart.api.io.cert-manager.v1.CertificateRequest"
         }
       },
       "type": "object"
@@ -1833,7 +2336,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.Certificate"
+          "$ref": "#/definitions/metachart.api.io.cert-manager.v1.Certificate"
         }
       },
       "type": "object"
@@ -1842,7 +2345,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.acme.v1.Challenge"
+          "$ref": "#/definitions/metachart.api.io.cert-manager.acme.v1.Challenge"
         }
       },
       "type": "object"
@@ -1851,13 +2354,13 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.ClusterIssuer"
+          "$ref": "#/definitions/metachart.api.io.cert-manager.v1.ClusterIssuer"
         }
       },
       "type": "object"
     },
     "context": {
-      "description": "Any content which can be used for config rendering without schema defined by the chart",
+      "description": "Release context: free form facts used by templates. Merged with `global.context` before rendering and inherited by every resource as the bottom layer of its own `context` ($.Metachart.Resource.context)",
       "type": "object"
     },
     "fullnameOverride": {
@@ -1870,11 +2373,23 @@
         }
       ]
     },
+    "global": {
+      "description": "Values shared with sub-charts. `settings`, `context` and every root key marked `global: true` in the chart config are merged into the top-level keys of the same name before rendering: local keys win, dictionaries merge recursively, lists are concatenated",
+      "properties": {
+        "context": {
+          "$ref": "#/properties/context"
+        },
+        "settings": {
+          "$ref": "#/properties/settings"
+        }
+      },
+      "type": "object"
+    },
     "issuers": {
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.Issuer"
+          "$ref": "#/definitions/metachart.api.io.cert-manager.v1.Issuer"
         }
       },
       "type": "object"
@@ -1883,7 +2398,7 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z][0-9a-z]*(-[0-9a-z]+)*$": {
-          "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.acme.v1.Order"
+          "$ref": "#/definitions/metachart.api.io.cert-manager.acme.v1.Order"
         }
       },
       "type": "object"
@@ -1894,7 +2409,7 @@
         "certificaterequests": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.CertificateRequest"
+              "$ref": "#/definitions/metachart.api.io.cert-manager.v1.CertificateRequest"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1906,7 +2421,7 @@
         "certificates": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.Certificate"
+              "$ref": "#/definitions/metachart.api.io.cert-manager.v1.Certificate"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1918,7 +2433,7 @@
         "challenges": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.acme.v1.Challenge"
+              "$ref": "#/definitions/metachart.api.io.cert-manager.acme.v1.Challenge"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1930,7 +2445,7 @@
         "clusterissuers": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.ClusterIssuer"
+              "$ref": "#/definitions/metachart.api.io.cert-manager.v1.ClusterIssuer"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1960,7 +2475,7 @@
         "issuers": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.certmanager.v1.Issuer"
+              "$ref": "#/definitions/metachart.api.io.cert-manager.v1.Issuer"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
@@ -1972,7 +2487,7 @@
         "orders": {
           "properties": {
             "defaults": {
-              "$ref": "#/definitions/metachart.api.io.cert-manager.pkg.apis.acme.v1.Order"
+              "$ref": "#/definitions/metachart.api.io.cert-manager.acme.v1.Order"
             },
             "disabled": {
               "description": "Disable all resources of this kind",
